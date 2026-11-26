@@ -7,6 +7,7 @@ import MovingCatalog from "@/components/home/MovingCatalog";
 import { VEHICLES_DATA } from "@/data/vehicles";
 import FeaturedVehicleCard from "@/components/inventory/FeaturedVehicleCard";
 import TikTokGallery from "@/components/TikTokGallery";
+import GoogleMapFacade from "@/components/home/GoogleMapFacade";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -687,12 +688,12 @@ export default async function Home() {
                       {item.icon}
                     </div>
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-0.5">{item.label}</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-300 mb-0.5">{item.label}</p>
                       <p className="text-white font-bold text-base leading-tight">{item.value}</p>
-                      <p className="text-gray-500 text-xs mt-0.5">{item.sub}</p>
+                      <p className="text-gray-300 text-xs mt-0.5">{item.sub}</p>
                     </div>
                     {item.href && (
-                      <FaArrowRight size={12} className="ml-auto mt-1 text-gray-600 group-hover:text-[#D62B2B] group-hover:translate-x-1 transition-all flex-shrink-0" />
+                      <FaArrowRight size={12} className="ml-auto mt-1 text-gray-400 group-hover:text-[#FF6B6B] group-hover:translate-x-1 transition-all flex-shrink-0" />
                     )}
                   </div>
                 );
@@ -707,24 +708,13 @@ export default async function Home() {
             {/* Right: Map + CTA — 3 cols */}
             <div className="lg:col-span-3 flex flex-col gap-6">
 
-              {/* Google Map Embed */}
-              <div className="w-full rounded-lg overflow-hidden border border-white/10 shadow-2xl" style={{ height: "280px" }}>
-                <iframe
-                  src="https://maps.google.com/maps?width=100%25&amp;height=100%25&amp;hl=en&amp;q=Isuzu%20East%20Africa,%20Enterprise%20Road,%20Nairobi+(Edwin%20Kibira%20Isuzu%20Sales)&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Edwin Kibira Isuzu Sales Location"
-                />
-              </div>
+              {/* Google Map Facade (loads iframe on user click to save 414 KiB JS) */}
+              <GoogleMapFacade />
 
               {/* CTA Panel */}
               <div className="bg-white/5 border border-white/10 rounded-lg p-7">
                 <h3 className="text-xl font-black text-white uppercase mb-1">Ready to Drive Your Dream Isuzu?</h3>
-                <p className="text-gray-400 text-sm mb-6">Tell us what you need — we respond within the hour. Zero pressure, 100% honest advice.</p>
+                <p className="text-gray-300 text-sm mb-6">Tell us what you need — we respond within the hour. Zero pressure, 100% honest advice.</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <Link

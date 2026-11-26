@@ -22,10 +22,10 @@ export default function FavouriteButton({ vehicleId, className = "" }: Props) {
   return (
     <button
       onClick={handleClick}
-      className={`relative flex items-center justify-center w-8 h-8 rounded-full transition-transform active:scale-90 ${
+      className={`relative flex items-center justify-center w-11 h-11 rounded-full transition-transform active:scale-90 ${
         active
           ? "bg-red-50 text-[#D62B2B]"
-          : "bg-white text-gray-400 hover:text-gray-600 hover:bg-gray-50 border border-gray-100 shadow-sm"
+          : "bg-white text-gray-600 hover:text-gray-900 hover:bg-gray-50 border border-gray-200 shadow-sm"
       } ${className}`}
       aria-label={active ? "Remove from favourites" : "Add to favourites"}
       title={active ? "Saved to Favourites" : "Save to Favourites"}

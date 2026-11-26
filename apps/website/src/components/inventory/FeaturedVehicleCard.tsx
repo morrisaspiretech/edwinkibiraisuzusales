@@ -72,18 +72,18 @@ export default function FeaturedVehicleCard({ v }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Chat on WhatsApp about ${v.title}`}
-              className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1da851] text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 bg-[#1a8a44] hover:bg-[#157338] text-white px-3.5 py-2.5 min-h-[44px] rounded-lg text-[10px] font-black uppercase tracking-wider transition-all shadow-sm"
             >
-              <FaWhatsapp size={13} />
+              <FaWhatsapp size={14} />
               <span>WhatsApp</span>
             </a>
             <Link
               href={`/vehicles/${v.id}/`}
-              className="w-7 h-7 rounded-lg bg-gray-50 group-hover:bg-[#D62B2B] flex items-center justify-center transition-colors"
+              className="w-11 h-11 rounded-lg bg-gray-100 group-hover:bg-[#D62B2B] flex items-center justify-center transition-colors"
               title={`View specs for Isuzu ${v.title}`}
               aria-label={`View specifications for Isuzu ${v.title}`}
             >
-              <FaChevronRight size={10} className="text-gray-400 group-hover:text-white transition-colors" />
+              <FaChevronRight size={12} className="text-gray-600 group-hover:text-white transition-colors" />
             </Link>
           </div>
         </div>

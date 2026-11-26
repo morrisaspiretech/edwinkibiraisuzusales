@@ -152,9 +152,9 @@ const Navbar = () => {
               <Image src="/logo.jpg" alt="Edwin Kibira Isuzu Sales" fill className="object-cover" priority />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-secondary font-black text-[10px] md:text-xs tracking-[0.2em] uppercase">Edwin Kibira</span>
+              <span className="text-[#FF6B6B] font-black text-[10px] md:text-xs tracking-[0.2em] uppercase">Edwin Kibira</span>
               <span className="text-white font-black text-base md:text-xl tracking-[0.1em] uppercase leading-tight">
-                ISUZU <span className="text-secondary">SALES</span>
+                ISUZU <span className="text-[#FF6B6B]">SALES</span>
               </span>
             </div>
           </Link>
@@ -233,16 +233,16 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Toggle & Quick Actions */}
-          <div className="lg:hidden flex items-center gap-4">
+          <div className="lg:hidden flex items-center gap-3">
             <a
               href={`tel:${PHONE}`}
               aria-label="Call Edwin Kibira Isuzu Sales"
-              className="flex items-center justify-center w-9 h-9 rounded-full bg-secondary text-white shadow-lg shadow-secondary/30"
+              className="flex items-center justify-center w-12 h-12 rounded-full bg-secondary text-white shadow-lg shadow-secondary/30"
             >
-              <FaPhone size={12} />
+              <FaPhone size={14} />
             </a>
             <button
-              className="text-white p-2 border border-white/20 rounded hover:bg-white/10 transition-colors"
+              className="text-white w-12 h-12 flex items-center justify-center border border-white/20 rounded hover:bg-white/10 transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >

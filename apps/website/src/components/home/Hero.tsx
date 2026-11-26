@@ -181,7 +181,7 @@ const Hero = () => {
              >
                {current.specs.map((spec, i) => (
                  <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-lg shadow-2xl w-64 transform transition-transform hover:scale-105 hover:bg-white/15">
-                   <p className="text-[#D62B2B] text-[10px] font-black uppercase tracking-widest mb-1">{spec.label}</p>
+                   <p className="text-[#FF6B6B] text-[10px] font-black uppercase tracking-widest mb-1">{spec.label}</p>
                    <p className="text-white text-lg font-bold">{spec.value}</p>
                  </div>
                ))}
@@ -233,14 +233,14 @@ const Hero = () => {
 
       {/* ── Quick Contact Strip ── */}
       <div className="absolute bottom-0 left-0 right-0 z-30 bg-black/80 border-t border-white/10 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full flex items-center justify-between py-3">
-          <div className="flex items-center gap-6 sm:gap-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full flex items-center justify-between py-1">
+          <div className="flex items-center gap-4 sm:gap-8">
             <a
               href="tel:0768351483"
-              className="flex items-center gap-2 text-white/90 text-xs sm:text-sm font-bold hover:text-white transition-colors group"
+              className="flex items-center gap-2 text-white/95 text-xs sm:text-sm font-bold hover:text-white transition-colors group min-h-[44px] py-1"
             >
-              <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-                 <FaPhone size={10} />
+              <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+                 <FaPhone size={11} />
               </div>
               <span className="hidden sm:inline">0768 351 483</span>
               <span className="sm:hidden">Call</span>
@@ -249,19 +249,19 @@ const Hero = () => {
               href={`https://wa.me/254768351483?text=${getWhatsAppMessage()}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 text-white/90 text-xs sm:text-sm font-bold hover:text-white transition-colors group"
+              className="flex items-center gap-2 text-white/95 text-xs sm:text-sm font-bold hover:text-white transition-colors group min-h-[44px] py-1"
             >
-              <div className="w-6 h-6 rounded-full bg-[#25D366] flex items-center justify-center group-hover:scale-110 shadow-[0_0_10px_rgba(37,211,102,0.4)] transition-transform">
-                 <FaWhatsapp size={12} className="text-white" />
+              <div className="w-7 h-7 rounded-full bg-[#1a8a44] flex items-center justify-center group-hover:scale-110 shadow-[0_0_10px_rgba(37,211,102,0.4)] transition-transform">
+                 <FaWhatsapp size={13} className="text-white" />
               </div>
               <span>WhatsApp</span>
             </a>
           </div>
           <Link
             href="/vehicles/"
-            className="text-white text-xs sm:text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-[#D62B2B] transition-colors group"
+            className="text-white text-xs sm:text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-[#FF6B6B] transition-colors group min-h-[44px] py-1"
           >
-            <span className="hidden sm:inline border-b border-transparent group-hover:border-[#D62B2B] transition-colors">Browse All Vehicles</span>
+            <span className="hidden sm:inline border-b border-transparent group-hover:border-[#FF6B6B] transition-colors">Browse All Vehicles</span>
             <span className="sm:hidden">View All</span>
             <FaArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </Link>
