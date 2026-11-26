@@ -219,9 +219,9 @@ export default async function Home() {
                   className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-50"
                 />
                 <div className="relative z-10 p-4">
-                  <div className="text-[#D62B2B] mb-1">{cat.icon}</div>
+                  <div className="text-[#FF6B6B] mb-1">{cat.icon}</div>
                   <p className="text-white font-black text-base uppercase leading-tight">{cat.label}</p>
-                  <p className="text-white/60 text-xs font-semibold">{cat.sub}</p>
+                  <p className="text-gray-200 text-xs font-semibold">{cat.sub}</p>
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               </Link>
@@ -314,7 +314,7 @@ export default async function Home() {
                         {row.model}
                       </Link>
                     </td>
-                    <td className="py-3 px-4 text-gray-500 font-semibold">{row.cat}</td>
+                    <td className="py-3 px-4 text-gray-600 font-semibold">{row.cat}</td>
                     <td className="py-3 px-4 text-gray-700">{row.engine}</td>
                     <td className="py-3 px-4 text-gray-700 font-medium">{row.cap}</td>
                     <td className="py-3 px-4 font-black text-[#D62B2B]">{row.price}</td>
@@ -359,7 +359,7 @@ export default async function Home() {
               <div key={f.title} className="bg-white p-5 border border-gray-200 border-t-4 border-t-[#D62B2B] hover:shadow-sm transition-shadow">
                 <div className="mb-3">{f.icon}</div>
                 <h3 className="font-black text-[#1a1a1a] text-sm uppercase mb-2">{f.title}</h3>
-                <p className="text-gray-500 text-xs leading-relaxed">{f.desc}</p>
+                <p className="text-gray-600 text-xs leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -377,7 +377,7 @@ export default async function Home() {
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase leading-tight">
               Get Up To 100% Bank Financing
             </h2>
-            <p className="text-white/70 mt-2 text-sm max-w-lg">
+            <p className="text-white/95 mt-2 text-sm max-w-lg">
               Drive your new Isuzu today. We partner with leading Kenyan banks — low deposits, flexible repayment terms.
             </p>
           </div>
@@ -478,7 +478,7 @@ export default async function Home() {
           <h2 className="text-2xl sm:text-3xl font-black text-[#1a1a1a] uppercase">
             What Our <span className="text-[#D62B2B]">Customers Say</span>
           </h2>
-          <p className="text-gray-500 text-sm mt-2">Real stories from real Kenyans who trust Edwin Kibira Isuzu Sales.</p>
+          <p className="text-gray-600 text-sm mt-2">Real stories from real Kenyans who trust Edwin Kibira Isuzu Sales.</p>
         </div>
 
         {/* Row 1 — scrolls left */}
@@ -551,13 +551,13 @@ export default async function Home() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-1 w-10 bg-[#D62B2B]" />
-                <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">As Seen on TikTok</span>
+                <div className="h-1 w-10 bg-[#FF6B6B]" />
+                <span className="text-[#FF6B6B] font-black text-xs uppercase tracking-widest">As Seen on TikTok</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white uppercase leading-tight">
-                From Our <span className="text-[#D62B2B]">Showroom</span> to You
+                From Our <span className="text-[#FF6B6B]">Showroom</span> to You
               </h2>
-              <p className="text-gray-400 text-sm mt-2 max-w-xl">
+              <p className="text-gray-300 text-sm mt-2 max-w-xl">
                 Real vehicles. Real deliveries. Real customers. See why thousands of Kenyans trust Edwin Kibira Isuzu Sales for their next vehicle.
               </p>
             </div>
@@ -577,7 +577,7 @@ export default async function Home() {
 
           {/* Bottom CTA */}
           <div className="mt-10 text-center border-t border-white/10 pt-8">
-            <p className="text-gray-500 text-sm mb-4">Like what you see? We post new content every week.</p>
+            <p className="text-gray-300 text-sm mb-4">Like what you see? We post new content every week.</p>
             <a
               href="https://www.tiktok.com/@edwinkibiraisuzusales"
               target="_blank"
@@ -605,7 +605,7 @@ export default async function Home() {
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1a1a1a] uppercase">
               Frequently Asked <span className="text-[#D62B2B]">Questions</span>
             </h2>
-            <p className="text-gray-500 text-sm mt-2">
+            <p className="text-gray-600 text-sm mt-2">
               Everything you need to know about buying an Isuzu vehicle in Kenya with Edwin Kibirai Isuzu Sales.
             </p>
           </div>
@@ -657,14 +657,14 @@ export default async function Home() {
           {/* Section Header */}
           <div className="text-center mb-14">
             <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="h-px w-12 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Visit Us Today</span>
-              <div className="h-px w-12 bg-[#D62B2B]" />
+              <div className="h-px w-12 bg-[#FF6B6B]" />
+              <span className="text-[#FF6B6B] font-black text-xs uppercase tracking-widest">Visit Us Today</span>
+              <div className="h-px w-12 bg-[#FF6B6B]" />
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase leading-tight">
-              Come See Our <span className="text-[#D62B2B]">Showroom</span>
+              Come See Our <span className="text-[#FF6B6B]">Showroom</span>
             </h2>
-            <p className="text-gray-400 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+            <p className="text-gray-300 text-sm sm:text-base mt-3 max-w-xl mx-auto">
               Experience every Isuzu model in person. Our experts will guide you through features, financing, and test drives — no pressure.
             </p>
           </div>
@@ -735,7 +735,7 @@ export default async function Home() {
                     href="https://wa.me/254768351483?text=Hi+Edwin%2C+I+would+like+to+book+a+test+drive+for+an+Isuzu+vehicle."
                     target="_blank"
                     rel="noreferrer"
-                    className="sm:col-span-2 flex items-center justify-center gap-2.5 bg-[#25D366] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#1da851] transition-all shadow-lg shadow-[#25D366]/20 group"
+                    className="sm:col-span-2 flex items-center justify-center gap-2.5 bg-[#15803d] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#166534] transition-all shadow-lg shadow-[#15803d]/20 group"
                   >
                     <FaWhatsapp size={16} />
                     WhatsApp Us Now — Instant Reply

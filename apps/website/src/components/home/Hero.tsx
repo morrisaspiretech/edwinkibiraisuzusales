@@ -138,14 +138,14 @@ const Hero = () => {
                 Best Isuzu Dealer in Kenya · Enterprise Road Nairobi Showroom
               </span>
               <span className="text-white block">{current.title}</span>
-              <span className="text-[#D62B2B] block">{current.highlight}</span>
+              <span className="text-[#FF6B6B] block">{current.highlight}</span>
             </h1>
             
             <p className="text-white font-bold mb-4 text-lg sm:text-xl md:text-2xl drop-shadow-md line-clamp-2">
               {current.subtitle}
             </p>
 
-            <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-10 max-w-xl font-medium line-clamp-3">
+            <p className="text-gray-200 text-sm sm:text-base leading-relaxed mb-10 max-w-xl font-medium line-clamp-3">
               {current.body}
             </p>
           </motion.div>
@@ -199,8 +199,8 @@ const Hero = () => {
         >
           <FaChevronLeft size={16} />
         </button>
-        <span className="text-white/80 font-black text-xs tabular-nums drop-shadow-md">
-          {String(currentSlide + 1).padStart(2, "0")}<span className="text-white/30">/{String(slides.length).padStart(2, "0")}</span>
+        <span className="text-white/90 font-black text-xs tabular-nums drop-shadow-md">
+          {String(currentSlide + 1).padStart(2, "0")}<span className="text-white/70">/{String(slides.length).padStart(2, "0")}</span>
         </span>
         <button
           onClick={nextSlide}

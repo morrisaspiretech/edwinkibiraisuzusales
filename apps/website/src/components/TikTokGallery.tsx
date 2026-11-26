@@ -118,11 +118,11 @@ function TikTokCard({ video, isActive, onClick }: { video: TikTokVideo, isActive
       )}
 
       <div className="mt-4 flex-1 flex flex-col">
-        <p className="text-[10px] font-black uppercase tracking-widest text-[#D62B2B] mb-1">
+        <p className="text-[10px] font-black uppercase tracking-widest text-[#FF6B6B] mb-1">
           {video.tag}
         </p>
         <p className="text-white font-bold text-sm leading-snug">{video.title}</p>
-        <p className="text-gray-400 text-xs mt-2 leading-relaxed flex-1">
+        <p className="text-gray-300 text-xs mt-2 leading-relaxed flex-1">
           {video.description}
         </p>
       </div>

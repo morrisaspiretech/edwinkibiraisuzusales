@@ -44,9 +44,9 @@ export default function FeaturedVehicleCard({ v }: Props) {
         <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-[9px] font-black text-[#D62B2B] uppercase tracking-widest shadow-sm">
           {v.category}
         </div>
-        <div className={`absolute top-3 right-3 px-2 py-1 rounded text-[9px] font-black uppercase tracking-widest shadow-sm text-white ${vehicleData?.availability === 'Order Only' ? 'bg-amber-500' :
-            vehicleData?.availability === 'Limited Stock' ? 'bg-orange-500' :
-              'bg-green-600'
+        <div className={`absolute top-3 right-3 px-2 py-1 rounded text-[9px] font-black uppercase tracking-widest shadow-sm text-white ${vehicleData?.availability === 'Order Only' ? 'bg-amber-800' :
+            vehicleData?.availability === 'Limited Stock' ? 'bg-orange-800' :
+              'bg-green-800'
           }`}>
           {vehicleData?.availability || 'In Stock'}
         </div>
@@ -72,7 +72,7 @@ export default function FeaturedVehicleCard({ v }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Chat on WhatsApp about ${v.title}`}
-              className="inline-flex items-center gap-1.5 bg-[#1a8a44] hover:bg-[#157338] text-white px-3.5 py-2.5 min-h-[44px] rounded-lg text-[10px] font-black uppercase tracking-wider transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-3.5 py-2.5 min-h-[44px] rounded-lg text-[10px] font-black uppercase tracking-wider transition-all shadow-sm"
             >
               <FaWhatsapp size={14} />
               <span>WhatsApp</span>

@@ -47,9 +47,9 @@ export default function GoogleMapFacade() {
             <p className="text-[10px] font-black uppercase tracking-widest text-[#FF6B6B]">
               Showroom Location
             </p>
-            <h4 className="text-white font-black text-base uppercase leading-tight">
+            <h3 className="text-white font-black text-base uppercase leading-tight">
               Isuzu East Africa HQ
-            </h4>
+            </h3>
             <p className="text-gray-300 text-xs mt-0.5">
               Enterprise Road, Industrial Area, Nairobi
             </p>
