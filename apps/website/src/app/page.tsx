@@ -74,7 +74,7 @@ const FEATURED_VEHICLES = [
     id: 'tfs87-double-manual',
     title: 'TFS 87 Double Cab 4x4 1.9L (Manual)',
     category: 'Pickups',
-    img: '/vehicles/grouped/batch3/hero-desktop.webp',
+    img: '/vehicles/grouped/batch3/tfs87-card.webp',
     spec: '1.9L Turbo Diesel · Manual · 4x4',
   },
   {
@@ -216,6 +216,8 @@ export default async function Home() {
                   src={cat.img}
                   alt={cat.label}
                   fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  loading="lazy"
                   className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-50"
                 />
                 <div className="relative z-10 p-4">

@@ -98,12 +98,6 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.7,
   },
   {
-    url: `${BASE_URL}/compare/`,
-    lastModified: TODAY,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  },
-  {
     url: `${BASE_URL}/privacy/`,
     lastModified: TODAY,
     changeFrequency: "yearly",

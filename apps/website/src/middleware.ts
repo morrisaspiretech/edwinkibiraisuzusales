@@ -32,11 +32,20 @@ export function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
   // 2. High-performance SEO & AI Crawler response headers
-  // Gives Googlebot, Bingbot, GPTBot, and Perplexity permission to feature rich snippets and full-bleed image previews
-  response.headers.set(
-    "X-Robots-Tag",
-    "all, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-  );
+  // Gives Googlebot, Bingbot, GPTBot, and Perplexity permission to feature rich snippets and full-bleed image previews,
+  // while ensuring admin and utility routes are never indexed.
+  if (
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/favourites") ||
+    pathname.startsWith("/compare")
+  ) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  } else {
+    response.headers.set(
+      "X-Robots-Tag",
+      "all, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    );
+  }
 
   return response;
 }

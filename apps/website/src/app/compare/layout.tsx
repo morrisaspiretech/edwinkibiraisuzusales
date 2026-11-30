@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/compare/",
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function CompareLayout({ children }: { children: React.ReactNode }) {

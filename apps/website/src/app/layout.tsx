@@ -39,9 +39,6 @@ export const metadata: Metadata = {
     "commercial vehicles Kenya", "Isuzu 4HK1 engine", "Isuzu 4JJ3 engine", "Isuzu 6HK1 engine",
   ],
   metadataBase: new URL("https://www.edwinkibiraisuzusales.co.ke"),
-  alternates: {
-    canonical: "https://www.edwinkibiraisuzusales.co.ke/",
-  },
   robots: {
     index: true,
     follow: true,

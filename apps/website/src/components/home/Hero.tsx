@@ -22,11 +22,11 @@ const textContainerVariant = {
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const pathname = usePathname();
-  
+
   // Build dynamic slides from real vehicle data
   const slides = featuredIds.map((id) => {
     const vehicle = VEHICLES_DATA[id as keyof typeof VEHICLES_DATA];
-    
+
     return {
       id: vehicle.id,
       eyebrow: `${vehicle.category} · Brand New`,
@@ -59,7 +59,7 @@ const Hero = () => {
   const prevSlide = () => setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
 
   const current = slides[currentSlide];
-  
+
   const getWhatsAppMessage = () => {
     let message = "Hi Edwin, I'm interested in buying an Isuzu vehicle and would like to get more details.";
     if (pathname === "/") {
@@ -112,7 +112,7 @@ const Hero = () => {
 
       {/* ── Content Container ── */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between pb-24">
-        
+
         {/* Left Side: Text Content */}
         <div className="max-w-3xl mt-8 w-full">
           {/* Eyebrow badge */}
@@ -126,12 +126,7 @@ const Hero = () => {
           </div>
 
           {/* Main Title & Subtitle */}
-          <motion.div
-            key={`text-${currentSlide}`}
-            variants={textContainerVariant}
-            initial={currentSlide === 0 ? false : "hidden"}
-            animate="visible"
-          >
+          <div key={`text-${currentSlide}`} className="transition-opacity duration-300">
             {/* Single SEO-correct H1 — Google reads this as the page headline */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[1.1] tracking-tight mb-6 drop-shadow-md">
               <span className="text-xs sm:text-sm font-black text-[#FF4D4D] tracking-[0.2em] uppercase block mb-3">
@@ -140,7 +135,7 @@ const Hero = () => {
               <span className="text-white block">{current.title}</span>
               <span className="text-[#FF6B6B] block">{current.highlight}</span>
             </h1>
-            
+
             <p className="text-white font-bold mb-4 text-lg sm:text-xl md:text-2xl drop-shadow-md line-clamp-2">
               {current.subtitle}
             </p>
@@ -148,7 +143,7 @@ const Hero = () => {
             <p className="text-gray-200 text-sm sm:text-base leading-relaxed mb-10 max-w-xl font-medium line-clamp-3">
               {current.body}
             </p>
-          </motion.div>
+          </div>
 
           {/* ── CTA Buttons ── */}
           <div className="flex flex-wrap gap-3 sm:gap-4 mb-8">
@@ -170,23 +165,23 @@ const Hero = () => {
 
         {/* Right Side: Glassmorphism Spec Cards (Desktop Only) */}
         <div className="hidden lg:flex flex-col gap-4 mt-12 mr-12 perspective-1000">
-           <AnimatePresence mode="wait">
-             <motion.div
-               key={`specs-${currentSlide}`}
-               initial={{ opacity: 0, x: 30, rotateY: -10 }}
-               animate={{ opacity: 1, x: 0, rotateY: 0 }}
-               exit={{ opacity: 0, x: -20 }}
-               transition={{ duration: 0.5, type: "spring", bounce: 0.3 }}
-               className="flex flex-col gap-4"
-             >
-               {current.specs.map((spec, i) => (
-                 <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-lg shadow-2xl w-64 transform transition-transform hover:scale-105 hover:bg-white/15">
-                   <p className="text-[#FF6B6B] text-[10px] font-black uppercase tracking-widest mb-1">{spec.label}</p>
-                   <p className="text-white text-lg font-bold">{spec.value}</p>
-                 </div>
-               ))}
-             </motion.div>
-           </AnimatePresence>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`specs-${currentSlide}`}
+              initial={{ opacity: 0, x: 30, rotateY: -10 }}
+              animate={{ opacity: 1, x: 0, rotateY: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.5, type: "spring", bounce: 0.3 }}
+              className="flex flex-col gap-4"
+            >
+              {current.specs.map((spec, i) => (
+                <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-lg shadow-2xl w-64 transform transition-transform hover:scale-105 hover:bg-white/15">
+                  <p className="text-[#FF6B6B] text-[10px] font-black uppercase tracking-widest mb-1">{spec.label}</p>
+                  <p className="text-white text-lg font-bold">{spec.value}</p>
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
@@ -221,11 +216,10 @@ const Hero = () => {
             className="p-2 flex items-center justify-center focus:outline-none"
           >
             <span
-              className={`rounded-full transition-all duration-500 block ${
-                idx === currentSlide
+              className={`rounded-full transition-all duration-500 block ${idx === currentSlide
                   ? "w-10 sm:w-12 h-1.5 sm:h-2 bg-[#D62B2B] shadow-[0_0_10px_rgba(214,43,43,0.8)]"
                   : "w-2 sm:w-2.5 h-1.5 sm:h-2 bg-white/30 hover:bg-white/70"
-              }`}
+                }`}
             />
           </button>
         ))}
@@ -240,7 +234,7 @@ const Hero = () => {
               className="flex items-center gap-2 text-white/95 text-xs sm:text-sm font-bold hover:text-white transition-colors group min-h-[44px] py-1"
             >
               <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-                 <FaPhone size={11} />
+                <FaPhone size={11} />
               </div>
               <span className="hidden sm:inline">0768 351 483</span>
               <span className="sm:hidden">Call</span>
@@ -252,7 +246,7 @@ const Hero = () => {
               className="flex items-center gap-2 text-white/95 text-xs sm:text-sm font-bold hover:text-white transition-colors group min-h-[44px] py-1"
             >
               <div className="w-7 h-7 rounded-full bg-[#1a8a44] flex items-center justify-center group-hover:scale-110 shadow-[0_0_10px_rgba(37,211,102,0.4)] transition-transform">
-                 <FaWhatsapp size={13} className="text-white" />
+                <FaWhatsapp size={13} className="text-white" />
               </div>
               <span>WhatsApp</span>
             </a>

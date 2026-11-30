@@ -89,6 +89,20 @@ const nextConfig: NextConfig = {
       { source: "/inventory/", destination: "/vehicles/", permanent: true },
       { source: "/bikes", destination: "/vehicles/", permanent: true },
       { source: "/bikes/", destination: "/vehicles/", permanent: true },
+      // Historical routes & legacy platform URLs to resolve 404s
+      { source: "/cars/:path*", destination: "/vehicles/", permanent: true },
+      { source: "/import/:path*", destination: "/vehicles/", permanent: true },
+      { source: "/marketplace/:path*", destination: "/vehicles/", permanent: true },
+      { source: "/valuation/:path*", destination: "/loan-calculator/", permanent: true },
+      { source: "/2023/:path*", destination: "/blog/", permanent: true },
+      { source: "/2024/:path*", destination: "/blog/", permanent: true },
+      { source: "/2025/:path*", destination: "/blog/", permanent: true },
+      { source: "/admin/customers", destination: "/admin/", permanent: true },
+      { source: "/admin/customers/", destination: "/admin/", permanent: true },
+      { source: "/admin/sales", destination: "/admin/", permanent: true },
+      { source: "/admin/sales/", destination: "/admin/", permanent: true },
+      { source: "/admin/analytics", destination: "/admin/", permanent: true },
+      { source: "/admin/analytics/", destination: "/admin/", permanent: true },
     ];
   },
 

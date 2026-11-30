@@ -38,6 +38,7 @@ export default function FeaturedVehicleCard({ v }: Props) {
           src={v.img}
           alt={v.title}
           fill
+          loading="lazy"
           className="object-contain p-2 transition-transform duration-500 group-hover:scale-110"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />

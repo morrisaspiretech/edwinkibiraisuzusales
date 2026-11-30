@@ -1,5 +1,5 @@
 import { prisma } from "@repo/database";
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -15,11 +15,11 @@ export default async function VehicleDetailsPage({ params }: { params: Promise<{
     });
   } catch (err) {
     console.error("Error fetching vehicle:", err);
-    redirect("/vehicles/");
+    permanentRedirect("/vehicles/");
   }
 
   if (!car) {
-    redirect("/vehicles/");
+    permanentRedirect("/vehicles/");
   }
 
   const m = car.model.toLowerCase();
@@ -42,5 +42,5 @@ export default async function VehicleDetailsPage({ params }: { params: Promise<{
     target = "/trucks/";
   }
 
-  redirect(target);
+  permanentRedirect(target);
 }
