@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import Navbar from "@/components/layout/Navbar";
 import { FaShieldAlt, FaSuitcase, FaMountain, FaChild } from "react-icons/fa";
 
 export const metadata: Metadata = {
@@ -77,7 +78,7 @@ export default function MuXHub() {
         "price": "8600000",
         "priceValidUntil": "2027-12-31",
         "availability": "https://schema.org/InStock",
-        "url": "https://www.edwinkibiraisuzusales.co.ke/vehicles/mu-x",
+        "url": "https://www.edwinkibiraisuzusales.co.ke/vehicles/mu-x/",
         "seller": {
           "@type": "AutoDealer",
           "name": "Edwin Kibirai Isuzu Sales",
@@ -107,13 +108,13 @@ export default function MuXHub() {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.edwinkibiraisuzusales.co.ke",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Isuzu mu-X",
-          "item": "https://www.edwinkibiraisuzusales.co.ke/vehicles/mu-x",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/vehicles/mu-x/",
         },
       ],
     },
@@ -121,6 +122,7 @@ export default function MuXHub() {
 
   return (
     <div className="bg-white min-h-screen">
+      <Navbar />
       {/* Structured Schema Data */}
       <script
         type="application/ld+json"
@@ -166,27 +168,29 @@ export default function MuXHub() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-white border border-gray-200 rounded-xl p-8 shadow-sm hover:shadow-md transition">
-            <h3 className="text-3xl font-bold text-red-600 mb-2">1.9L RZ4E-TC</h3>
+          <Link href="/vehicles/mu-x-1900cc/" className="bg-white border border-gray-200 rounded-xl p-8 shadow-sm hover:shadow-md hover:border-red-600 transition block">
+            <h3 className="text-3xl font-bold text-red-600 mb-2">1.9L RZ4E-TC (LS-U)</h3>
             <h4 className="text-lg font-semibold text-gray-900 mb-4">The Efficiency Master</h4>
             <p className="text-gray-600 mb-6">Perfect for urban commuting, executive transport, and school runs. This advanced lightweight engine delivers incredible fuel economy while still producing 110kW of power and 350Nm of torque.</p>
-            <ul className="space-y-2 text-sm font-medium text-gray-700">
+            <ul className="space-y-2 text-sm font-medium text-gray-700 mb-4">
               <li>✓ Exceptional fuel consumption</li>
               <li>✓ Lower emissions</li>
               <li>✓ Smooth 6-speed automatic</li>
             </ul>
-          </div>
+            <span className="inline-block text-xs font-black uppercase tracking-wider text-red-600">View MU-X 1900cc Specs &amp; Price →</span>
+          </Link>
           
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-8 shadow-sm hover:shadow-md transition">
-            <h3 className="text-3xl font-bold text-red-600 mb-2">3.0L 4JJ3-TCX</h3>
+          <Link href="/vehicles/mu-x-3000cc/" className="bg-gray-50 border border-gray-200 rounded-xl p-8 shadow-sm hover:shadow-md hover:border-red-600 transition block">
+            <h3 className="text-3xl font-bold text-red-600 mb-2">3.0L 4JJ3-TCX (LS-T)</h3>
             <h4 className="text-lg font-semibold text-gray-900 mb-4">The Safari Powerhouse</h4>
             <p className="text-gray-600 mb-6">Built for cross-country touring, heavy towing, and steep off-road inclines. Derived from Isuzu's commercial trucks, this 140kW / 450Nm engine is virtually indestructible.</p>
-            <ul className="space-y-2 text-sm font-medium text-gray-700">
+            <ul className="space-y-2 text-sm font-medium text-gray-700 mb-4">
               <li>✓ Massive low-end torque</li>
               <li>✓ 3,500kg towing capacity</li>
               <li>✓ Built for severe off-road use</li>
             </ul>
-          </div>
+            <span className="inline-block text-xs font-black uppercase tracking-wider text-red-600">View MU-X 3000cc Specs &amp; Price →</span>
+          </Link>
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import WhatsAppEnquiryForm from "@/components/forms/WhatsAppEnquiryForm";
+import Navbar from "@/components/layout/Navbar";
 import Image from "next/image";
 
 export const metadata = {
@@ -12,6 +13,7 @@ export const metadata = {
 export default function GetQuotePage() {
   return (
     <main className="min-h-screen bg-[#f8f9fa]">
+      <Navbar />
       {/* ── HEADER ── */}
       <section className="bg-[#0d0d0d] pt-32 pb-24 px-4 sm:px-6 relative overflow-hidden">
         {/* Background Accent */}

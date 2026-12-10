@@ -13,9 +13,9 @@ import type { Metadata } from "next";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Best Isuzu Dealer Kenya | Edwin Kibirai Isuzu Sales — Trucks, Pickups, Buses & SUVs Nairobi",
+  title: "Authorized Isuzu Dealer Kenya | Edwin Kibirai Isuzu Sales",
   description:
-    "Ranked best Isuzu dealer in Kenya. Buy brand-new Isuzu trucks (FRR 90, NLR, NQR, NMR, FVR, FVZ Tipper), D-Max pickups, MU-X 7-seater SUVs & UD Quester prime movers at Edwin Kibirai Isuzu Sales on Enterprise Road, Nairobi. Up to 100% bank asset financing with 48h approval, official warranty & delivery across Kenya. Call 0768 351 483.",
+    "Buy brand-new Isuzu trucks (FRR, NLR, NQR, FVZ), D-Max pickups, MU-X SUVs & buses on Enterprise Road, Nairobi. Up to 100% bank financing & official warranty. Call 0768 351 483.",
   keywords: [
     "best Isuzu dealer Kenya", "best Isuzu dealer in Kenya", "best Isuzu dealer Nairobi", "Isuzu dealer Kenya",
     "Edwin Kibirai Isuzu", "Edwin Kibira Isuzu", "Edwin Kibirai Isuzu Sales", "Edwin Kibira Isuzu Sales",

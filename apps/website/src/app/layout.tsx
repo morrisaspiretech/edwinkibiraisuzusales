@@ -20,11 +20,11 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: {
-    default: "Best Isuzu Dealer Kenya | Edwin Kibirai Isuzu Sales — Trucks, Pickups, Buses & SUVs Nairobi",
+    default: "Authorized Isuzu Dealer Kenya | Edwin Kibirai Isuzu Sales",
     template: "%s | Edwin Kibirai Isuzu Sales Kenya",
   },
   description:
-    "Looking for the best Isuzu dealer in Kenya? Buy brand-new Isuzu trucks (FRR 90, NLR, NQR, NMR, FVR, FVZ Tipper), D-Max pickups (Single & Double Cab), MU-X 7-seater SUVs & UD Quester at Edwin Kibirai Isuzu Sales on Enterprise Road, Nairobi. Up to 100% bank asset financing, official Isuzu East Africa warranty & fast delivery across Kenya. Call 0768 351 483.",
+    "Buy brand-new Isuzu trucks (FRR, NLR, NQR, FVZ), D-Max pickups, MU-X SUVs & buses on Enterprise Road, Nairobi. Up to 100% bank financing & official warranty. Call 0768 351 483.",
   keywords: [
     "best Isuzu dealer Kenya", "best Isuzu dealer in Kenya", "best Isuzu dealer Nairobi", "Isuzu dealer Kenya",
     "buy Isuzu Kenya", "Edwin Kibirai Isuzu", "Edwin Kibira Isuzu", "Edwin Kibirai Isuzu Sales", "Edwin Kibira Isuzu Sales",

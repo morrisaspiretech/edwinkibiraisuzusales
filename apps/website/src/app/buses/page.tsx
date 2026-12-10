@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
 import { FaBus, FaGraduationCap, FaUsers, FaRoad, FaShieldAlt, FaPhoneAlt, FaFileInvoiceDollar } from "react-icons/fa";
 
 export const metadata: Metadata = {
@@ -56,13 +57,13 @@ export default function BusesHub() {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.edwinkibiraisuzusales.co.ke",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Buses",
-          "item": "https://www.edwinkibiraisuzusales.co.ke/buses",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/buses/",
         },
       ],
     },
@@ -70,6 +71,7 @@ export default function BusesHub() {
 
   const busCategories = [
     {
+      id: "bus-nmr-26",
       seats: "25 - 29 Seater",
       chassis: "Isuzu NMR 85H / NPS 81H (4x4)",
       engine: "4JJ1 / 4HK1-TCN Turbo Diesel",
@@ -78,6 +80,7 @@ export default function BusesHub() {
       features: "High maneuverability in tight estate streets, lower initial investment, low fuel consumption.",
     },
     {
+      id: "bus-nqr-33",
       seats: "31 - 33 Seater (Kenya's #1 Choice)",
       chassis: "Isuzu NQR 81K / Isuzu FRR 90 Bus Chassis",
       engine: "4HK1-TCC (5.2L Turbo Intercooled)",
@@ -86,6 +89,7 @@ export default function BusesHub() {
       features: "Robust rear air brakes or hydraulic assist, heavy leaf springs built for rough terrain, high resale value.",
     },
     {
+      id: "bus-frr90n-51",
       seats: "45 - 51 Seater",
       chassis: "Isuzu FVR 34S / FVR 90 Bus Chassis",
       engine: "6HK1-TCN 7.8L 6-Cylinder Heavy Diesel",
@@ -94,6 +98,7 @@ export default function BusesHub() {
       features: "Extra underfloor luggage space, heavy-duty chassis rails, dual circuit air brakes with ABS.",
     },
     {
+      id: "bus-fvr34-67-4x2",
       seats: "62 - 67 Seater (Heavy Capacity)",
       chassis: "Isuzu FVR 34 Bus / Heavy Inter-City Chassis",
       engine: "6HK1-TCS Heavy Commercial Powertrain",
@@ -105,6 +110,7 @@ export default function BusesHub() {
 
   return (
     <div className="bg-white min-h-screen text-[#1a1a1a]">
+      <Navbar />
       {/* Structured Schema Data */}
       <script
         type="application/ld+json"
@@ -125,7 +131,7 @@ export default function BusesHub() {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/get-quote/?category=Isuzu+Bus"
+              href="/get-quote/"
               className="bg-black hover:bg-neutral-800 text-white font-bold text-sm uppercase px-8 py-3.5 rounded shadow-lg transition-all"
             >
               Get Bus Quotation
@@ -177,16 +183,16 @@ export default function BusesHub() {
 
               <div className="flex gap-3">
                 <Link
-                  href={`/get-quote/?model=${encodeURIComponent(bus.chassis)}`}
+                  href={`/vehicles/${bus.id}/`}
                   className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-center text-xs py-2.5 rounded transition"
                 >
-                  Request Proforma Invoice
+                  View Bus Model & Price
                 </Link>
                 <Link
-                  href="/contact/"
+                  href={`/get-quote/#model=${encodeURIComponent(bus.id)}`}
                   className="px-4 py-2.5 border border-gray-300 hover:bg-gray-100 text-xs font-semibold rounded text-gray-700 transition"
                 >
-                  Enquire Body Spec
+                  Request Quote
                 </Link>
               </div>
             </div>

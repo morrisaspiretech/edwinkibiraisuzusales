@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
 import { FaTruck, FaIndustry, FaCogs, FaGasPump, FaCheckCircle, FaPhoneAlt, FaFileAlt } from "react-icons/fa";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default function TrucksHub() {
 
   const lightDuty = [
     {
+      id: "n-series-nlr",
       model: "Isuzu NLR 77 E",
       category: "Light Duty (N-Series)",
       engine: "4JH1-TC 3.0L Turbo Diesel",
@@ -51,6 +53,7 @@ export default function TrucksHub() {
       idealFor: "Urban courier, bakery, FMCG distribution, narrow city access",
     },
     {
+      id: "n-series-nmr85",
       model: "Isuzu NMR 85 H",
       category: "Light Duty (N-Series)",
       engine: "4JJ1-TC 3.0L Common Rail",
@@ -61,6 +64,7 @@ export default function TrucksHub() {
       idealFor: "Supermarket logistics, furniture transport, medium urban deliveries",
     },
     {
+      id: "n-series-nqr81",
       model: "Isuzu NQR 81 K",
       category: "Light-to-Medium Duty (N-Series)",
       engine: "4HK1-TCN 5.2L Turbo Intercooled",
@@ -71,6 +75,7 @@ export default function TrucksHub() {
       idealFor: "Hardware cargo, beverage distribution, medium box body logistics",
     },
     {
+      id: "n-series-nqr-xtra",
       model: "Isuzu NQR Xtra Long",
       category: "High Volume Light Duty",
       engine: "4HK1-TCN 5.2L Turbo Intercooled",
@@ -81,6 +86,7 @@ export default function TrucksHub() {
       idealFor: "High volume, low density goods (mattresses, plastics, agricultural cartons)",
     },
     {
+      id: "n-series-nps",
       model: "Isuzu NPS 81 H (4x4)",
       category: "All-Terrain 4WD Truck",
       engine: "4HK1-TCN 5.2L Turbo Diesel",
@@ -94,6 +100,7 @@ export default function TrucksHub() {
 
   const mediumHeavyDuty = [
     {
+      id: "f-series-frr90n",
       model: "Isuzu FRR 90 N",
       category: "Medium Duty King (F-Series)",
       engine: "4HK1-TCC 5.2L Turbo Intercooled",
@@ -104,6 +111,7 @@ export default function TrucksHub() {
       idealFor: "Inter-county long haul, grain transport, 33-seater bus chassis, general cargo",
     },
     {
+      id: "f-series-fvr90l",
       model: "Isuzu FVR 90 L / P",
       category: "Heavy Medium Duty (4x2)",
       engine: "6HK1-TCN 7.8L 6-Cylinder Diesel",
@@ -114,6 +122,7 @@ export default function TrucksHub() {
       idealFor: "Heavy bulk cargo, medium fuel tankers, flatbeds with crane",
     },
     {
+      id: "f-series-fvz34n",
       model: "Isuzu FTS 34 K / L (4x4)",
       category: "Severe-Duty 4WD Heavy Truck",
       engine: "6HK1-TCN 7.8L 6-Cylinder Turbo",
@@ -124,6 +133,7 @@ export default function TrucksHub() {
       idealFor: "Military, disaster response, unpaved mining & drilling corridors",
     },
     {
+      id: "f-series-fvz34n",
       model: "Isuzu FVZ 34 N Tipper",
       category: "Heavy Tipper Chassis (6x4)",
       engine: "6HK1-TCS 7.8L Heavy Duty Turbo",
@@ -134,6 +144,7 @@ export default function TrucksHub() {
       idealFor: "Quarries, sand harvesting, road construction, heavy ballast transport",
     },
     {
+      id: "f-series-fvz34t",
       model: "Isuzu FVZ 34 T Cargo",
       category: "Heavy Long-Wheelbase Cargo (6x4)",
       engine: "6HK1-TCS 7.8L 6-Cylinder Turbo",
@@ -144,6 +155,7 @@ export default function TrucksHub() {
       idealFor: "Heavy agricultural haulage (tea, coffee, sugarcane), drop side and container chassis",
     },
     {
+      id: "movers",
       model: "UD Quester GWE 460 AMT",
       category: "Extra Heavy Commercial (6x4 Tractor Only)",
       engine: "GH11E 10.8L Turbo Diesel (Euro 3/5)",
@@ -154,6 +166,7 @@ export default function TrucksHub() {
       idealFor: "Northern Corridor cross-border transit, heavy 40ft container haulage, clinker & bulk cargo",
     },
     {
+      id: "movers",
       model: "UD Quester GWE 440 AMT",
       category: "Extra Heavy Commercial (6x4 Tractor Only)",
       engine: "GH11E 10.8L Turbo Diesel (Euro 3/5)",
@@ -164,6 +177,7 @@ export default function TrucksHub() {
       idealFor: "Mombasa-Nairobi-Kampala container freight, fuel tankers, cement & clinker haulage",
     },
     {
+      id: "movers",
       model: "UD Quester GWE 420 MT",
       category: "Extra Heavy Commercial (6x4 Tractor Only)",
       engine: "GH11E 10.8L Turbo Diesel (Euro 3/5)",
@@ -205,13 +219,13 @@ export default function TrucksHub() {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.edwinkibiraisuzusales.co.ke",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Commercial Trucks",
-          "item": "https://www.edwinkibiraisuzusales.co.ke/trucks",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/trucks/",
         },
       ],
     },
@@ -219,6 +233,7 @@ export default function TrucksHub() {
 
   return (
     <div className="bg-white min-h-screen text-[#1a1a1a]">
+      <Navbar />
       {/* Structured Schema Data */}
       <script
         type="application/ld+json"
@@ -289,16 +304,16 @@ export default function TrucksHub() {
 
               <div className="flex gap-2 mt-4 pt-3 border-t border-gray-200">
                 <Link
-                  href={`/get-quote/?model=${encodeURIComponent(truck.model)}`}
+                  href={`/vehicles/${truck.id}/`}
                   className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-center text-xs py-2 rounded transition"
                 >
-                  Get Quote
+                  View Specs & Price
                 </Link>
                 <Link
-                  href="/book-test-drive/"
+                  href={`/get-quote/#model=${encodeURIComponent(truck.id)}`}
                   className="px-3 py-2 border border-gray-300 hover:bg-white text-xs font-semibold rounded text-gray-700 transition"
                 >
-                  Book Demo
+                  Get Quote
                 </Link>
               </div>
             </div>
@@ -342,16 +357,16 @@ export default function TrucksHub() {
 
                 <div className="flex gap-2 mt-4 pt-3 border-t border-gray-200">
                   <Link
-                    href={`/get-quote/?model=${encodeURIComponent(truck.model)}`}
+                    href={`/vehicles/${truck.id}/`}
                     className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-center text-xs py-2 rounded transition"
                   >
-                    Request Proforma
+                    View Specs & Price
                   </Link>
                   <Link
-                    href="/loan-calculator/"
+                    href={`/get-quote/#model=${encodeURIComponent(truck.id)}`}
                     className="px-3 py-2 border border-gray-300 hover:bg-gray-100 text-xs font-semibold rounded text-gray-700 transition"
                   >
-                    Finance
+                    Get Quote
                   </Link>
                 </div>
               </div>

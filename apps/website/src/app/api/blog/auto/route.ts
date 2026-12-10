@@ -144,8 +144,8 @@ Return ONLY a valid JSON object:
     fs.writeFileSync(postsFile, postsContent, "utf-8");
 
     // ── TRIGGER AUTHORIZED SEO ROBOT ──
-    const newPostUrl = `https://www.edwinkibiraisuzusales.co.ke/blog/${postData.slug}`;
-    const blogIndexUrl = `https://www.edwinkibiraisuzusales.co.ke/blog`;
+    const newPostUrl = `https://www.edwinkibiraisuzusales.co.ke/blog/${postData.slug}/`;
+    const blogIndexUrl = `https://www.edwinkibiraisuzusales.co.ke/blog/`;
     const sitemapUrl = `https://www.edwinkibiraisuzusales.co.ke/sitemap.xml`;
 
     // Asynchronously notify IndexNow and ping search engines

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { VEHICLES_DATA } from '@/data/vehicles';
 import { 
   FaStore, FaHardHat, FaTractor, FaTruck, FaWater, 
@@ -28,6 +28,16 @@ export default function WhatsAppEnquiryForm() {
   const [name, setName] = useState('');
   const [location, setLocation] = useState('');
   const [payment, setPayment] = useState('');
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash.startsWith('#model=')) {
+      const preselected = decodeURIComponent(hash.replace('#model=', ''));
+      if (VEHICLES_DATA[preselected]) {
+        setModel(preselected);
+      }
+    }
+  }, []);
 
   // Extract list of vehicles
   const vehiclesList = Object.values(VEHICLES_DATA).map(v => ({

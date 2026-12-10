@@ -75,10 +75,10 @@ export default function DMaxHub() {
         "@type": "Offer",
         "@context": "https://schema.org",
         "priceCurrency": "KES",
-        "price": "4450000",
+        "price": "3890000",
         "priceValidUntil": "2027-12-31",
         "availability": "https://schema.org/InStock",
-        "url": "https://www.edwinkibiraisuzusales.co.ke/vehicles/d-max",
+        "url": "https://www.edwinkibiraisuzusales.co.ke/vehicles/d-max/",
         "seller": {
           "@type": "AutoDealer",
           "name": "Edwin Kibirai Isuzu Sales",
@@ -108,23 +108,23 @@ export default function DMaxHub() {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.edwinkibiraisuzusales.co.ke",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Isuzu D-Max",
-          "item": "https://www.edwinkibiraisuzusales.co.ke/vehicles/d-max",
+          "item": "https://www.edwinkibiraisuzusales.co.ke/vehicles/d-max/",
         },
       ],
     },
   ];
 
   const models = [
-    { name: "D-MAX Single Cab 4x2", use: "Urban deliveries, light commercial", payload: "1,150 kg", engine: "1.9L / 2.5L Turbo Diesel" },
-    { name: "D-MAX Single Cab 4x4", use: "Farming, construction, off-road cargo", payload: "1,100 kg", engine: "3.0L Turbo Diesel (4JJ3)" },
-    { name: "D-MAX Double Cab 4x2", use: "Family & business hybrid, fleet supervisors", payload: "1,050 kg", engine: "1.9L / 2.5L Turbo Diesel" },
-    { name: "D-MAX Double Cab 4x4", use: "Extreme off-road, premium lifestyle, NGOs", payload: "1,000 kg", engine: "3.0L Turbo Diesel (4JJ3)" },
+    { id: "tfr87-4x2", name: "D-MAX Single Cab 4x2", use: "Urban deliveries, light commercial", payload: "1,150 kg", engine: "1.9L Turbo Diesel" },
+    { id: "tfs87-4x4-manual", name: "D-MAX Single Cab 4x4", use: "Farming, construction, off-road cargo", payload: "1,100 kg", engine: "1.9L / 3.0L Turbo Diesel" },
+    { id: "tfs87-double-manual", name: "D-MAX Double Cab 4x4 (1.9L)", use: "Family & business hybrid, fleet supervisors", payload: "1,050 kg", engine: "1.9L BluePower Diesel" },
+    { id: "tfs40-double-auto", name: "D-MAX Double Cab 4x4 (3.0L)", use: "Extreme off-road, premium lifestyle, NGOs", payload: "1,000 kg", engine: "3.0L Turbo Diesel (4JJ3)" },
   ];
 
   return (
@@ -177,7 +177,7 @@ export default function DMaxHub() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {models.map((model, idx) => (
-            <div key={idx} className="bg-gray-50 border border-gray-200 rounded-lg p-6 hover:shadow-lg transition">
+            <Link key={idx} href={`/vehicles/${model.id}/`} className="bg-gray-50 border border-gray-200 rounded-lg p-6 hover:shadow-lg hover:border-red-600 transition block">
               <h3 className="text-xl font-bold text-red-600 mb-2">{model.name}</h3>
               <p className="text-sm font-medium text-gray-800 mb-4">{model.use}</p>
               <div className="space-y-2 text-sm text-gray-600">
@@ -185,7 +185,8 @@ export default function DMaxHub() {
                 <p><span className="font-bold">Payload:</span> {model.payload}</p>
                 <p><span className="font-bold">Transmission:</span> Manual / Auto</p>
               </div>
-            </div>
+              <span className="inline-block mt-4 text-xs font-black uppercase tracking-wider text-red-600">View Specs &amp; Price →</span>
+            </Link>
           ))}
         </div>
       </section>
