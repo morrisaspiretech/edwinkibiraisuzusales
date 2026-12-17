@@ -2,13 +2,15 @@ import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/home/Hero";
 import Link from "next/link";
 import Image from "next/image";
-import { FaMessage, FaPhone, FaChevronRight, FaArrowRight, FaMapLocationDot, FaClock, FaCircleCheck, FaStar, FaTruckFront, FaBusSimple, FaCar, FaShieldHalved, FaWhatsapp, FaLocationDot } from "react-icons/fa6";
+import { FaMessage, FaPhone, FaChevronRight, FaArrowRight, FaMapLocationDot, FaClock, FaCircleCheck, FaTruckFront, FaBusSimple, FaCar, FaShieldHalved, FaWhatsapp, FaLocationDot } from "react-icons/fa6";
 import MovingCatalog from "@/components/home/MovingCatalog";
 import { VEHICLES_DATA } from "@/data/vehicles";
 import FeaturedVehicleCard from "@/components/inventory/FeaturedVehicleCard";
 import TikTokGallery from "@/components/TikTokGallery";
 import GoogleMapFacade from "@/components/home/GoogleMapFacade";
+import GoogleReviewsSection from "@/components/home/GoogleReviewsSection";
 import { GBP_MAP_DIRECTIONS_URL } from "@/lib/location";
+import { getSyncedGoogleReviews } from "@/lib/google-reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Metadata } from "next";
 
@@ -160,13 +162,15 @@ const WHY_FEATURES = [
 ];
 
 export default async function Home() {
+  const googleReviews = await getSyncedGoogleReviews();
+
   return (
     <main className="min-h-screen bg-white font-sans text-[#1a1a1a]">
       <link rel="preload" as="image" href="/vehicles/grouped/batch3/hero-mobile.webp" media="(max-width: 640px)" fetchPriority="high" />
       <link rel="preload" as="image" href="/vehicles/grouped/batch3/hero-desktop.webp" media="(min-width: 641px)" fetchPriority="high" />
       <Navbar />
 
-      {/* SSR sticky/fixed hero image — covers full hero canvas below navbar while content scrolls over it */}
+      {/* SSR sticky/fixed hero image — expands naturally if content needs vertical room so CTA buttons are never clipped */}
       <div
         className="relative min-h-[calc(100svh-64px)] lg:min-h-[calc(100svh-104px)] bg-[#141414]"
         style={{ clipPath: "inset(0)" }}
@@ -182,7 +186,7 @@ export default async function Home() {
             fetchPriority="high"
             decoding="sync"
             loading="eager"
-            className="object-cover object-center w-full h-full"
+            className="object-cover object-[center_62%] w-full h-full"
             style={{ display: "block" }}
           />
         </picture>
@@ -507,81 +511,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS ── */}
-      <section className="section-lazy py-14 bg-[#f9f9f9] border-t border-gray-100 overflow-hidden">
-        {/* Header */}
-        <div className="text-center mb-10 px-4">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <div className="h-1 w-10 bg-[#D62B2B]" />
-            <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Happy Clients</span>
-            <div className="h-1 w-10 bg-[#D62B2B]" />
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#1a1a1a] uppercase">
-            What Our <span className="text-[#D62B2B]">Customers Say</span>
-          </h2>
-          <p className="text-gray-600 text-sm mt-2">Real stories from real Kenyans who trust Edwin Kibira Isuzu Sales.</p>
-        </div>
-
-        {/* Row 1 — scrolls left */}
-        <div className="relative flex overflow-hidden mb-5 group">
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#f9f9f9] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#f9f9f9] to-transparent z-10 pointer-events-none" />
-          <div className="flex w-max animate-marquee gap-5 px-2">
-            {[
-              { name: "James Mwangi", role: "Fleet Owner, Nairobi", text: "I bought three NQR trucks from Edwin Kibira and the experience was seamless. Great financing terms and after-sales support has been excellent." },
-              { name: "Grace Achieng", role: "Transport Business Owner, Kisumu", text: "Edwin walked me through everything — from model selection to bank financing. Got my D-Max with zero deposit. Highly recommend their services." },
-              { name: "Peter Kamau", role: "Construction Company, Mombasa", text: "We've purchased 5 Isuzu trucks through Edwin Kibira Isuzu Sales. Transparent pricing and delivery has always been on time." },
-              { name: "Samuel Otieno", role: "Agribusiness, Nakuru", text: "Needed a reliable pickup for my farm operations. The D-Max has been absolutely incredible. Edwin helped me secure 90% bank financing with ease." },
-              { name: "Caroline Njeri", role: "School Bus Operator, Thika", text: "Edwin Kibira helped me get 2 Isuzu buses for my school transport business. The after-sale service team is always available when I need them." },
-              { name: "David Kimani", role: "Logistics Company, Nairobi", text: "Our entire delivery fleet is Isuzu N-Series from Edwin Kibira. Best investment we've ever made. Low maintenance, high uptime, every time." },
-            ].map((t, i) => (
-              <div key={i} className="flex-shrink-0 w-72 sm:w-80 bg-white p-5 border border-gray-200 border-t-4 border-t-[#D62B2B] shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex gap-0.5 mb-3" aria-hidden="true">
-                  {[...Array(5)].map((_, j) => (
-                    <FaStar key={j} size={12} className="text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-                <span className="sr-only">5 out of 5 stars rating</span>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4 italic">&ldquo;{t.text}&rdquo;</p>
-                <div>
-                  <p className="font-black text-[#1a1a1a] text-xs uppercase tracking-wide">{t.name}</p>
-                  <p className="text-[#D62B2B] text-xs font-bold">{t.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2 — scrolls right (reverse) */}
-        <div className="relative flex overflow-hidden group">
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#f9f9f9] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#f9f9f9] to-transparent z-10 pointer-events-none" />
-          <div className="flex w-max animate-marquee-reverse gap-5 px-2">
-            {[
-              { name: "Brian Omondi", role: "Contractor, Eldoret", text: "I've been running Isuzu trucks for 8 years. Switched to buying from Edwin Kibira Isuzu Sales and the service level is unmatched in Kenya." },
-              { name: "Susan Wanjiku", role: "Entrepreneur, Nairobi", text: "Bought a brand new mu-X for my family. The vehicle is a dream. Edwin's team made the entire process smooth, from financing to delivery." },
-              { name: "Ahmed Ibrahim", role: "Import/Export, Mombasa", text: "Needed reliable trucks for my port operations. Got 3 FRR trucks from Edwin. Zero downtime in 2 years. Truly the best commercial vehicles." },
-              { name: "Ruth Chebet", role: "Dairy Farmer, Rift Valley", text: "Edwin helped me get a single cab D-Max for farm use. The off-road capability is incredible and maintenance costs are very low." },
-              { name: "John Njoroge", role: "Real Estate Developer, Karen", text: "Bought an Isuzu mu-X for site visits. The 4x4 capability is phenomenal. Would absolutely buy from Edwin Kibira again without hesitation." },
-              { name: "Joseph Kiprotich", role: "Mining Company, Taita Taveta", text: "Extreme terrain demands extreme vehicles. The Isuzu D-Max 4x4 from Edwin Kibira handles everything we throw at it. Outstanding machine." },
-            ].map((t, i) => (
-              <div key={i} className="flex-shrink-0 w-72 sm:w-80 bg-white p-5 border border-gray-200 border-t-4 border-t-[#D62B2B] shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex gap-0.5 mb-3" aria-hidden="true">
-                  {[...Array(5)].map((_, j) => (
-                    <FaStar key={j} size={12} className="text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-                <span className="sr-only">5 out of 5 stars rating</span>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4 italic">&ldquo;{t.text}&rdquo;</p>
-                <div>
-                  <p className="font-black text-[#1a1a1a] text-xs uppercase tracking-wide">{t.name}</p>
-                  <p className="text-[#D62B2B] text-xs font-bold">{t.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ── VERIFIED GOOGLE BUSINESS PROFILE REVIEWS (COMPACT) ── */}
+      <GoogleReviewsSection data={googleReviews} />
 
 
       {/* ── TIKTOK SHOWCASE (COMPACT SINGLE ROW) ── */}

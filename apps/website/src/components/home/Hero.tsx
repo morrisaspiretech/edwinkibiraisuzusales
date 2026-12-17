@@ -72,7 +72,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative lg:absolute inset-0 w-full h-full min-h-[calc(100svh-64px)] lg:min-h-full overflow-hidden bg-transparent hero-section z-10 flex flex-col justify-between">
+    <section className="relative w-full min-h-[calc(100svh-64px)] lg:min-h-[calc(100svh-104px)] bg-transparent hero-section z-10 flex flex-col justify-between">
 
       {/* ── Background: Smooth Crossfade ── */}
       {/* Slide 0: SSR static image below renders directly with zero JS */}
@@ -94,7 +94,7 @@ const Hero = () => {
                 alt={current.title + " " + current.highlight}
                 loading="eager"
                 decoding="async"
-                className="object-cover object-center w-full h-full"
+                className="object-cover object-[center_58%] w-full h-full"
               />
             </picture>
             {/* Consistent dark scrim on slides 1 & 2 so white text always reads cleanly over white vehicles */}
@@ -123,12 +123,12 @@ const Hero = () => {
       </div>
 
       {/* ── Content Container ── */}
-      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 flex items-center justify-between gap-6 pt-8 pb-20 sm:pt-10 sm:pb-24">
+      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 flex items-center justify-between gap-6 py-6 sm:py-8">
 
         {/* Left Side: Text Content */}
-        <div className="max-w-2xl xl:max-w-3xl w-full pr-10 sm:pr-0">
+        <div className="max-w-2xl xl:max-w-3xl w-full pr-12 sm:pr-14">
           {/* Eyebrow badge */}
-          <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
+          <div className="flex flex-wrap items-center gap-3 mb-2.5 sm:mb-3">
             <span className="bg-[#D62B2B] text-white text-[10px] sm:text-xs font-black px-3.5 py-1.5 uppercase tracking-widest shadow-lg">
               {current.badge}
             </span>
@@ -140,19 +140,19 @@ const Hero = () => {
           {/* Main Title & Subtitle */}
           <div key={`text-${currentSlide}`} className="transition-opacity duration-300">
             {/* Single SEO-correct H1 — Google reads this as the page headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black uppercase leading-[1.08] tracking-tight mb-3 sm:mb-4 drop-shadow-md">
-              <span className="text-[11px] sm:text-xs font-black text-[#FF4D4D] tracking-[0.2em] uppercase block mb-2">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-black uppercase leading-[1.08] tracking-tight mb-2.5 sm:mb-3 drop-shadow-md">
+              <span className="text-[11px] sm:text-xs font-black text-[#FF4D4D] tracking-[0.2em] uppercase block mb-1.5">
                 Best Isuzu Dealer in Kenya · Enterprise Road Nairobi Showroom
               </span>
               <span className="text-white block">{current.title}</span>
               <span className="text-[#FF6B6B] block">{current.highlight}</span>
             </h1>
 
-            <p className="text-white font-bold mb-2 sm:mb-3 text-base sm:text-xl xl:text-2xl drop-shadow-md line-clamp-2">
+            <p className="text-white font-bold mb-1.5 sm:mb-2 text-base sm:text-lg xl:text-xl drop-shadow-md line-clamp-2">
               {current.subtitle}
             </p>
 
-            <p className="text-gray-200 text-xs sm:text-sm xl:text-base leading-relaxed mb-5 sm:mb-7 max-w-xl font-medium line-clamp-2 sm:line-clamp-3">
+            <p className="text-gray-200 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-5 max-w-xl font-medium line-clamp-2">
               {current.body}
             </p>
           </div>
@@ -218,27 +218,29 @@ const Hero = () => {
         </button>
       </div>
 
-      {/* ── Dot indicators ── */}
-      <div className="absolute bottom-14 sm:bottom-14 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 sm:gap-2">
-        {slides.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setCurrentSlide(idx)}
-            aria-label={`Go to slide ${idx + 1}`}
-            className="p-2 flex items-center justify-center focus:outline-none"
-          >
-            <span
-              className={`rounded-full transition-all duration-500 block ${idx === currentSlide
-                  ? "w-10 sm:w-12 h-1.5 sm:h-2 bg-[#D62B2B] shadow-[0_0_10px_rgba(214,43,43,0.8)]"
-                  : "w-2 sm:w-2.5 h-1.5 sm:h-2 bg-white/30 hover:bg-white/70"
-                }`}
-            />
-          </button>
-        ))}
-      </div>
+      {/* ── Bottom Bar: Dot Indicators + Quick Contact Strip (in normal flex flow so CTA buttons are never covered) ── */}
+      <div className="relative z-30 mt-auto">
+        {/* Dot indicators */}
+        <div className="flex items-center justify-center gap-1 sm:gap-2 pb-2">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className="p-2 flex items-center justify-center focus:outline-none"
+            >
+              <span
+                className={`rounded-full transition-all duration-500 block ${idx === currentSlide
+                    ? "w-10 sm:w-12 h-1.5 sm:h-2 bg-[#D62B2B] shadow-[0_0_10px_rgba(214,43,43,0.8)]"
+                    : "w-2 sm:w-2.5 h-1.5 sm:h-2 bg-white/30 hover:bg-white/70"
+                  }`}
+              />
+            </button>
+          ))}
+        </div>
 
-      {/* ── Quick Contact Strip ── */}
-      <div className="absolute bottom-0 left-0 right-0 z-30 bg-black/80 border-t border-white/10 backdrop-blur-md">
+        {/* Quick Contact Strip */}
+        <div className="bg-black/80 border-t border-white/10 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full flex items-center justify-between py-1">
           <div className="flex items-center gap-4 sm:gap-8">
             <a
@@ -272,6 +274,7 @@ const Hero = () => {
             <FaArrowRight size={14} className="text-[#D62B2B] group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
+      </div>
       </div>
     </section>
   );
