@@ -54,6 +54,24 @@ export default async function BlogPostPage({ params }: Props) {
   const relatedPosts = BLOG_POSTS.filter(p => p.id !== post.id).slice(0, 3);
   const postUrl = `https://www.edwinkibiraisuzusales.co.ke/blog/${slug}/`;
 
+  // Contextual internal money-page links so blog traffic flows directly to vehicle & finance pages
+  const contextualLinks = [
+    ...(slug.includes("dmax") ? [{ label: "Isuzu D-Max Hub & Prices", href: "/vehicles/d-max/" }, { label: "TFS 40 3.0L Double Cab", href: "/vehicles/tfs40-double-auto/" }] : []),
+    ...(slug.includes("mux") ? [{ label: "Isuzu mu-X 7-Seater Hub", href: "/vehicles/mu-x/" }, { label: "MU-X LS-T 3000cc", href: "/vehicles/mu-x-3000cc/" }] : []),
+    ...(slug.includes("frr") ? [{ label: "F-Series FRR 90N Specs & Price", href: "/vehicles/f-series-frr90n/" }, { label: "FRR 90N 51-Seater Bus", href: "/vehicles/bus-frr90n-51/" }] : []),
+    ...(slug.includes("nqr") ? [{ label: "N-Series NQR 81 Specs & Price", href: "/vehicles/n-series-nqr81/" }, { label: "NQR 33-Seater PSV Bus", href: "/vehicles/bus-nqr-33/" }] : []),
+    ...(slug.includes("nlr") ? [{ label: "N-Series NLR 77E Specs & Price", href: "/vehicles/n-series-nlr/" }] : []),
+    ...(slug.includes("nmr") ? [{ label: "N-Series NMR 85 Specs & Price", href: "/vehicles/n-series-nmr85/" }] : []),
+    ...(slug.includes("fvr") ? [{ label: "F-Series FVR 90L Truck", href: "/vehicles/f-series-fvr90l/" }, { label: "FVR 34 67-Seater Coach", href: "/vehicles/bus-fvr34-67-4x2/" }] : []),
+    ...(slug.includes("fvz") ? [{ label: "F-Series FVZ 34T Tipper", href: "/vehicles/f-series-fvz34t/" }, { label: "F-Series FVZ 34N Cargo", href: "/vehicles/f-series-fvz34n/" }] : []),
+    ...(slug.includes("gxz") || slug.includes("quester") ? [{ label: "UD Quester Prime Movers", href: "/vehicles/movers/" }] : []),
+    ...(slug.includes("bus") || slug.includes("seater") ? [{ label: "All Isuzu School & PSV Buses", href: "/buses/" }] : []),
+    ...(slug.includes("truck") || slug.includes("n-series") ? [{ label: "All Isuzu Commercial Trucks", href: "/trucks/" }] : []),
+    { label: "Complete 2026 Kenya Price List", href: "/isuzu-prices-kenya/" },
+    { label: "100% Bank Asset Financing Guide", href: "/asset-financing/" },
+    { label: "Kenya Regional Delivery Hubs", href: "/locations/" },
+  ].filter((v, idx, arr) => arr.findIndex((x) => x.href === v.href) === idx).slice(0, 6);
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -210,7 +228,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <ul className="space-y-3">
                     {post.priceFactors.map((factor, idx) => (
                       <li key={idx} className="flex gap-3 text-gray-600 leading-relaxed">
-                        <span className="text-[#D62B2B] font-black mt-1">â€¢</span>
+                        <span className="text-[#D62B2B] font-black mt-1">•</span>
                         <span>{factor}</span>
                       </li>
                     ))}
@@ -278,6 +296,24 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               )}
 
+            </div>
+
+            {/* Contextual Showroom & Financing Links */}
+            <div className="mt-10 bg-gray-50 border border-gray-200 rounded-xl p-6">
+              <h3 className="text-sm font-black text-[#1a1a1a] uppercase tracking-widest mb-4">
+                Explore Matching Showroom Models &amp; Financing
+              </h3>
+              <div className="flex flex-wrap gap-2.5">
+                {contextualLinks.map((lnk) => (
+                  <Link
+                    key={lnk.href}
+                    href={lnk.href}
+                    className="bg-white border border-gray-200 hover:border-[#D62B2B] hover:text-[#D62B2B] text-[#1a1a1a] px-4 py-2 rounded-lg text-xs font-bold transition-colors"
+                  >
+                    {lnk.label} →
+                  </Link>
+                ))}
+              </div>
             </div>
             
             {/* Share & Source Attribution */}

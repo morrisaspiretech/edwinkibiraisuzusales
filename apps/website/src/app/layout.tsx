@@ -19,24 +19,15 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Authorized Isuzu Dealer Kenya | Edwin Kibirai Isuzu Sales",
-    template: "%s | Edwin Kibirai Isuzu Sales Kenya",
-  },
+  title: "Authorized Isuzu Dealer Kenya | Edwin Kibirai Isuzu Sales",
   description:
     "Buy brand-new Isuzu trucks (FRR, NLR, NQR, FVZ), D-Max pickups, MU-X SUVs & buses on Enterprise Road, Nairobi. Up to 100% bank financing & official warranty. Call 0768 351 483.",
   keywords: [
-    "best Isuzu dealer Kenya", "best Isuzu dealer in Kenya", "best Isuzu dealer Nairobi", "Isuzu dealer Kenya",
-    "buy Isuzu Kenya", "Edwin Kibirai Isuzu", "Edwin Kibira Isuzu", "Edwin Kibirai Isuzu Sales", "Edwin Kibira Isuzu Sales",
-    "authorized Isuzu dealer Kenya", "Isuzu East Africa dealer Nairobi", "Enterprise Road Isuzu dealer",
-    "Isuzu truck price Kenya", "Isuzu D-Max price Kenya 2026", "Isuzu D-Max single cab price Kenya",
-    "Isuzu D-Max double cab price Kenya", "Isuzu D-Max 4x4 price Kenya", "Isuzu TFS87", "Isuzu TFR87", "Isuzu TFS40 3.0L",
-    "Isuzu FRR90 price Kenya", "Isuzu FRR 90 truck Nairobi", "Isuzu NLR price Kenya", "Isuzu NQR price Kenya", "Isuzu NQR 81",
-    "Isuzu NMR price Kenya", "Isuzu NMR 85", "Isuzu FVR price Kenya", "Isuzu FVZ price Kenya", "Isuzu FVZ tipper Kenya",
-    "Isuzu MU-X price Kenya", "Isuzu NPS 4x4 Kenya", "UD Quester price Kenya", "Isuzu bus price Kenya",
-    "Isuzu 33 seater bus price Kenya", "Isuzu 51 seater school bus price Kenya", "Isuzu 67 seater bus Kenya",
-    "Isuzu truck financing Kenya", "Isuzu 100 bank financing Kenya", "buy Isuzu on loan Kenya", "Isuzu asset finance Kenya",
-    "commercial vehicles Kenya", "Isuzu 4HK1 engine", "Isuzu 4JJ3 engine", "Isuzu 6HK1 engine",
+    "Isuzu dealer Kenya", "authorized Isuzu dealer Nairobi", "Isuzu Kenya price list 2026",
+    "buy Isuzu Kenya", "Edwin Kibirai Isuzu", "Edwin Kibira Isuzu", "Edwin Kibirai Isuzu Sales",
+    "Enterprise Road Isuzu dealer", "Isuzu truck price Kenya", "Isuzu D-Max price Kenya 2026",
+    "Isuzu FRR90 price Kenya", "Isuzu NQR81 price Kenya", "Isuzu FVZ tipper price Kenya",
+    "Isuzu MU-X price Kenya", "Isuzu school bus price Kenya", "Isuzu 100 bank financing Kenya",
   ],
   metadataBase: new URL("https://www.edwinkibiraisuzusales.co.ke"),
   robots: {
@@ -62,21 +53,6 @@ export const metadata: Metadata = {
     icon: "/logo.jpg",
     apple: "/logo.jpg",
     shortcut: "/logo.jpg",
-  },
-  openGraph: {
-    title: "Best Isuzu Dealer in Kenya | Edwin Kibirai Isuzu Sales Nairobi",
-    description: "Kenya's premier authorized dealership partner for brand-new Isuzu Trucks, Buses, D-Max Pickups, and MU-X SUVs. Up to 100% bank financing & official warranty. Call 0768 351 483.",
-    type: "website",
-    url: "https://www.edwinkibiraisuzusales.co.ke/",
-    siteName: "Edwin Kibirai Isuzu Sales Kenya",
-    locale: "en_KE",
-    images: [{ url: "/logo.jpg", width: 1024, height: 1024, alt: "Edwin Kibirai Isuzu Sales - Best Isuzu Dealer in Kenya" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Best Isuzu Dealer in Kenya | Edwin Kibirai Isuzu Sales",
-    description: "Buy brand-new Isuzu trucks, D-Max pickups, MU-X SUVs & buses in Kenya. Up to 100% bank financing. Call 0768 351 483.",
-    images: ["/logo.jpg"],
   },
 };
 

@@ -95,10 +95,14 @@ export default function Footer() {
             <p className="text-xs font-black uppercase tracking-widest text-[#FF6B6B] font-bold">Quick Links</p>
             <div className="flex flex-col gap-1">
               {[
+                { label: "2026 Isuzu Price List Kenya", href: "/isuzu-prices-kenya/" },
                 { label: "Isuzu D-MAX (All Models)", href: "/vehicles/d-max/" },
                 { label: "Isuzu mu-X (7-Seater SUV)", href: "/vehicles/mu-x/" },
                 { label: "Isuzu Trucks (N & F-Series, GXZ)", href: "/trucks/" },
                 { label: "Isuzu Buses (25-67 Seaters)", href: "/buses/" },
+                { label: "100% Bank Asset Financing", href: "/asset-financing/" },
+                { label: "Truck & Bus Body Building", href: "/truck-body-building/" },
+                { label: "Kenya Delivery Locations", href: "/locations/" },
                 { label: "Fleet & Corporate Solutions", href: "/fleet-sales/" },
                 { label: "Asset Financing Calculator", href: "/loan-calculator/" },
                 { label: "The Ultimate Isuzu Guide", href: "/ultimate-isuzu-guide/" },

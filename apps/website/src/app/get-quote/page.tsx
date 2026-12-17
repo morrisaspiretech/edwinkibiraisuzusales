@@ -8,6 +8,14 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.edwinkibiraisuzusales.co.ke/get-quote/',
   },
+  openGraph: {
+    title: 'Get an Official Isuzu Quote Nairobi | Edwin Kibirai Isuzu Sales',
+    description: 'Request a custom proforma invoice and asset financing quote for brand-new Isuzu vehicles in Kenya.',
+    url: 'https://www.edwinkibiraisuzusales.co.ke/get-quote/',
+    type: 'website',
+    locale: 'en_KE',
+    images: [{ url: '/vehicles/dmax-single.webp', alt: 'Get Isuzu Quote Kenya' }],
+  },
 };
 
 export default function GetQuotePage() {

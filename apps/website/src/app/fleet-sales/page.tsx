@@ -16,6 +16,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/fleet-sales/",
   },
+  openGraph: {
+    title: "Fleet & Corporate Isuzu Sales Kenya | Edwin Kibirai Isuzu Sales",
+    description: "Fleet solutions for businesses, NGOs, schools & government in Kenya. Volume pricing, custom body building & bank asset financing.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/fleet-sales/",
+    type: "website",
+    locale: "en_KE",
+    images: [{ url: "/vehicles/f-series-truck.webp", alt: "Isuzu Fleet Sales Kenya" }],
+  },
 };
 
 const industries = [

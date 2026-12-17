@@ -14,6 +14,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/trucks/",
   },
+  openGraph: {
+    title: "Isuzu Trucks Kenya Prices & Specs 2026 | Edwin Kibirai Isuzu Sales",
+    description: "Official 2026 specs & price guide for Isuzu N-Series, F-Series, Tippers & UD Quester prime movers in Nairobi, Kenya.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/trucks/",
+    type: "website",
+    locale: "en_KE",
+    images: [{ url: "/vehicles/f-series-truck.webp", alt: "Isuzu Commercial Trucks Kenya" }],
+  },
 };
 
 export default function TrucksHub() {

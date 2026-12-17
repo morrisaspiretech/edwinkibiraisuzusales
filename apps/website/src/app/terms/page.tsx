@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/terms/",
   },
+  openGraph: {
+    title: "Terms of Service | Edwin Kibirai Isuzu Sales",
+    description: "Terms and conditions for Edwin Kibirai Isuzu Sales Kenya.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/terms/",
+    type: "website",
+  },
 };
 
 export default function TermsOfServicePage() {

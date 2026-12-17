@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/vehicles/d-max/",
   },
+  openGraph: {
+    title: "Isuzu D-MAX Kenya Prices 2026 | Single Cab & Double Cab 4x4",
+    description: "Official 2026 Isuzu D-MAX price guide in Kenya. Single Cab from Ksh 3.89M, Double Cab 4x4 up to Ksh 8.9M with up to 100% financing.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/vehicles/d-max/",
+    type: "website",
+    locale: "en_KE",
+    images: [{ url: "/vehicles/grouped/batch3/3.jpeg", alt: "Isuzu D-MAX Kenya" }],
+  },
 };
 
 export default function DMaxHub() {
@@ -75,16 +83,53 @@ export default function DMaxHub() {
         "@type": "Offer",
         "@context": "https://schema.org",
         "priceCurrency": "KES",
+        "itemCondition": "https://schema.org/NewCondition",
         "price": "3890000",
+        "validFrom": "2026-01-01",
         "priceValidUntil": "2027-12-31",
         "availability": "https://schema.org/InStock",
         "url": "https://www.edwinkibiraisuzusales.co.ke/vehicles/d-max/",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "KE",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+          "merchantReturnDays": 0,
+          "returnMethod": "https://schema.org/ReturnInStore",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "KES"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "KE"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 7,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 14,
+              "unitCode": "DAY"
+            }
+          }
+        },
         "seller": {
           "@type": "AutoDealer",
           "name": "Edwin Kibirai Isuzu Sales",
           "telephone": "+254768351483",
           "email": "edwin@cfg.co.ke",
-          "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" }
+          "address": { "@type": "PostalAddress", "streetAddress": "Enterprise Road", "addressLocality": "Nairobi", "addressCountry": "KE" }
         }
       }
     },

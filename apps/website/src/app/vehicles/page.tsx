@@ -16,6 +16,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/vehicles/",
   },
+  openGraph: {
+    title: "Isuzu Kenya Prices & Vehicle Showroom 2026 | Edwin Kibirai Isuzu Sales",
+    description: "Official 2026 Isuzu showroom in Kenya. Explore D-Max Pickups, mu-X SUVs, N-Series & F-Series Trucks, and Buses in Nairobi.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/vehicles/",
+    type: "website",
+    locale: "en_KE",
+    images: [{ url: "/vehicles/f-series-truck.webp", alt: "Edwin Kibirai Isuzu Showroom" }],
+  },
 };
 
 export default function ShowroomPage() {

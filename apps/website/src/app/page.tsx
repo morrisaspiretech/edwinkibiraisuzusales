@@ -337,6 +337,31 @@ export default async function Home() {
               </tbody>
             </table>
           </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 bg-white border border-gray-200 rounded-lg p-5">
+            <div className="flex flex-wrap gap-2.5">
+              <Link href="/isuzu-prices-kenya/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
+                Full 29-Model Price List →
+              </Link>
+              <Link href="/asset-financing/" className="bg-[#1a1a1a] hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
+                100% Bank Asset Financing
+              </Link>
+              <Link href="/truck-body-building/" className="border border-gray-300 hover:border-[#D62B2B] text-[#1a1a1a] px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
+                Truck &amp; Bus Body Building
+              </Link>
+              <Link href="/locations/" className="border border-gray-300 hover:border-[#D62B2B] text-[#1a1a1a] px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
+                Nationwide Delivery (47 Counties)
+              </Link>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600">
+              <span className="font-bold uppercase tracking-wider text-gray-500">Regional Hubs:</span>
+              {["nairobi", "mombasa", "nakuru", "kisumu", "eldoret", "thika", "nyeri", "meru", "kisii", "machakos"].map((city) => (
+                <Link key={city} href={`/locations/${city}/`} className="capitalize font-semibold text-[#1a1a1a] hover:text-[#D62B2B] hover:underline">
+                  {city}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

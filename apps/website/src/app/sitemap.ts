@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/data/posts";
 import { VEHICLES_DATA } from "@/data/vehicles";
+import { KENYA_LOCATIONS } from "@/data/locations";
 
 const BASE_URL = "https://www.edwinkibiraisuzusales.co.ke";
 const TODAY = new Date();
@@ -12,6 +13,36 @@ const staticRoutes: MetadataRoute.Sitemap = [
     lastModified: TODAY,
     changeFrequency: "daily",
     priority: 1.0,
+  },
+  {
+    url: `${BASE_URL}/isuzu-prices-kenya/`,
+    lastModified: TODAY,
+    changeFrequency: "daily",
+    priority: 0.98,
+  },
+  {
+    url: `${BASE_URL}/asset-financing/`,
+    lastModified: TODAY,
+    changeFrequency: "weekly",
+    priority: 0.92,
+  },
+  {
+    url: `${BASE_URL}/truck-body-building/`,
+    lastModified: TODAY,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/locations/`,
+    lastModified: TODAY,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/videos/tfs40-double-cab/`,
+    lastModified: TODAY,
+    changeFrequency: "monthly",
+    priority: 0.75,
   },
   {
     url: `${BASE_URL}/vehicles/`,
@@ -111,6 +142,14 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
 ];
 
+// Regional Kenya Location Hubs
+const locationRoutes: MetadataRoute.Sitemap = Object.keys(KENYA_LOCATIONS).map((city) => ({
+  url: `${BASE_URL}/locations/${city}/`,
+  lastModified: TODAY,
+  changeFrequency: "weekly" as const,
+  priority: 0.88,
+}));
+
 // Dynamically generate all 29 verified Isuzu vehicle model pages
 const vehicleModelRoutes: MetadataRoute.Sitemap = Object.keys(VEHICLES_DATA).map((model) => ({
   url: `${BASE_URL}/vehicles/${model}/`,
@@ -135,5 +174,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticRoutes, ...vehicleModelRoutes, ...blogRoutes];
+  return [...staticRoutes, ...locationRoutes, ...vehicleModelRoutes, ...blogRoutes];
 }

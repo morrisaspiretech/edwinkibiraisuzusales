@@ -198,6 +198,8 @@ const Navbar = () => {
               </div>
             ))}
 
+            <NavLink href="/isuzu-prices-kenya/">Prices</NavLink>
+            <NavLink href="/asset-financing/">Financing</NavLink>
             <NavLink href="/about/">About</NavLink>
             <NavLink href="/blog/">Blog</NavLink>
             <NavLink href="/contact/">Contact</NavLink>
@@ -303,6 +305,10 @@ const Navbar = () => {
           </div>
         ))}
 
+        <MobileNavLink href="/isuzu-prices-kenya/" onClick={() => setIsMobileMenuOpen(false)}>2026 Price List</MobileNavLink>
+        <MobileNavLink href="/asset-financing/" onClick={() => setIsMobileMenuOpen(false)}>100% Asset Financing</MobileNavLink>
+        <MobileNavLink href="/truck-body-building/" onClick={() => setIsMobileMenuOpen(false)}>Truck Body Building</MobileNavLink>
+        <MobileNavLink href="/locations/" onClick={() => setIsMobileMenuOpen(false)}>Kenya Delivery Hubs</MobileNavLink>
         <MobileNavLink href="/about/" onClick={() => setIsMobileMenuOpen(false)}>About</MobileNavLink>
         <MobileNavLink href="/blog/" onClick={() => setIsMobileMenuOpen(false)}>Blog</MobileNavLink>
         <MobileNavLink href="/contact/" onClick={() => setIsMobileMenuOpen(false)}>Contact</MobileNavLink>

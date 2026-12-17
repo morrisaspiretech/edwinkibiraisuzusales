@@ -14,6 +14,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/buses/",
   },
+  openGraph: {
+    title: "Isuzu Buses Kenya Prices 2026 | 29, 33, 51 & 67 Seaters",
+    description: "Official 2026 Isuzu Bus price guide in Kenya: NMR, NQR 33-seater PSV matatus, FRR 90 51-seater school buses & FVR 67-seater coaches.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/buses/",
+    type: "website",
+    locale: "en_KE",
+    images: [{ url: "/vehicles/frr90-bus.webp", alt: "Isuzu Buses Kenya" }],
+  },
 };
 
 export default function BusesHub() {

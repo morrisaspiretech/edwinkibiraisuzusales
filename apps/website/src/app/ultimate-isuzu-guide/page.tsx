@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/ultimate-isuzu-guide/",
   },
+  openGraph: {
+    title: "The Ultimate Isuzu Guide: Specs, Engines & Maintenance Kenya",
+    description: "Explore Isuzu history, 4JJ3/4HK1/6HK1 engine specifications, payload capacities, and genuine maintenance in Kenya.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/ultimate-isuzu-guide/",
+    type: "article",
+    locale: "en_KE",
+    images: [{ url: "/vehicles/dmax-double.webp", alt: "The Ultimate Isuzu Guide" }],
+  },
 };
 
 export default function UltimateIsuzuGuide() {

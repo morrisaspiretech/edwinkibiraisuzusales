@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/vehicles/mu-x/",
   },
+  openGraph: {
+    title: "Isuzu mu-X Kenya Prices 2026 | 7-Seater Luxury SUV",
+    description: "Official 2026 Isuzu mu-X price guide in Kenya. 1.9L LS-U and 3.0L LS-T 4x4 7-seater SUV with up to 100% bank asset financing.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/vehicles/mu-x/",
+    type: "website",
+    locale: "en_KE",
+    images: [{ url: "/hero-car.png", alt: "Isuzu mu-X 7-Seater SUV Kenya" }],
+  },
 };
 
 export default function MuXHub() {
@@ -75,16 +83,53 @@ export default function MuXHub() {
         "@type": "Offer",
         "@context": "https://schema.org",
         "priceCurrency": "KES",
+        "itemCondition": "https://schema.org/NewCondition",
         "price": "8600000",
+        "validFrom": "2026-01-01",
         "priceValidUntil": "2027-12-31",
         "availability": "https://schema.org/InStock",
         "url": "https://www.edwinkibiraisuzusales.co.ke/vehicles/mu-x/",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "KE",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+          "merchantReturnDays": 0,
+          "returnMethod": "https://schema.org/ReturnInStore",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "KES"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "KE"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 7,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 14,
+              "unitCode": "DAY"
+            }
+          }
+        },
         "seller": {
           "@type": "AutoDealer",
           "name": "Edwin Kibirai Isuzu Sales",
           "telephone": "+254768351483",
           "email": "edwin@cfg.co.ke",
-          "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" }
+          "address": { "@type": "PostalAddress", "streetAddress": "Enterprise Road", "addressLocality": "Nairobi", "addressCountry": "KE" }
         }
       }
     },

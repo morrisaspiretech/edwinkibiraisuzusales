@@ -259,28 +259,14 @@ export default async function VehiclePage({
         }}
       />
 
-      {/* â”€â”€ COMPACT HERO â”€â”€ */}
+      {/* ── COMPACT HERO ── */}
       <div className="relative bg-[#0d0d0d] overflow-hidden" style={{ minHeight: 320 }}>
-        {/* Show vehicle's actual hero image OR presentation video */}
-        {vehicle.presentationVideo?.url ? (
-          <video
-            src={vehicle.presentationVideo.url}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster={vehicle.heroImage}
-            className="absolute inset-0 w-full h-full object-cover opacity-50"
-          />
-        ) : (
-          <img
-            src={vehicle.heroImage}
-            alt={vehicle.title}
-            className="absolute inset-0 w-full h-full object-cover opacity-80"
-            loading="eager"
-          />
-        )}
+        <img
+          src={vehicle.heroImage}
+          alt={vehicle.title}
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          loading="eager"
+        />
         
         {/* Gradients to ensure text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-black/60 to-black/20" />
@@ -495,7 +481,7 @@ export default async function VehiclePage({
         </div>
       )}
 
-      {/* â”€â”€ VIDEO SHOWCASE â”€â”€ */}
+      {/* ── VIDEO SHOWCASE (LINKS TO DEDICATED WATCH PAGE FOR GOOGLE VIDEO INDEXING) ── */}
       {vehicle.presentationVideo && (
         <div className="bg-[#111] border-b border-gray-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 py-14">
@@ -506,24 +492,35 @@ export default async function VehiclePage({
               </h2>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 relative aspect-video bg-black rounded-lg overflow-hidden border border-gray-800">
-                <video
-                  src={vehicle.presentationVideo.url}
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={vehicle.heroImage}
-                  className="w-full h-full object-contain"
+              <Link
+                href={`/videos/tfs40-double-cab/`}
+                className="lg:col-span-2 relative aspect-video bg-black rounded-lg overflow-hidden border border-gray-800 group block"
+              >
+                <img
+                  src={vehicle.heroImage}
+                  alt={`${vehicle.title} Video Walkthrough`}
+                  className="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
                 />
-              </div>
+                <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3">
+                  <span className="w-16 h-16 rounded-full bg-[#D62B2B] text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform text-xl font-black">
+                    ▶
+                  </span>
+                  <span className="text-white text-xs font-black uppercase tracking-widest bg-black/70 px-4 py-1.5 rounded">
+                    Watch Full Walkaround Video
+                  </span>
+                </div>
+              </Link>
               <div className="flex flex-col justify-center">
-                <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                <p className="text-gray-300 text-sm leading-relaxed mb-6">
                   {vehicle.presentationVideo.description}
                 </p>
                 <div className="bg-white/10 p-6 border-l-4 border-[#D62B2B]">
                   <p className="text-white font-bold uppercase tracking-widest text-xs mb-2">Experience It Live</p>
-                  <p className="text-gray-400 text-xs mb-4">Book a test drive today and experience this incredible vehicle in person.</p>
-                  <a href={`https://wa.me/254768351483?text=${waTestDriveMessage}`} target="_blank" rel="noreferrer" className="inline-block bg-[#D62B2B] text-white px-6 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-[#b01e1e] transition-colors">Book a Test Drive</a>
+                  <p className="text-gray-300 text-xs mb-4">Watch the full walkaround or book a test drive today at our Enterprise Road showroom.</p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link href="/videos/tfs40-double-cab/" className="inline-block bg-white text-[#1a1a1a] px-5 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-gray-100 transition-colors">Watch Video</Link>
+                    <a href={`https://wa.me/254768351483?text=${waTestDriveMessage}`} target="_blank" rel="noreferrer" className="inline-block bg-[#D62B2B] text-white px-5 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-[#b01e1e] transition-colors">Book Test Drive</a>
+                  </div>
                 </div>
               </div>
             </div>

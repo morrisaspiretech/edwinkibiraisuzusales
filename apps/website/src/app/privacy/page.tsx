@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.edwinkibiraisuzusales.co.ke/privacy/",
   },
+  openGraph: {
+    title: "Privacy Policy | Edwin Kibirai Isuzu Sales",
+    description: "Privacy policy for Edwin Kibirai Isuzu Sales Kenya.",
+    url: "https://www.edwinkibiraisuzusales.co.ke/privacy/",
+    type: "website",
+  },
 };
 
 export default function PrivacyPolicyPage() {
