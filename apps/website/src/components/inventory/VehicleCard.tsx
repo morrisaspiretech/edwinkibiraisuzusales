@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Vehicle } from "@/types/vehicle";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -101,10 +102,15 @@ const VehicleCard = ({ vehicle, index = 0 }: VehicleCardProps) => {
         {/* Action Buttons */}
         <div className="pt-3 mt-auto flex items-center gap-2">
           <a
-            href={`https://wa.me/254768351483?text=${encodeURIComponent(`Hi Edwin, I am interested in the ${vehicle.make} ${vehicle.model}. Is it in stock, and what are the asset financing options?`)}`}
+            href={buildWhatsAppUrl({
+              message: `Hi Edwin, I am interested in the ${vehicle.make} ${vehicle.model}. Is it in stock, and what are the asset financing options?`,
+              pagePath: `/vehicles/${modelSlug}/`,
+              productTitle: `${vehicle.make} ${vehicle.model}`,
+              imagePath: imageUrl,
+            })}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] hover:bg-[#1da851] text-white px-3 py-2.5 text-[11px] font-black uppercase tracking-wider transition-all shadow-sm"
+            className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white px-3 py-2.5 text-[11px] font-black uppercase tracking-wider transition-all shadow-sm"
           >
             <FaWhatsapp size={14} />
             <span>WhatsApp</span>

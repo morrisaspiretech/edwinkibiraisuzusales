@@ -66,8 +66,6 @@ export default function RootLayout({
       <head>
         <link rel="dns-prefetch" href="https://wa.me" />
         <link rel="dns-prefetch" href="https://api.whatsapp.com" />
-        <link rel="preload" as="image" href="/vehicles/grouped/batch3/hero-mobile.webp" media="(max-width: 640px)" fetchPriority="high" />
-        <link rel="preload" as="image" href="/vehicles/grouped/batch3/hero-desktop.webp" media="(min-width: 641px)" fetchPriority="high" />
       </head>
       <body className={`${montserrat.variable} font-sans bg-white antialiased text-[#1a1a1a]`}>
         <NextTopLoader color="#D62B2B" height={4} showSpinner={false} />
@@ -111,7 +109,7 @@ export default function RootLayout({
                   latitude: -1.3005887,
                   longitude: 36.8580214,
                 },
-                hasMap: "https://maps.google.com/?q=Isuzu+East+Africa+Enterprise+Road+Nairobi",
+                hasMap: "https://www.google.com/maps/search/?api=1&query=Edwin+Kibira+Isuzu+Sales",
                 openingHoursSpecification: [
                   {
                     "@type": "OpeningHoursSpecification",
@@ -166,7 +164,7 @@ export default function RootLayout({
                   "https://www.facebook.com/share/1H61ocz1S5/",
                   "https://www.instagram.com/edwinkibiraisuzu?igsh=Y21sYWwwNXF6aXB5",
                   "https://www.tiktok.com/@edwinkibiraisuzusales?_r=1&_t=ZS-98qpjrR3C8y",
-                  "https://maps.google.com/?q=Isuzu+East+Africa+Enterprise+Road+Nairobi",
+                  "https://www.google.com/maps/search/?api=1&query=Edwin+Kibira+Isuzu+Sales",
                   "https://en.wikipedia.org/wiki/Isuzu_Motors",
                   "https://cfg.co.ke",
                 ],

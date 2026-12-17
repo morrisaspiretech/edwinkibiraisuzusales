@@ -3,6 +3,8 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BlogPost } from "@/data/posts";
 import { 
   FaCalendar, 
@@ -34,6 +36,7 @@ const CATEGORIES = [
 ];
 
 export default function BlogClient({ posts }: BlogClientProps) {
+  const pathname = usePathname();
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -388,10 +391,13 @@ export default function BlogClient({ posts }: BlogClientProps) {
 
               <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
                 <a
-                  href="https://wa.me/254768351483?text=Hello%20Edwin,%20I%20am%20interested%20in%20an%20Isuzu%20quotation%20and%20financing%20options."
+                  href={buildWhatsAppUrl({
+                    message: "Hello Edwin, I was reading your Isuzu Kenya blog and would like a vehicle quotation and financing options.",
+                    pagePath: pathname || "/blog/",
+                  })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#25D366] text-white px-6 py-4 rounded-xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#1EBE5D] transition-colors shadow-lg"
+                  className="bg-[#15803d] text-white px-6 py-4 rounded-xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#166534] transition-colors shadow-lg"
                 >
                   <FaWhatsapp size={16} /> WhatsApp Edwin
                 </a>

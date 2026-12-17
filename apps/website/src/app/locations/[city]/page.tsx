@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import { KENYA_LOCATIONS } from "@/data/locations";
 import { VEHICLES_DATA } from "@/data/vehicles";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaChevronRight, FaLocationDot, FaTruckFast, FaCircleCheck, FaWhatsapp, FaPhone, FaArrowRight } from "react-icons/fa6";
 
 export async function generateStaticParams() {
@@ -141,7 +142,10 @@ export default async function CityDealerPage({
               2026 Price List <FaArrowRight size={12} />
             </Link>
             <a
-              href={`https://wa.me/254768351483?text=${encodeURIComponent(`Hi Edwin, I am in ${loc.city} looking to buy a brand-new Isuzu vehicle. Please share pricing and delivery details.`)}`}
+              href={buildWhatsAppUrl({
+                message: `Hi Edwin, I am in ${loc.city} looking to buy a brand-new Isuzu vehicle. Please share pricing and delivery details.`,
+                pagePath: `/locations/${city}/`,
+              })}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 font-black text-xs uppercase tracking-widest"

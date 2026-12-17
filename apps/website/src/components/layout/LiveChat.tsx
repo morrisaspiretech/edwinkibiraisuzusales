@@ -6,8 +6,7 @@ import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-
-const WHATSAPP = "254768351483";
+import { buildWhatsAppUrl, resolveProductFromPath } from "@/lib/whatsapp";
 
 const vehicleOptions = [
   "Isuzu D-Max Pickup",
@@ -23,21 +22,20 @@ type Step = "greeting" | "form" | "success";
 
 /** Generates a smart, page-aware pre-filled WhatsApp message */
 function getAutoMessage(pathname: string): string {
-  if (pathname?.startsWith("/vehicles/")) {
-    const modelSlug = pathname.split("/").pop() || "";
-    const model = modelSlug.replace(/-/g, " ").toUpperCase();
-    return `Hi Edwin! I saw the ${model} on your website and I'm interested. Is it available for a test drive? Please share pricing details.`;
+  const resolved = resolveProductFromPath(pathname);
+  if (resolved.productTitle) {
+    return `Hi Edwin! I saw the ${resolved.productTitle} on your website and I'm interested. Is it available for a test drive? Please share pricing details.`;
   }
-  if (pathname === "/vehicles") {
+  if (resolved.normalizedPath === "/vehicles/") {
     return "Hi Edwin! I'm browsing your Isuzu vehicle range online and would like help choosing the right model. Can you assist?";
   }
-  if (pathname === "/get-quote") {
+  if (resolved.normalizedPath === "/get-quote/") {
     return "Hi Edwin! I'm on your website and I'd like to get a custom quote for an Isuzu vehicle. Please assist.";
   }
-  if (pathname === "/contact") {
+  if (resolved.normalizedPath === "/contact/") {
     return "Hi Edwin! I found your contact page on the website. I'd love to discuss your Isuzu vehicles.";
   }
-  if (pathname === "/about") {
+  if (resolved.normalizedPath === "/about/") {
     return "Hi Edwin! I read about your dealership and I'm interested in purchasing an Isuzu. Can we talk?";
   }
   if (pathname?.includes("financing") || pathname?.includes("finance")) {
@@ -112,8 +110,14 @@ export default function LiveChat() {
     }
 
     // Build pre-filled WhatsApp message
-    const message = `Hi Edwin! My name is ${form.name}. I was on your website and I'm interested in: ${form.interest || "an Isuzu vehicle"}. My phone number is ${form.phone}. Please assist me!`;
-    const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    const resolved = resolveProductFromPath(pathname);
+    const message = `Hi Edwin! My name is ${form.name}. I was on your website and I'm interested in: ${form.interest || resolved.productTitle || "an Isuzu vehicle"}. My phone number is ${form.phone}. Please assist me!`;
+    const waUrl = buildWhatsAppUrl({
+      message,
+      pagePath: resolved.normalizedPath,
+      productTitle: resolved.productTitle,
+      imagePath: resolved.imagePath,
+    });
 
     setIsSubmitting(false);
     setStep("success");
@@ -124,8 +128,14 @@ export default function LiveChat() {
     }, 1500);
   };
 
-  // Instant WhatsApp URL with smart pre-filled message
-  const instantWaUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(getAutoMessage(pathname))}`;
+  // Instant WhatsApp URL with smart pre-filled message & page/product tracking
+  const resolvedWa = resolveProductFromPath(pathname);
+  const instantWaUrl = buildWhatsAppUrl({
+    message: getAutoMessage(pathname),
+    pagePath: resolvedWa.normalizedPath,
+    productTitle: resolvedWa.productTitle,
+    imagePath: resolvedWa.imagePath,
+  });
 
   return (
     <>
@@ -159,9 +169,9 @@ export default function LiveChat() {
                 </div>
               </div>
               <p className="text-xs text-gray-600 leading-snug">
-                👋 Hi! Looking for an Isuzu? I can help you find the perfect vehicle.
+                Habari! Looking for an Isuzu? I can help you find the perfect vehicle.
               </p>
-              <p className="text-[10px] text-[#25D366] font-bold mt-1.5">Tap to chat on WhatsApp →</p>
+              <p className="text-[10px] text-[#15803d] font-bold mt-1.5">Tap to chat on WhatsApp →</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -171,7 +181,7 @@ export default function LiveChat() {
           onClick={() => (isOpen ? closeChat() : openChat())}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
-          className="relative w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl shadow-green-500/40 flex items-center justify-center"
+          className="relative w-14 h-14 bg-[#15803d] text-white rounded-full shadow-2xl shadow-green-900/30 flex items-center justify-center"
           aria-label="Chat on WhatsApp"
         >
           {/* Ping ring */}
@@ -409,10 +419,15 @@ export default function LiveChat() {
                       Your details have been sent to Edwin. Opening WhatsApp now with your message pre-filled.
                     </p>
                     <a
-                      href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi Edwin! My name is ${form.name}. Interested in: ${form.interest || "an Isuzu"}.`)}`}
+                      href={buildWhatsAppUrl({
+                        message: `Hi Edwin! My name is ${form.name}. Interested in: ${form.interest || resolvedWa.productTitle || "an Isuzu"}. Phone: ${form.phone}.`,
+                        pagePath: resolvedWa.normalizedPath,
+                        productTitle: resolvedWa.productTitle,
+                        imagePath: resolvedWa.imagePath,
+                      })}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-[#1ebe5d] transition-colors"
+                      className="inline-flex items-center gap-2 bg-[#15803d] text-white px-6 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors"
                     >
                       <FaWhatsapp size={14} /> Open WhatsApp
                     </a>

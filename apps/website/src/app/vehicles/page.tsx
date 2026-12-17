@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import { FaChevronRight, FaTruck, FaCar, FaBus, FaArrowRight } from "react-icons/fa6";
 
 import { Metadata } from "next";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Isuzu Kenya Prices & Vehicle Showroom 2026 | Edwin Kibirai Isuzu Sales",
@@ -73,9 +74,9 @@ export default function ShowroomPage() {
         <img
           src="/vehicles/f-series-truck.webp"
           alt="Edwin Kibira Isuzu Vehicle Showroom Kenya"
-          className="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+          className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[420px] w-full object-cover object-center opacity-25 pointer-events-none"
         />
-        <div className="fixed inset-0 bg-gradient-to-r from-black via-black/75 to-black/30 pointer-events-none" />
+        <div className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[420px] bg-gradient-to-r from-black via-black/75 to-black/30 pointer-events-none" />
 
         {/* Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
@@ -244,7 +245,10 @@ export default function ShowroomPage() {
               Get a Quote <FaArrowRight size={14} />
             </Link>
             <a
-              href="https://wa.me/254768351483"
+              href={buildWhatsAppUrl({
+                message: "Hi Edwin, I am browsing the full Isuzu Vehicle Showroom and would like expert recommendations and pricing.",
+                pagePath: "/vehicles/",
+              })}
               target="_blank"
               rel="noreferrer"
               className="border-2 border-white/20 text-white px-8 py-4 font-black uppercase text-sm tracking-widest hover:border-[#D62B2B] hover:text-[#D62B2B] transition-all flex items-center justify-center gap-2"

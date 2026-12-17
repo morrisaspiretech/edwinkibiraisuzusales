@@ -87,7 +87,7 @@ export default function ComparePage() {
                           <div className="text-[#D62B2B] font-black text-lg tabular-nums mb-4">{priceLabel}</div>
                         )}
                         <Link
-                          href={`/vehicles/${v.id}`}
+                          href={`/vehicles/${v.id}/`}
                           className="block w-full text-center bg-gray-100 hover:bg-gray-200 text-[#1a1a1a] font-black text-[10px] uppercase tracking-widest py-2.5 rounded transition-colors"
                         >
                           View Details

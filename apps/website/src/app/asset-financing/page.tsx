@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaLandmark, FaCalculator, FaCircleCheck, FaWhatsapp, FaPhone, FaArrowRight } from "react-icons/fa6";
 
 export const metadata: Metadata = {
@@ -128,7 +129,10 @@ export default function AssetFinancingPage() {
               Request Proforma Invoice <FaArrowRight size={12} />
             </Link>
             <a
-              href="https://wa.me/254768351483?text=Hi%20Edwin%2C%20I%20would%20like%20assistance%20with%20Isuzu%20bank%20asset%20financing%20in%20Kenya."
+              href={buildWhatsAppUrl({
+                message: "Hi Edwin, I would like assistance with Isuzu bank asset financing in Kenya.",
+                pagePath: "/asset-financing/",
+              })}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 font-black text-xs uppercase tracking-widest"

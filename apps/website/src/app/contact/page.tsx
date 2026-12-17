@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
 import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
 import GoogleMapFacade from "@/components/home/GoogleMapFacade";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, CheckCircle2, ChevronRight, ArrowUpRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -51,8 +52,10 @@ export default function ContactPage() {
       .filter((line) => line !== null)
       .join("\n");
 
-    const encodedMsg = encodeURIComponent(lines);
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+    const waUrl = buildWhatsAppUrl({
+      message: lines,
+      pagePath: "/contact/",
+    });
 
     window.open(waUrl, "_blank");
 
@@ -127,7 +130,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-[10px] font-black uppercase text-gray-500 tracking-wider">WhatsApp Desk</p>
                     <a
-                      href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                      href={buildWhatsAppUrl({
+                        message: "Hi Edwin, I am reaching out from the Edwin Kibira Isuzu Sales Contact page.",
+                        pagePath: "/contact/",
+                      })}
                       target="_blank"
                       rel="noreferrer"
                       className="font-bold text-sm text-[#15803d] hover:underline inline-flex items-center gap-1 mt-0.5"

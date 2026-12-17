@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import { FaChevronLeft, FaCheck, FaPhone, FaMessage, FaChevronRight } from "react-icons/fa6";
 import VehicleGalleryClient from "./VehicleGalleryClient";
 import { getVehicleSeoGuide } from "@/lib/vehicle-seo-guide";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() { return Object.keys(VEHICLES_DATA).map((model) => ({ model })); }
@@ -59,12 +60,18 @@ export default async function VehiclePage({
 
   const canonicalUrl = `https://www.edwinkibiraisuzusales.co.ke/vehicles/${model}/`;
   const priceStr = vehicle.price?.unitPrice || vehicle.price?.chassisPrice || "";
-  const waVehicleMessage = encodeURIComponent(
-    `Hi Edwin, I am interested in the Isuzu ${vehicle.title}${priceStr ? ` (${priceStr})` : ""}. Please share current availability, formal quotation, and bank financing options.`
-  );
-  const waTestDriveMessage = encodeURIComponent(
-    `Hi Edwin, I would like to book a test drive / showroom viewing for the Isuzu ${vehicle.title}. When is the earliest available time?`
-  );
+  const waVehicleUrl = buildWhatsAppUrl({
+    message: `Hi Edwin, I am interested in the Isuzu ${vehicle.title}${priceStr ? ` (${priceStr})` : ""}. Please share current availability, formal quotation, and bank financing options.`,
+    pagePath: `/vehicles/${model}/`,
+    productTitle: `Isuzu ${vehicle.title}`,
+    imagePath: vehicle.heroImage,
+  });
+  const waTestDriveUrl = buildWhatsAppUrl({
+    message: `Hi Edwin, I would like to book a test drive / showroom viewing for the Isuzu ${vehicle.title}. When is the earliest available time?`,
+    pagePath: `/vehicles/${model}/`,
+    productTitle: `Isuzu ${vehicle.title}`,
+    imagePath: vehicle.heroImage,
+  });
 
   // Combine heroImage + gallery for the interactive viewer and deduplicate them
   const allImages = Array.from(new Set([
@@ -239,12 +246,12 @@ export default async function VehiclePage({
         <img
           src={vehicle.heroImage}
           alt={vehicle.title}
-          className="fixed inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+          className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[320px] w-full object-cover object-center opacity-55 pointer-events-none"
           loading="eager"
         />
         
         {/* Gradients to ensure text readability */}
-        <div className="fixed inset-0 bg-gradient-to-t from-[#0d0d0d] via-black/65 to-black/35 pointer-events-none" />
+        <div className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[320px] bg-gradient-to-t from-[#0d0d0d] via-black/65 to-black/35 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-12 flex flex-col justify-center items-center text-center h-full">
           {/* Breadcrumb */}
@@ -281,7 +288,7 @@ export default async function VehiclePage({
               <FaPhone size={13} /> Call Edwin
             </a>
             <a
-              href={`https://wa.me/254768351483?text=${waVehicleMessage}`}
+              href={waVehicleUrl}
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 bg-[#15803d] text-white px-6 py-3 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors shadow-lg"
@@ -443,7 +450,7 @@ export default async function VehiclePage({
                 <a href="tel:0768351483" className="flex items-center gap-2 bg-[#D62B2B] text-white px-5 py-2.5 font-black text-xs uppercase tracking-widest hover:bg-[#b01e1e] transition-colors">
                   Call Edwin
                 </a>
-                <a href={`https://wa.me/254768351483?text=${waVehicleMessage}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-[#15803d] text-white px-5 py-2.5 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors">
+                <a href={waVehicleUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-[#15803d] text-white px-5 py-2.5 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors">
                   WhatsApp
                 </a>
               </div>
@@ -490,7 +497,7 @@ export default async function VehiclePage({
                   <p className="text-gray-300 text-xs mb-4">Watch the full walkaround or book a test drive today at our Enterprise Road showroom.</p>
                   <div className="flex flex-wrap gap-3">
                     <Link href="/videos/tfs40-double-cab/" className="inline-block bg-white text-[#1a1a1a] px-5 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-gray-100 transition-colors">Watch Video</Link>
-                    <a href={`https://wa.me/254768351483?text=${waTestDriveMessage}`} target="_blank" rel="noreferrer" className="inline-block bg-[#D62B2B] text-white px-5 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-[#b01e1e] transition-colors">Book Test Drive</a>
+                    <a href={waTestDriveUrl} target="_blank" rel="noreferrer" className="inline-block bg-[#D62B2B] text-white px-5 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-[#b01e1e] transition-colors">Book Test Drive</a>
                   </div>
                 </div>
               </div>
@@ -706,7 +713,7 @@ export default async function VehiclePage({
                 <FaPhone size={14} /> 0768 351 483
               </a>
               <a
-                href={`https://wa.me/254768351483?text=${waVehicleMessage}`}
+                href={waVehicleUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 bg-[#1a1a1a] text-white px-7 py-3.5 font-black text-xs uppercase tracking-widest hover:bg-black transition-colors"

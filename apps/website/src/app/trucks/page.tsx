@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaTruck, FaIndustry, FaCogs, FaGasPump, FaCheckCircle, FaPhoneAlt, FaFileAlt } from "react-icons/fa";
 
 export const metadata: Metadata = {
@@ -435,10 +436,13 @@ export default function TrucksHub() {
               <FaPhoneAlt /> Call 0768 351 483
             </a>
             <a
-              href="https://wa.me/254768351483?text=Hello%20Edwin,%20I%20am%20interested%20in%20an%20Isuzu%20Truck"
+              href={buildWhatsAppUrl({
+                message: "Hello Edwin, I am browsing the Isuzu Commercial Trucks hub and need pricing & asset financing details.",
+                pagePath: "/trucks/",
+              })}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3.5 rounded transition"
+              className="flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-bold text-sm px-6 py-3.5 rounded transition"
             >
               WhatsApp Commercial Desk
             </a>

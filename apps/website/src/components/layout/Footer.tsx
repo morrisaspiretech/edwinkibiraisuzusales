@@ -5,7 +5,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaArrowRight, FaMapLocationDot, FaPhone, FaEnvelope, FaCircleCheck, FaWhatsapp, FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 
+import { usePathname } from "next/navigation";
+import { buildWhatsAppUrl, resolveProductFromPath } from "@/lib/whatsapp";
+
 export default function Footer() {
+  const pathname = usePathname();
+  const resolvedWa = resolveProductFromPath(pathname);
+  const footerWaUrl = buildWhatsAppUrl({
+    message: "Hi Edwin, I am reaching out from your website footer and would like details on available Isuzu models.",
+    pagePath: resolvedWa.normalizedPath,
+    productTitle: resolvedWa.productTitle,
+    imagePath: resolvedWa.imagePath,
+  });
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
 
@@ -79,7 +90,7 @@ export default function Footer() {
                 <FaTiktok size={15} />
               </a>
               <a
-                href="https://wa.me/254768351483"
+                href={footerWaUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="WhatsApp"
@@ -154,7 +165,7 @@ export default function Footer() {
                 <span>0768 351 483</span>
               </a>
               <a
-                href="https://wa.me/254768351483"
+                href={footerWaUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex gap-2.5 items-center min-h-[38px] text-gray-200 hover:text-[#FF6B6B] transition-colors font-medium"

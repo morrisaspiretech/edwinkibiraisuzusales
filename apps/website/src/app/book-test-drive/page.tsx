@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
 import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import Link from "next/link";
 import { FaChevronRight, FaCalendarDay, FaUser, FaPhone, FaCar, FaCircleCheck, FaWhatsapp, FaEnvelope, FaShieldHalved, FaClock, FaTruckFront, FaSpinner } from "react-icons/fa6";
 import { motion } from "framer-motion";
@@ -126,7 +127,15 @@ const BookTestDrivePage = () => {
               <a href="tel:+254768351483" className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors font-bold text-sm">
                 <FaPhone size={16} className="text-secondary" /> 0768 351 483
               </a>
-              <a href="https://wa.me/254768351483" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors font-bold text-sm">
+              <a
+                href={buildWhatsAppUrl({
+                  message: "Hi Edwin, I would like to book a test drive or showroom inspection.",
+                  pagePath: "/book-test-drive/",
+                })}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors font-bold text-sm"
+              >
                 <FaWhatsapp size={16} className="text-secondary" /> WhatsApp Us
               </a>
               <a href="mailto:edwin@cfg.co.ke" className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors font-bold text-sm">

@@ -5,6 +5,7 @@ import { FaChevronRight, FaWhatsapp } from "react-icons/fa6";
 import { VEHICLES_DATA } from "@/data/vehicles";
 import CompareCheckbox from "./CompareCheckbox";
 import FavouriteButton from "./FavouriteButton";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 interface Props {
   v: {
@@ -23,7 +24,12 @@ export default function FeaturedVehicleCard({ v }: Props) {
   const priceSuffix = price?.withBodyPrice && !price?.unitPrice ? ` - ${price.withBodyPrice} w/body` : "";
 
   const waMessage = `Hi Edwin, I am interested in the Isuzu ${v.title}${priceLabel ? ` (${priceLabel})` : ""}. Is it currently in stock, and what are the financing options?`;
-  const waUrl = `https://wa.me/254768351483?text=${encodeURIComponent(waMessage)}`;
+  const waUrl = buildWhatsAppUrl({
+    message: waMessage,
+    pagePath: `/vehicles/${v.id}/`,
+    productTitle: `Isuzu ${v.title}`,
+    imagePath: v.img,
+  });
 
   return (
     <div className="group bg-white rounded-xl border border-gray-100 hover:border-transparent hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden relative">

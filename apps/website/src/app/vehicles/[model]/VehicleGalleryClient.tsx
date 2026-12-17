@@ -10,6 +10,7 @@ import {
 import type { VehicleVariant, VehicleSpec } from "@/data/vehicles";
 import CompareCheckbox from "@/components/inventory/CompareCheckbox";
 import FavouriteButton from "@/components/inventory/FavouriteButton";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 interface Props {
   vehicleId: string;
@@ -34,11 +35,15 @@ export default function VehicleGalleryClient({ vehicleId, images, title, descrip
 
   useEffect(() => { setMounted(true); }, []);
 
+  const currentImg = images[activeImg] || images[0] || "";
   const priceLabel = price?.unitPrice ?? price?.chassisPrice ?? null;
   const waMessage = `Hi Edwin, I am viewing the Isuzu ${title}${priceLabel ? ` (${priceLabel})` : ""} on your website. Is it available for delivery / viewing, and what are the financing options?`;
-  const waUrl = `https://wa.me/254768351483?text=${encodeURIComponent(waMessage)}`;
-
-  const currentImg = images[activeImg] || images[0] || "";
+  const waUrl = buildWhatsAppUrl({
+    message: waMessage,
+    pagePath: `/vehicles/${vehicleId}/`,
+    productTitle: `Isuzu ${title}`,
+    imagePath: currentImg,
+  });
   const resetZoom = () => { setZoom(1); setPan({ x: 0, y: 0 }); };
   const zoomIn = () => setZoom(z => Math.min(parseFloat((z + 0.5).toFixed(1)), 4));
   const zoomOut = () => setZoom(z => {

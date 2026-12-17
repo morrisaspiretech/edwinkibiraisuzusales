@@ -8,6 +8,8 @@ import { VEHICLES_DATA } from "@/data/vehicles";
 import FeaturedVehicleCard from "@/components/inventory/FeaturedVehicleCard";
 import TikTokGallery from "@/components/TikTokGallery";
 import GoogleMapFacade from "@/components/home/GoogleMapFacade";
+import { GBP_MAP_DIRECTIONS_URL } from "@/lib/location";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -160,14 +162,19 @@ const WHY_FEATURES = [
 export default async function Home() {
   return (
     <main className="min-h-screen bg-white font-sans text-[#1a1a1a]">
+      <link rel="preload" as="image" href="/vehicles/grouped/batch3/hero-mobile.webp" media="(max-width: 640px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/vehicles/grouped/batch3/hero-desktop.webp" media="(min-width: 641px)" fetchPriority="high" />
       <Navbar />
 
-      {/* SSR sticky/fixed hero image — stays pinned while page content below scrolls over it */}
+      {/* SSR sticky/fixed hero image — covers full hero canvas below navbar while content scrolls over it */}
       <div
-        className="relative min-h-[580px] sm:min-h-[600px] lg:h-[calc(100svh-104px)] max-h-[840px] bg-[#111]"
+        className="relative min-h-[calc(100svh-64px)] lg:min-h-[calc(100svh-104px)] bg-[#141414]"
         style={{ clipPath: "inset(0)" }}
       >
-        <picture className="fixed inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true">
+        <picture
+          className="fixed inset-x-0 top-[64px] lg:top-[104px] bottom-0 z-0 pointer-events-none"
+          aria-hidden="true"
+        >
           <source media="(max-width: 640px)" srcSet="/vehicles/grouped/batch3/hero-mobile.webp" />
           <img
             src="/vehicles/grouped/batch3/hero-desktop.webp"
@@ -175,14 +182,14 @@ export default async function Home() {
             fetchPriority="high"
             decoding="sync"
             loading="eager"
-            className="object-cover w-full h-full"
+            className="object-cover object-center w-full h-full"
             style={{ display: "block" }}
           />
         </picture>
-        {/* Dark overlays pinned with hero photo so readability stays constant */}
-        <div className="fixed inset-0 bg-black/50 z-[1] pointer-events-none" />
+        {/* Dark overlays pinned with hero photo so text stays crisp */}
+        <div className="fixed inset-x-0 top-[64px] lg:top-[104px] bottom-0 bg-black/45 z-[1] pointer-events-none" />
         <div
-          className="fixed inset-0 z-[2] pointer-events-none"
+          className="fixed inset-x-0 top-[64px] lg:top-[104px] bottom-0 z-[2] pointer-events-none"
           style={{
             background:
               "linear-gradient(105deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.15) 100%)",
@@ -317,7 +324,12 @@ export default async function Home() {
                     <td className="py-3 px-4 text-green-700 font-semibold">{row.finance}</td>
                     <td className="py-3 px-4 text-right">
                       <a
-                        href={`https://wa.me/254768351483?text=${encodeURIComponent(`Hi Edwin, I am inquiring about pricing and financing for the ${row.model}.`)}`}
+                        href={buildWhatsAppUrl({
+                          message: `Hi Edwin, I am inquiring about pricing and financing for the ${row.model} (${row.price}).`,
+                          pagePath: row.href,
+                          productTitle: row.model,
+                          imagePath: VEHICLES_DATA[row.href.replace(/^\/vehicles\/|\/$/g, "")]?.heroImage,
+                        })}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Request official price quote for ${row.model}`}
@@ -415,7 +427,10 @@ export default async function Home() {
               Calculate Financing
             </Link>
             <a
-              href="https://wa.me/254768351483"
+              href={buildWhatsAppUrl({
+                message: "Hi Edwin, I am interested in Isuzu bank asset financing options from your homepage.",
+                pagePath: "/asset-financing/",
+              })}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-7 py-3 font-black uppercase text-sm tracking-widest hover:bg-white hover:text-[#D62B2B] transition-all"
@@ -569,52 +584,34 @@ export default async function Home() {
       </section>
 
 
-      {/* ── TIKTOK SHOWCASE ── */}
-      <section className="section-lazy pt-8 pb-14 px-4 sm:px-6 bg-[#0d0d0d] border-t border-gray-900">
+      {/* ── TIKTOK SHOWCASE (COMPACT SINGLE ROW) ── */}
+      <section className="section-lazy py-8 px-4 sm:px-6 bg-[#0d0d0d] border-t border-gray-900">
         <div className="max-w-7xl mx-auto">
 
           {/* Section Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
             <div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="h-1 w-10 bg-[#FF6B6B]" />
-                <span className="text-[#FF6B6B] font-black text-xs uppercase tracking-widest">As Seen on TikTok</span>
+              <div className="flex items-center gap-2.5 mb-1">
+                <div className="h-1 w-8 bg-[#FF6B6B]" />
+                <span className="text-[#FF6B6B] font-black text-[10px] uppercase tracking-widest">As Seen on TikTok</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white uppercase leading-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-white uppercase leading-tight">
                 From Our <span className="text-[#FF6B6B]">Showroom</span> to You
               </h2>
-              <p className="text-gray-300 text-sm mt-2 max-w-xl">
-                Real vehicles. Real deliveries. Real customers. See why thousands of Kenyans trust Edwin Kibira Isuzu Sales for their next vehicle.
-              </p>
             </div>
             <a
               href="https://www.tiktok.com/@edwinkibiraisuzusales"
               target="_blank"
               rel="noreferrer"
-              className="flex-shrink-0 flex items-center gap-2 border border-white/20 text-white px-5 py-2.5 text-xs font-black uppercase tracking-widest hover:bg-white hover:text-[#1a1a1a] transition-all"
+              className="flex-shrink-0 inline-flex items-center gap-2 border border-white/25 text-white px-4 py-2 min-h-[44px] rounded-lg text-xs font-black uppercase tracking-widest hover:bg-white hover:text-[#141414] transition-all"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.72a8.19 8.19 0 0 0 4.78 1.52V6.79a4.85 4.85 0 0 1-1.01-.1Z"/></svg>
               Follow @edwinkibiraisuzusales
             </a>
           </div>
 
-          {/* Videos Grid — one video plays at a time */}
+          {/* Videos Single Line Strip */}
           <TikTokGallery />
-
-          {/* Bottom CTA */}
-          <div className="mt-10 text-center border-t border-white/10 pt-8">
-            <p className="text-gray-300 text-sm mb-4">Like what you see? We post new content every week.</p>
-            <a
-              href="https://www.tiktok.com/@edwinkibiraisuzusales"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#D62B2B] text-white px-8 py-3 font-black text-xs uppercase tracking-widest hover:bg-[#b01e1e] transition-colors"
-            >
-              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.72a8.19 8.19 0 0 0 4.78 1.52V6.79a4.85 4.85 0 0 1-1.01-.1Z"/></svg>
-              Follow Us on TikTok — @edwinkibiraisuzusales
-            </a>
-          </div>
-
         </div>
       </section>
 
@@ -731,7 +728,10 @@ export default async function Home() {
                   Get a Quote <FaArrowRight size={12} />
                 </Link>
                 <a
-                  href="https://wa.me/254768351483?text=Hi+Edwin%2C+I+would+like+to+visit+your+Enterprise+Road+showroom+to+view+Isuzu+vehicles."
+                  href={buildWhatsAppUrl({
+                    message: "Hi Edwin, I would like to visit the Edwin Kibira Isuzu Sales showroom on Enterprise Road to inspect available vehicles.",
+                    pagePath: "/",
+                  })}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-center gap-2 bg-[#15803d] text-white px-4 py-3.5 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-widest hover:bg-[#166534] transition-colors"
@@ -758,7 +758,7 @@ export default async function Home() {
                     Book Test Drive
                   </Link>
                   <a
-                    href="https://maps.google.com/?q=Isuzu+East+Africa,+Enterprise+Road,+Nairobi"
+                    href={GBP_MAP_DIRECTIONS_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center justify-center gap-2 border border-white/25 text-white hover:bg-white/10 px-4 py-2.5 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-wider transition-colors"

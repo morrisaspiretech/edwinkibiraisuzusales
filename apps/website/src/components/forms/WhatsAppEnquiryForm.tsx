@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { VEHICLES_DATA } from '@/data/vehicles';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import {
   FaStore, FaHardHat, FaTractor, FaTruck, FaWater,
   FaSchool, FaUserTie, FaBoxOpen, FaBus, FaWhatsapp,
@@ -60,13 +61,18 @@ export default function WhatsAppEnquiryForm() {
       return;
     }
 
-    const selectedVehicle = vehiclesList.find(v => v.id === model)?.title || model;
+    const fullVehicle = VEHICLES_DATA[model];
+    const vehicleObj = vehiclesList.find(v => v.id === model);
+    const selectedVehicle = fullVehicle?.title || vehicleObj?.title || model;
 
-    // Construct WhatsApp message
-    const message = `*New Website Enquiry!* 🚀\n\n*Customer Details:*\n👤 Name: ${name}\n📍 Location: ${location || 'Not provided'}\n💼 Business: ${business || 'Not selected'}\n💳 Payment: ${payment || 'Not selected'}\n\n*Vehicle of Interest:*\n🚙 Model: ${selectedVehicle}\n\nPlease assist me with a quote and availability.`;
+    const message = `New Website Enquiry\n\nCustomer Details:\nName: ${name}\nLocation: ${location || 'Not provided'}\nBusiness: ${business || 'Not selected'}\nPayment: ${payment || 'Not selected'}\n\nVehicle of Interest:\nModel: ${selectedVehicle}\n\nPlease assist me with a quote and availability.`;
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/254768351483?text=${encodedMessage}`;
+    const whatsappUrl = buildWhatsAppUrl({
+      message,
+      pagePath: fullVehicle ? `/vehicles/${fullVehicle.id}/` : '/get-quote/',
+      productTitle: selectedVehicle,
+      imagePath: fullVehicle?.heroImage,
+    });
 
     window.open(whatsappUrl, '_blank');
   };

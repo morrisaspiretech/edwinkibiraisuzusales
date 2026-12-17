@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import { VEHICLES_DATA } from "@/data/vehicles";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaChevronLeft, FaWhatsapp, FaPhone, FaArrowRight } from "react-icons/fa6";
 
 export const metadata: Metadata = {
@@ -111,7 +112,12 @@ export default function Tfs40VideoWatchPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="https://wa.me/254768351483?text=Hi%20Edwin%2C%20I%20just%20watched%20the%20TFS%2040%203.0L%20video.%20Please%20send%20me%20the%20latest%20price%20and%20financing%20details."
+              href={buildWhatsAppUrl({
+                message: "Hi Edwin, I just watched the Isuzu D-Max TFS 40 3.0L Double Cab video walkthrough. Please send me the latest price and financing details.",
+                pagePath: "/videos/tfs40-double-cab/",
+                productTitle: `Isuzu ${vehicle?.title || "TFS 40 3.0Ltr Double Cab 4x4 Automatic"}`,
+                imagePath: vehicle?.heroImage,
+              })}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 font-black text-xs uppercase tracking-widest rounded transition-colors"

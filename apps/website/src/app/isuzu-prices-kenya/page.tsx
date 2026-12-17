@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import { VEHICLES_DATA } from "@/data/vehicles";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaPhone, FaWhatsapp, FaArrowRight, FaCalculator, FaCircleCheck } from "react-icons/fa6";
 
 export const metadata: Metadata = {
@@ -120,7 +121,10 @@ export default function IsuzuPricesKenyaPage() {
               <FaCalculator size={13} /> Calculate Monthly Loan
             </Link>
             <a
-              href="https://wa.me/254768351483?text=Hi%20Edwin%2C%20please%20send%20me%20the%20latest%202026%20Isuzu%20price%20list%20and%20proforma."
+              href={buildWhatsAppUrl({
+                message: "Hi Edwin, please send me the latest 2026 Isuzu price list and stamped proforma.",
+                pagePath: "/isuzu-prices-kenya/",
+              })}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 font-black text-xs uppercase tracking-widest transition-colors"

@@ -6,6 +6,7 @@ import { FaChevronLeft, FaChevronRight, FaPhone, FaArrowRight, FaWhatsapp } from
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { VEHICLES_DATA } from "@/data/vehicles";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 // We select 3 active flagship vehicles from our data to feature in the hero section
 const featuredIds = ["tfs87-double-manual", "mu-x-3000cc", "f-series-frr90n"];
@@ -61,16 +62,17 @@ const Hero = () => {
 
   const current = slides[currentSlide];
 
-  const getWhatsAppMessage = () => {
-    let message = "Hi Edwin, I'm interested in buying an Isuzu vehicle and would like to get more details.";
-    if (pathname === "/") {
-      message = `Hi Edwin, I was on your website homepage and I'm interested in the ${current.title} ${current.highlight}.`;
-    }
-    return encodeURIComponent(message);
+  const getWhatsAppHref = () => {
+    return buildWhatsAppUrl({
+      message: `Hi Edwin, I was viewing the featured Isuzu ${current.highlight} on your website (${pathname || "/"}) and would like a formal quotation and availability details.`,
+      pagePath: current.link,
+      productTitle: `Isuzu ${current.highlight}`,
+      imagePath: current.image,
+    });
   };
 
   return (
-    <section className="relative lg:absolute inset-0 w-full h-full min-h-[580px] sm:min-h-[600px] overflow-hidden bg-transparent hero-section z-10 flex flex-col justify-between">
+    <section className="relative lg:absolute inset-0 w-full h-full min-h-[calc(100svh-64px)] lg:min-h-full overflow-hidden bg-transparent hero-section z-10 flex flex-col justify-between">
 
       {/* ── Background: Smooth Crossfade ── */}
       {/* Slide 0: SSR static image below renders directly with zero JS */}
@@ -83,7 +85,7 @@ const Hero = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="fixed inset-0 z-0 origin-center pointer-events-none"
+            className="fixed inset-x-0 top-[64px] lg:top-[104px] bottom-0 z-0 origin-center pointer-events-none bg-[#141414]"
           >
             <picture className="absolute inset-0 w-full h-full">
               <source media="(max-width: 640px)" srcSet={current.image} />
@@ -92,7 +94,7 @@ const Hero = () => {
                 alt={current.title + " " + current.highlight}
                 loading="eager"
                 decoding="async"
-                className="object-cover w-full h-full"
+                className="object-cover object-center w-full h-full"
               />
             </picture>
             {/* Consistent dark scrim on slides 1 & 2 so white text always reads cleanly over white vehicles */}
@@ -250,7 +252,7 @@ const Hero = () => {
               <span className="sm:hidden">Call</span>
             </a>
             <a
-              href={`https://wa.me/254768351483?text=${getWhatsAppMessage()}`}
+              href={getWhatsAppHref()}
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 text-white/95 text-xs sm:text-sm font-bold hover:text-white transition-colors group min-h-[44px] py-1"

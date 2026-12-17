@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useFavourites } from "@/context/FavouritesContext";
 
 import { usePathname } from "next/navigation";
+import { buildWhatsAppUrl, resolveProductFromPath } from "@/lib/whatsapp";
 
 const PHONE = "0768351483";
 const WHATSAPP = "254768351483";
@@ -92,26 +93,30 @@ const Navbar = () => {
 
   const pathname = usePathname();
 
-  const getWhatsAppMessage = () => {
+  const getWhatsAppHref = () => {
+    const resolved = resolveProductFromPath(pathname);
     let message = "Hi Edwin, I'm interested in buying an Isuzu vehicle and would like to get more details.";
-    
-    if (pathname === "/about") {
+
+    if (resolved.normalizedPath === "/about/") {
       message = "Hi Edwin, I was reading about your dealership on the About page and I'm interested in purchasing an Isuzu.";
-    } else if (pathname === "/vehicles") {
+    } else if (resolved.normalizedPath === "/vehicles/") {
       message = "Hi Edwin, I'm looking at your Isuzu Vehicle Range online and I'd like to discuss pricing and options.";
-    } else if (pathname.startsWith("/vehicles/")) {
-      const modelSlug = pathname.split('/').pop() || "";
-      const formattedModel = modelSlug.replace(/-/g, " ").toUpperCase();
-      message = `Hi Edwin, I am interested in the ${formattedModel} I saw on your website. Is it currently available for viewing/test drive?`;
-    } else if (pathname === "/get-quote") {
+    } else if (resolved.productTitle) {
+      message = `Hi Edwin, I am interested in the ${resolved.productTitle} I saw on your website. Is it currently available for viewing/test drive?`;
+    } else if (resolved.normalizedPath === "/get-quote/") {
       message = "Hi Edwin, I'm on the Get a Quote page and would like to request a custom quote for a vehicle.";
-    } else if (pathname === "/contact") {
+    } else if (resolved.normalizedPath === "/contact/") {
       message = "Hi Edwin, I'm reaching out from your contact page. I'd love to chat about your Isuzu vehicles.";
-    } else if (pathname === "/fleet-sales") {
+    } else if (resolved.normalizedPath === "/fleet-sales/") {
       message = "Hi Edwin, I'm interested in fleet/corporate pricing for Isuzu vehicles. Can you send me a proposal?";
     }
-    
-    return message;
+
+    return buildWhatsAppUrl({
+      message,
+      pagePath: resolved.normalizedPath,
+      productTitle: resolved.productTitle,
+      imagePath: resolved.imagePath,
+    });
   };
 
   return (
@@ -123,7 +128,7 @@ const Navbar = () => {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_white_1.5px,_transparent_1.5px)] [background-size:24px_24px] opacity-40 animate-pulse mix-blend-overlay" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_white_2.5px,_transparent_2px)] [background-size:37px_37px] opacity-30 animate-[pulse_3s_ease-in-out_infinite_1s] mix-blend-overlay" />
         </div>
-        
+
         <div className="max-w-7xl mx-auto flex justify-between items-center relative z-10">
           <span className="font-semibold tracking-wide">
             Kenya&apos;s Trusted Authorised Isuzu Dealer — Edwin Kibira Isuzu Sales
@@ -133,12 +138,12 @@ const Navbar = () => {
               <FaPhone size={12} /> {PHONE}
             </a>
             <a
-              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(getWhatsAppMessage())}`}
+              href={getWhatsAppHref()}
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-1.5 hover:text-white transition-colors font-bold group"
             >
-              <div className="w-5 h-5 rounded-full bg-[#25D366] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
+              <div className="w-5 h-5 rounded-full bg-[#15803d] flex items-center justify-center group-hover:scale-110 transition-transform shadow-sm">
                 <FaWhatsapp size={13} className="text-white" />
               </div>
               <span>WhatsApp</span>
@@ -240,8 +245,8 @@ const Navbar = () => {
                 </span>
               )}
             </Link>
-            <Link 
-              href="/get-quote/" 
+            <Link
+              href="/get-quote/"
               className="bg-[#D62B2B] text-white px-4 xl:px-6 py-2.5 text-xs font-black uppercase tracking-widest hover:bg-[#b02323] transition-colors whitespace-nowrap"
             >
               Get a Quote
@@ -336,7 +341,7 @@ const Navbar = () => {
           <a href={`tel:${PHONE}`} className="flex items-center gap-3 hover:text-white">
             <FaPhone size={14} className="text-secondary" /> {PHONE}
           </a>
-          <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white">
+          <a href={getWhatsAppHref()} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white">
             <FaWhatsapp size={14} className="text-secondary" /> WhatsApp Us
           </a>
         </div>

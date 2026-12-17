@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaBuilding, FaUser, FaEnvelope, FaTruck, FaCircleCheck, FaSpinner, FaPhone } from "react-icons/fa6";
 
 const vehicleTypeOptions = [
@@ -88,10 +89,13 @@ export default function FleetContactForm() {
             <FaPhone size={12} /> Call Now: 0768 351 483
           </a>
           <a
-            href="https://wa.me/254768351483?text=Hi%20Edwin%2C%20I%20just%20submitted%20a%20fleet%20enquiry%20and%20would%20like%20to%20discuss%20further."
+            href={buildWhatsAppUrl({
+              message: "Hi Edwin, I just submitted a fleet enquiry and would like to discuss pricing and delivery.",
+              pagePath: "/fleet-sales/",
+            })}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 bg-[#25D366] text-white px-6 py-3 font-black text-xs uppercase tracking-widest hover:bg-green-600 transition-colors rounded"
+            className="flex items-center justify-center gap-2 bg-[#15803d] text-white px-6 py-3 font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors rounded"
           >
             WhatsApp Us
           </a>

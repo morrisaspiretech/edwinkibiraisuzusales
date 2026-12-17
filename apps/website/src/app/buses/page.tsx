@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaBus, FaGraduationCap, FaUsers, FaRoad, FaShieldAlt, FaPhoneAlt, FaFileInvoiceDollar } from "react-icons/fa";
 
 export const metadata: Metadata = {
@@ -237,10 +238,13 @@ export default function BusesHub() {
               Call 0768 351 483
             </a>
             <a
-              href="https://wa.me/254768351483?text=Hello%20Edwin,%20I%20would%20like%20a%20quotation%20for%20a%20School%20Bus"
+              href={buildWhatsAppUrl({
+                message: "Hello Edwin, I would like a formal quotation for an Isuzu Bus (School / PSV).",
+                pagePath: "/buses/",
+              })}
               target="_blank"
               rel="noreferrer"
-              className="block bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-6 rounded shadow transition"
+              className="block bg-[#15803d] hover:bg-[#166534] text-white font-bold text-sm py-3 px-6 rounded shadow transition"
             >
               WhatsApp School Desk
             </a>

@@ -130,7 +130,7 @@ export function getVehicleSeoGuide(vehicle: VehicleSpec): VehicleSeoGuide {
         bullets: [
           `Engine Model: ${detailedSpecs.engine.type}`,
           `Maximum Output: ${detailedSpecs.engine.maxPower} | ${detailedSpecs.engine.maxTorque}`,
-          `Braking System: ${detailedSpecs.chassis.brakesFront} (Front) / ${detailedSpecs.chassis.brakesRear} (Rear)`,
+          `Braking System: ${detailedSpecs.chassis.brakes}`,
           `Payload / Capacity: ${quickSpecs.payload || quickSpecs.power || detailedSpecs.capacities.seating || "Heavy Duty Rated"}`,
         ],
       },

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "The Ultimate Isuzu Guide: History, Specs & Global Sales | Edwin Kibira",
   description: "The most comprehensive Isuzu guide online. Explore Isuzu's history, global commercial vehicle lineup, engine specs (4JJ3, 4HK1), maintenance tips, and more.",
   keywords: [
-    "Isuzu global", "Isuzu history", "Isuzu commercial vehicles", "Isuzu D-Max specs", "Isuzu mu-X", 
+    "Isuzu global", "Isuzu history", "Isuzu commercial vehicles", "Isuzu D-Max specs", "Isuzu mu-X",
     "Isuzu N-Series", "Isuzu F-Series", "Isuzu 4JJ3 engine", "Isuzu 4HK1 engine", "Edwin Kibira Isuzu",
     "Isuzu trucks for sale", "International Isuzu dealer", "Isuzu payload capacity", "Genuine Isuzu parts"
   ],
@@ -86,15 +86,15 @@ export default function UltimateIsuzuGuide() {
         <img
           src="/vehicles/dmax-double.webp"
           alt="The Ultimate Isuzu Guide"
-          className="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+          className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[55vh] min-h-[420px] w-full object-cover object-center opacity-25 pointer-events-none"
         />
-        <div className="fixed inset-0 bg-gradient-to-r from-[#1a1a1a] via-[#1a1a1a]/80 to-transparent pointer-events-none" />
-        <div className="fixed inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-        
+        <div className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[55vh] min-h-[420px] bg-gradient-to-r from-[#1a1a1a] via-[#1a1a1a]/80 to-transparent pointer-events-none" />
+        <div className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[55vh] min-h-[420px] bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+
         <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
           <span className="inline-block py-1 px-3 bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest rounded mb-6">Editorial Guide</span>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-6 tracking-tighter">
-            THE ULTIMATE <br/><span className="text-[#D62B2B]">ISUZU GUIDE</span>
+            THE ULTIMATE <br /><span className="text-[#D62B2B]">ISUZU GUIDE</span>
           </h1>
           <p className="text-lg md:text-xl font-medium text-white/80 max-w-2xl leading-relaxed">
             From the origins of Japan's oldest automaker to the forefront of global commercial transport. Welcome to the most comprehensive encyclopedia of Isuzu vehicles, engines, and heritage.
@@ -104,16 +104,16 @@ export default function UltimateIsuzuGuide() {
 
       {/* MAIN CONTENT AREA */}
       <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-12 relative">
-        
+
         {/* STICKY SIDEBAR NAVIGATION */}
         <aside className="w-full lg:w-1/4 flex-shrink-0">
           <div className="sticky top-28 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-[10px] text-gray-400 font-black uppercase tracking-widest mb-4">Quick Navigation</h3>
             <nav className="flex flex-col gap-1">
               {navLinks.map((link) => (
-                <a 
-                  key={link.id} 
-                  href={`#${link.id}`} 
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
                   className="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-semibold text-gray-600 hover:text-[#D62B2B] hover:bg-red-50 transition-all group"
                 >
                   <span className="text-gray-400 group-hover:text-[#D62B2B] transition-colors">{link.icon}</span>
@@ -132,7 +132,7 @@ export default function UltimateIsuzuGuide() {
 
         {/* ARTICLES */}
         <article className="w-full lg:w-3/4 pb-24 space-y-20">
-          
+
           {/* History */}
           <section id="history" className="scroll-mt-32">
             <div className="flex items-center gap-4 mb-6">
@@ -167,7 +167,7 @@ export default function UltimateIsuzuGuide() {
             </div>
             <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 prose prose-lg max-w-none prose-p:text-gray-600 prose-p:leading-relaxed">
               <p>
-                Isuzu's presence is truly global, with a massive market share in Asia, Africa, Australia, and the Americas. The brand is synonymous with logistics and heavy lifting. 
+                Isuzu's presence is truly global, with a massive market share in Asia, Africa, Australia, and the Americas. The brand is synonymous with logistics and heavy lifting.
               </p>
               <div className="bg-[#1a1a1a] text-white p-8 rounded-xl my-8 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-[#D62B2B] rounded-full blur-[100px] opacity-30 -mr-20 -mt-20"></div>
@@ -203,7 +203,7 @@ export default function UltimateIsuzuGuide() {
               Isuzu is arguably the world's leading manufacturer of diesel engines, having produced over 25 million engines. Their powerplants are famous for low-end torque, incredible fuel efficiency, and bulletproof reliability.
             </p>
             <div className="grid md:grid-cols-2 gap-6">
-              
+
               <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:border-[#D62B2B] hover:shadow-md transition-all group">
                 <div className="inline-block px-3 py-1 bg-gray-100 text-gray-500 text-[10px] font-black uppercase tracking-widest rounded-md mb-4 group-hover:bg-red-50 group-hover:text-[#D62B2B] transition-colors">Found in: D-Max, mu-X</div>
                 <h3 className="text-xl font-black text-[#1a1a1a] mb-3">The 4JJ3-TCX (3.0L)</h3>
@@ -247,7 +247,7 @@ export default function UltimateIsuzuGuide() {
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-[#1a1a1a] tracking-tight">The Commercial Titans</h2>
             </div>
-            
+
             <div className="space-y-6">
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row">
                 <div className="w-full md:w-2/5 relative min-h-[250px] bg-gray-100">

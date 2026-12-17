@@ -8,6 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import LeadForm from "@/components/inventory/LeadForm";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { FaChevronRight, FaChevronLeft, FaMapLocationDot, FaPhone, FaMessage, FaCircleCheck, FaExpand, FaCheck, FaXmark, FaShareNodes, FaHeart, FaCalendar, FaGauge, FaGasPump, FaSliders, FaShieldHeart, FaWhatsapp } from "react-icons/fa6";
 
 interface Props {
@@ -208,10 +209,15 @@ export default function VehicleClientView({ initialVehicle }: Props) {
                     <FaPhone size={16} /> Call Edwin
                   </a>
                   <a
-                    href={`https://wa.me/254768351483?text=${encodeURIComponent(`Hi Edwin, I am interested in the ${vehicle.make} ${vehicle.model} (KES ${vehicle.price.toLocaleString()}). Is it available and can we discuss asset financing options?`)}`}
+                    href={buildWhatsAppUrl({
+                      message: `Hi Edwin, I am interested in the ${vehicle.make} ${vehicle.model} (KES ${vehicle.price.toLocaleString()}). Is it available and can we discuss asset financing options?`,
+                      pagePath: `/inventory/${vehicle.id}/`,
+                      productTitle: `${vehicle.make} ${vehicle.model}`,
+                      imagePath: vehicle.images?.[activeImg]?.url || vehicle.images?.[0]?.url,
+                    })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full border-2 border-green-500 text-green-600 bg-green-50 rounded py-3.5 font-black uppercase text-sm tracking-widest hover:bg-green-500 hover:text-white transition-colors"
+                    className="flex items-center justify-center gap-2 w-full border-2 border-[#15803d] text-[#15803d] bg-[#15803d]/5 rounded py-3.5 font-black uppercase text-sm tracking-widest hover:bg-[#15803d] hover:text-white transition-colors"
                   >
                     <FaWhatsapp size={16} /> WhatsApp Direct
                   </a>

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 
@@ -96,7 +97,10 @@ export default function TruckBodyBuildingPage() {
               Request Turnkey Quote <ArrowRight size={14} />
             </Link>
             <a
-              href="https://wa.me/254768351483?text=Hi%20Edwin%2C%20I%20need%20a%20quote%20for%20an%20Isuzu%20truck%20complete%20with%20custom%20body%20building."
+              href={buildWhatsAppUrl({
+                message: "Hi Edwin, I need a quote for an Isuzu truck complete with custom body building.",
+                pagePath: "/truck-body-building/",
+              })}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest transition-colors"

@@ -5,6 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Navbar from "@/components/layout/Navbar";
+import GoogleMapFacade from "@/components/home/GoogleMapFacade";
+import { GBP_MAP_DIRECTIONS_URL } from "@/lib/location";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
   FaShield, FaAward, FaUsers, FaChevronRight, FaArrowRight,
   FaTruck, FaPhone, FaWhatsapp, FaStar, FaCircleCheck,
@@ -130,8 +133,15 @@ export default function AboutPage() {
                 Browse Our Vehicles
                 <FaArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <a href="https://wa.me/254768351483?text=Hi+Edwin%2C+I+read+about+you+on+your+About+page+and+I%27d+like+to+enquire+about+an+Isuzu+vehicle." target="_blank" rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-white/30 text-white font-black uppercase text-xs tracking-widest px-8 py-4 hover:bg-white hover:text-black transition-all">
+              <a
+                href={buildWhatsAppUrl({
+                  message: "Hi Edwin, I was reading about Edwin Kibira Isuzu Sales on your About page and would like to enquire about an Isuzu vehicle.",
+                  pagePath: "/about/",
+                })}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 border border-white/30 text-white font-black uppercase text-xs tracking-widest px-8 py-4 hover:bg-white hover:text-black transition-all"
+              >
                 <FaWhatsapp size={16} /> WhatsApp Us
               </a>
             </div>
@@ -295,9 +305,19 @@ export default function AboutPage() {
             {/* Contact Cards */}
             <div className="lg:col-span-2 flex flex-col gap-5">
               {[
-                { icon: <FaMapLocationDot size={20} />, label: "Location", value: "Nairobi, Kenya", sub: "Visit our main showroom", href: "https://maps.google.com/?q=Nairobi+Kenya", color: "#D62B2B" },
+                { icon: <FaMapLocationDot size={20} />, label: "Location", value: "Enterprise Road, Nairobi", sub: "Edwin Kibira Isuzu Sales Showroom", href: GBP_MAP_DIRECTIONS_URL, color: "#D62B2B" },
                 { icon: <FaPhone size={20} />, label: "Phone", value: "0768 351 483", sub: "Mon – Sat: 8AM – 6PM", href: "tel:0768351483", color: "#D62B2B" },
-                { icon: <FaWhatsapp size={20} />, label: "WhatsApp", value: "Chat With Us Now", sub: "We reply within minutes", href: "https://wa.me/254768351483?text=Hi+Edwin%2C+I+read+your+About+page+and+I%27m+interested+in+an+Isuzu+vehicle.", color: "#25D366" },
+                {
+                  icon: <FaWhatsapp size={20} />,
+                  label: "WhatsApp",
+                  value: "Chat With Us Now",
+                  sub: "We reply within minutes",
+                  href: buildWhatsAppUrl({
+                    message: "Hi Edwin, I read your About page and I am interested in purchasing an Isuzu vehicle.",
+                    pagePath: "/about/",
+                  }),
+                  color: "#15803d",
+                },
                 { icon: <FaClock size={20} />, label: "Working Hours", value: "Mon – Sat: 8AM – 6PM", sub: "Closed Sundays & Holidays", href: null, color: "#D62B2B" },
               ].map((item) => {
                 const content = (
@@ -323,16 +343,7 @@ export default function AboutPage() {
 
             {/* Map + CTAs */}
             <div className="lg:col-span-3 flex flex-col gap-5">
-              <div className="w-full rounded-lg overflow-hidden border border-white/10 shadow-2xl" style={{ height: "260px" }}>
-                <iframe
-                  src="https://maps.google.com/maps?width=100%25&amp;height=100%25&amp;hl=en&amp;q=Isuzu%20East%20Africa,%20Enterprise%20Road,%20Nairobi+(Edwin%20Kibira%20Isuzu%20Sales)&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-                  width="100%" height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Edwin Kibira Isuzu Sales - Nairobi Location"
-                />
-              </div>
+              <GoogleMapFacade />
               <div className="bg-white/5 border border-white/10 rounded-lg p-6">
                 <h3 className="text-lg font-black text-white uppercase mb-1">Let&apos;s Find Your Perfect Isuzu</h3>
                 <p className="text-gray-400 text-sm mb-5">Zero pressure. 100% honest advice. Get a quote or visit our showroom today.</p>
@@ -347,9 +358,14 @@ export default function AboutPage() {
                     Browse Vehicles
                     <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
-                  <a href="https://wa.me/254768351483?text=Hi+Edwin%2C+I+would+like+to+enquire+about+an+Isuzu+vehicle."
+                  <a
+                    href={buildWhatsAppUrl({
+                      message: "Hi Edwin, I would like to enquire about an Isuzu vehicle.",
+                      pagePath: "/about/",
+                    })}
                     target="_blank" rel="noreferrer"
-                    className="sm:col-span-2 flex items-center justify-center gap-2.5 bg-[#25D366] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#1da851] transition-all shadow-lg shadow-[#25D366]/20 group">
+                    className="sm:col-span-2 flex items-center justify-center gap-2.5 bg-[#15803d] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#166534] transition-all shadow-lg group"
+                  >
                     <FaWhatsapp size={16} />
                     WhatsApp Us — Instant Reply
                     <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />

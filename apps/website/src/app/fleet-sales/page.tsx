@@ -3,6 +3,8 @@ import Navbar from "@/components/layout/Navbar";
 import Link from "next/link";
 import Image from "next/image";
 import FleetContactForm from "@/components/fleet/FleetContactForm";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { GBP_MAP_DIRECTIONS_URL } from "@/lib/location";
 import { Metadata } from "next";
 import {
   FaChevronRight, FaTruck, FaBusSimple, FaHelmetSafety,
@@ -102,9 +104,9 @@ export default function FleetSalesPage() {
         <img
           src="/vehicles/f-series-truck.webp"
           alt="Isuzu Commercial Fleet Solutions Kenya"
-          className="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+          className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[460px] w-full object-cover object-center opacity-25 pointer-events-none"
         />
-        <div className="fixed inset-0 bg-gradient-to-r from-[#0d0d0d] via-black/75 to-transparent pointer-events-none" />
+        <div className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[460px] bg-gradient-to-r from-[#0d0d0d] via-black/75 to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 flex flex-col justify-center" style={{ minHeight: 460 }}>
           <nav className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-8">
@@ -252,16 +254,19 @@ export default function FleetSalesPage() {
                     href: "tel:0768351483",
                   },
                   {
-                    icon: <FaWhatsapp className="text-[#25D366]" size={16} />,
+                    icon: <FaWhatsapp className="text-[#15803d]" size={16} />,
                     label: "WhatsApp Fleet Sales",
                     value: "Chat on WhatsApp",
-                    href: "https://wa.me/254768351483?text=Hi%20Edwin%2C%20I%27m%20interested%20in%20fleet%20pricing%20for%20Isuzu%20vehicles.",
+                    href: buildWhatsAppUrl({
+                      message: "Hi Edwin, I am interested in fleet and corporate pricing for Isuzu vehicles.",
+                      pagePath: "/fleet-sales/",
+                    }),
                   },
                   {
                     icon: <FaBuilding className="text-[#D62B2B]" size={16} />,
                     label: "Visit Our Showroom",
-                    value: "Enterprise Road, Nairobi",
-                    href: "https://maps.google.com/?q=Isuzu+East+Africa+Enterprise+Road+Nairobi",
+                    value: "Edwin Kibira Isuzu Sales — Enterprise Road",
+                    href: GBP_MAP_DIRECTIONS_URL,
                   },
                 ].map((contact) => (
                   <a
