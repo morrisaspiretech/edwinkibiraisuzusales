@@ -158,7 +158,7 @@ export default async function Home() {
 
       {/* SSR hero image - renders as plain HTML before JS, ensures fast LCP */}
 
-      <div className="relative" style={{ height: "92vh", minHeight: 600, maxHeight: 950 }}>
+      <div className="relative min-h-[580px] sm:min-h-[600px] lg:h-[calc(100svh-104px)] max-h-[840px]">
 
         <picture className="absolute inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true">
 

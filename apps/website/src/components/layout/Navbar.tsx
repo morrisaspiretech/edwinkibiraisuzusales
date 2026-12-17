@@ -16,6 +16,7 @@ const navCategories = [
   {
     label: "Trucks",
     items: [
+      { label: "All Commercial Trucks Hub", href: "/trucks/" },
       { label: "N-Series NLR", href: "/vehicles/n-series-nlr/" },
       { label: "N-Series NMR 85", href: "/vehicles/n-series-nmr85/" },
       { label: "N-Series NPS 81H 4x4", href: "/vehicles/n-series-nps/" },
@@ -32,6 +33,7 @@ const navCategories = [
   {
     label: "Buses",
     items: [
+      { label: "All Isuzu Buses Hub", href: "/buses/" },
       { label: "NMR 26 Seater", href: "/vehicles/bus-nmr-26/" },
       { label: "NQR 29 Seater", href: "/vehicles/bus-nqr-29/" },
       { label: "NQR 33 Seater", href: "/vehicles/bus-nqr-33/" },
@@ -44,6 +46,7 @@ const navCategories = [
   {
     label: "Pickups",
     items: [
+      { label: "All D-Max Pickups Hub", href: "/vehicles/d-max/" },
       { label: "TFR 87 Single Cab 4x2 1.9L", href: "/vehicles/tfr87-4x2/" },
       { label: "TFS 87 Single Cab 4x4 1.9L Manual", href: "/vehicles/tfs87-4x4-manual/" },
       { label: "TFS 87 Single Cab 4x4 1.9L Auto", href: "/vehicles/tfs87-4x4-auto/" },
@@ -55,8 +58,21 @@ const navCategories = [
   {
     label: "SUVs",
     items: [
+      { label: "All mu-X SUVs Hub", href: "/vehicles/mu-x/" },
       { label: "Isuzu MU-X LS-U 1900cc", href: "/vehicles/mu-x-1900cc/" },
       { label: "Isuzu MU-X LS-T 3000cc", href: "/vehicles/mu-x-3000cc/" },
+    ],
+  },
+  {
+    label: "Solutions",
+    items: [
+      { label: "2026 Isuzu Price List Kenya", href: "/isuzu-prices-kenya/" },
+      { label: "100% Bank Asset Financing", href: "/asset-financing/" },
+      { label: "Fleet & Corporate Sales", href: "/fleet-sales/" },
+      { label: "Truck & Bus Body Building", href: "/truck-body-building/" },
+      { label: "Loan & Finance Calculator", href: "/loan-calculator/" },
+      { label: "Kenya Delivery Hubs (47 Counties)", href: "/locations/" },
+      { label: "The Ultimate Isuzu Guide", href: "/ultimate-isuzu-guide/" },
     ],
   },
 ];
@@ -144,23 +160,23 @@ const Navbar = () => {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_white_2px,_transparent_2px)] [background-size:45px_45px] opacity-20 animate-[pulse_3s_ease-in-out_infinite_1.5s] mix-blend-overlay" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between h-16 md:h-20 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between gap-2 h-16 md:h-20 relative z-10">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-11 h-11 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-secondary group-hover:scale-105 transition-transform flex-shrink-0">
+          <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
+            <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border-2 border-secondary group-hover:scale-105 transition-transform flex-shrink-0">
               <Image src="/logo.jpg" alt="Edwin Kibira Isuzu Sales" fill className="object-cover" priority />
             </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-[#FF6B6B] font-black text-[10px] md:text-xs tracking-[0.2em] uppercase">Edwin Kibira</span>
-              <span className="text-white font-black text-base md:text-xl tracking-[0.1em] uppercase leading-tight">
+            <div className="flex flex-col leading-none whitespace-nowrap">
+              <span className="text-[#FF6B6B] font-black text-[9px] md:text-[10px] tracking-[0.18em] uppercase">Edwin Kibira</span>
+              <span className="text-white font-black text-sm md:text-base xl:text-lg tracking-[0.08em] uppercase leading-tight">
                 ISUZU <span className="text-[#FF6B6B]">SALES</span>
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-0">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             <NavLink href="/">Home</NavLink>
 
             {navCategories.map((cat) => (
@@ -171,64 +187,62 @@ const Navbar = () => {
                 onMouseLeave={() => setActiveDropdown(null)}
               >
                 <button
+                  type="button"
+                  onClick={() => setActiveDropdown(activeDropdown === cat.label ? null : cat.label)}
                   aria-expanded={activeDropdown === cat.label}
                   aria-haspopup="true"
                   aria-label={`${cat.label} vehicle categories menu`}
-                  className="flex items-center gap-1 text-white font-bold text-sm hover:text-secondary transition-all px-4 py-6 uppercase tracking-wider"
+                  className="flex items-center gap-1 text-white font-bold text-xs xl:text-sm hover:text-secondary transition-all px-2.5 xl:px-3.5 py-6 uppercase tracking-wider whitespace-nowrap"
                 >
                   {cat.label}
                   <FaChevronDown
-                    size={12}
+                    size={11}
                     className={cn("transition-transform duration-200", activeDropdown === cat.label ? "rotate-180 text-secondary" : "")}
                   />
                 </button>
-                {activeDropdown === cat.label && (
-                  <div className="absolute top-full left-0 bg-white shadow-2xl min-w-[240px] border-t-4 border-secondary z-50">
-                    {cat.items.map((item) => (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        className="block px-5 py-3 text-[#1a1a1a] font-bold text-xs uppercase hover:bg-secondary hover:text-white transition-colors border-b border-gray-100 last:border-0"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                <div
+                  className={cn(
+                    "absolute top-full left-0 bg-white shadow-2xl min-w-[250px] border-t-4 border-secondary z-50",
+                    activeDropdown === cat.label ? "block" : "hidden"
+                  )}
+                >
+                  {cat.items.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setActiveDropdown(null)}
+                      className="block px-5 py-3 text-[#1a1a1a] font-bold text-xs uppercase hover:bg-secondary hover:text-white transition-colors border-b border-gray-100 last:border-0"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             ))}
 
-            <NavLink href="/isuzu-prices-kenya/">Prices</NavLink>
-            <NavLink href="/asset-financing/">Financing</NavLink>
             <NavLink href="/about/">About</NavLink>
             <NavLink href="/blog/">Blog</NavLink>
             <NavLink href="/contact/">Contact</NavLink>
-            <Link
-              href="/fleet-sales/"
-              className="flex items-center gap-1.5 text-white font-black text-xs hover:text-white bg-[#D62B2B] hover:bg-red-700 transition-all px-4 py-2 uppercase tracking-wider ml-2"
-            >
-              Fleet Sales
-            </Link>
           </div>
 
           {/* CTA Desktop */}
-          <div className="hidden lg:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center gap-4 flex-shrink-0">
             <Link
               href="/favourites/"
               rel="nofollow"
               aria-label="View saved favourites"
-              className="relative text-white hover:text-[#D62B2B] transition-colors group"
+              className="relative text-white hover:text-[#D62B2B] transition-colors group p-1.5"
             >
-              <FaHeart size={20} />
+              <FaHeart size={19} />
               {favouritesCount > 0 && (
-                <span className="absolute -top-2 -right-3 w-5 h-5 bg-[#D62B2B] text-white rounded-full flex items-center justify-center text-[10px] font-black shadow-sm group-hover:scale-110 transition-transform">
+                <span className="absolute -top-1.5 -right-2 w-5 h-5 bg-[#D62B2B] text-white rounded-full flex items-center justify-center text-[10px] font-black shadow-sm group-hover:scale-110 transition-transform">
                   {favouritesCount}
                 </span>
               )}
             </Link>
             <Link 
               href="/get-quote/" 
-              className="bg-[#D62B2B] text-white px-6 py-2.5 text-xs font-black uppercase tracking-widest hover:bg-[#b02323] transition-colors"
+              className="bg-[#D62B2B] text-white px-4 xl:px-6 py-2.5 text-xs font-black uppercase tracking-widest hover:bg-[#b02323] transition-colors whitespace-nowrap"
             >
               Get a Quote
             </Link>
@@ -305,15 +319,10 @@ const Navbar = () => {
           </div>
         ))}
 
-        <MobileNavLink href="/isuzu-prices-kenya/" onClick={() => setIsMobileMenuOpen(false)}>2026 Price List</MobileNavLink>
-        <MobileNavLink href="/asset-financing/" onClick={() => setIsMobileMenuOpen(false)}>100% Asset Financing</MobileNavLink>
-        <MobileNavLink href="/truck-body-building/" onClick={() => setIsMobileMenuOpen(false)}>Truck Body Building</MobileNavLink>
-        <MobileNavLink href="/locations/" onClick={() => setIsMobileMenuOpen(false)}>Kenya Delivery Hubs</MobileNavLink>
         <MobileNavLink href="/about/" onClick={() => setIsMobileMenuOpen(false)}>About</MobileNavLink>
         <MobileNavLink href="/blog/" onClick={() => setIsMobileMenuOpen(false)}>Blog</MobileNavLink>
         <MobileNavLink href="/contact/" onClick={() => setIsMobileMenuOpen(false)}>Contact</MobileNavLink>
         <MobileNavLink href="/faq/" onClick={() => setIsMobileMenuOpen(false)}>FAQ</MobileNavLink>
-        <MobileNavLink href="/fleet-sales/" onClick={() => setIsMobileMenuOpen(false)}>🚛 Fleet & Corporate Sales</MobileNavLink>
 
         <Link
           href="/get-quote/"
@@ -339,10 +348,10 @@ const Navbar = () => {
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link
     href={href}
-    className="text-white font-bold text-sm hover:text-secondary transition-all relative group tracking-wider uppercase px-4 py-6 block"
+    className="text-white font-bold text-xs xl:text-sm hover:text-secondary transition-all relative group tracking-wider uppercase px-2.5 xl:px-3.5 py-6 block whitespace-nowrap"
   >
     {children}
-    <span className="absolute bottom-0 left-4 right-4 h-[3px] bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+    <span className="absolute bottom-0 left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 h-[3px] bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
   </Link>
 );
 

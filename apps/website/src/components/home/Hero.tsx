@@ -27,12 +27,13 @@ const Hero = () => {
   const slides = featuredIds.map((id) => {
     const vehicle = VEHICLES_DATA[id as keyof typeof VEHICLES_DATA];
 
+    const firstSentence = vehicle.description.split(/\.\s+/)[0].replace(/\.$/, "");
     return {
       id: vehicle.id,
       eyebrow: `${vehicle.category} · Brand New`,
       title: "ISUZU",
       highlight: vehicle.title,
-      subtitle: vehicle.description.split('.')[0] + ".", // First sentence of description
+      subtitle: `${firstSentence}.`,
       body: vehicle.description,
       image: id === "tfs87-double-manual" ? "/vehicles/grouped/batch3/hero-desktop.webp" : vehicle.heroImage,
       cta: `Explore ${vehicle.category}`,
@@ -69,7 +70,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="absolute inset-0 w-full overflow-hidden bg-transparent hero-section z-10" style={{ height: "92vh", minHeight: 600, maxHeight: 950 }}>
+    <section className="relative lg:absolute inset-0 w-full h-full min-h-[580px] sm:min-h-[600px] overflow-hidden bg-transparent hero-section z-10 flex flex-col justify-between">
 
       {/* ── Background: Smooth Crossfade ── */}
       {/* Slide 0: SSR static image below renders directly with zero JS */}
@@ -111,16 +112,16 @@ const Hero = () => {
       </div>
 
       {/* ── Content Container ── */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between pb-24">
+      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 flex items-center justify-between gap-6 pt-8 pb-20 sm:pt-10 sm:pb-24">
 
         {/* Left Side: Text Content */}
-        <div className="max-w-3xl mt-8 w-full">
+        <div className="max-w-2xl xl:max-w-3xl w-full pr-10 sm:pr-0">
           {/* Eyebrow badge */}
-          <div className="flex items-center gap-3 mb-6">
-            <span className="bg-[#D62B2B] text-white text-[10px] sm:text-xs font-black px-4 py-1.5 uppercase tracking-widest shadow-lg">
+          <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
+            <span className="bg-[#D62B2B] text-white text-[10px] sm:text-xs font-black px-3.5 py-1.5 uppercase tracking-widest shadow-lg">
               {current.badge}
             </span>
-            <span className="text-white/80 text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+            <span className="text-white/90 text-[10px] sm:text-xs font-bold uppercase tracking-widest">
               {current.eyebrow}
             </span>
           </div>
@@ -128,35 +129,35 @@ const Hero = () => {
           {/* Main Title & Subtitle */}
           <div key={`text-${currentSlide}`} className="transition-opacity duration-300">
             {/* Single SEO-correct H1 — Google reads this as the page headline */}
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[1.1] tracking-tight mb-6 drop-shadow-md">
-              <span className="text-xs sm:text-sm font-black text-[#FF4D4D] tracking-[0.2em] uppercase block mb-3">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black uppercase leading-[1.08] tracking-tight mb-3 sm:mb-4 drop-shadow-md">
+              <span className="text-[11px] sm:text-xs font-black text-[#FF4D4D] tracking-[0.2em] uppercase block mb-2">
                 Best Isuzu Dealer in Kenya · Enterprise Road Nairobi Showroom
               </span>
               <span className="text-white block">{current.title}</span>
               <span className="text-[#FF6B6B] block">{current.highlight}</span>
             </h1>
 
-            <p className="text-white font-bold mb-4 text-lg sm:text-xl md:text-2xl drop-shadow-md line-clamp-2">
+            <p className="text-white font-bold mb-2 sm:mb-3 text-base sm:text-xl xl:text-2xl drop-shadow-md line-clamp-2">
               {current.subtitle}
             </p>
 
-            <p className="text-gray-200 text-sm sm:text-base leading-relaxed mb-10 max-w-xl font-medium line-clamp-3">
+            <p className="text-gray-200 text-xs sm:text-sm xl:text-base leading-relaxed mb-5 sm:mb-7 max-w-xl font-medium line-clamp-2 sm:line-clamp-3">
               {current.body}
             </p>
           </div>
 
           {/* ── CTA Buttons ── */}
-          <div className="flex flex-wrap gap-3 sm:gap-4 mb-8">
+          <div className="flex flex-wrap gap-3 sm:gap-4">
             <Link
               href={current.link}
-              className="inline-flex items-center gap-2 bg-[#D62B2B] text-white font-black uppercase text-xs sm:text-sm tracking-widest px-7 sm:px-10 py-3.5 sm:py-4 hover:bg-[#b82222] transition-all duration-300 shadow-lg group"
+              className="inline-flex items-center gap-2 bg-[#D62B2B] text-white font-black uppercase text-xs sm:text-sm tracking-widest px-6 sm:px-8 py-3 sm:py-3.5 hover:bg-[#b82222] transition-all duration-300 shadow-lg group whitespace-nowrap"
             >
               {current.cta}
-              <FaArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              <FaArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               href={current.linkSecondary}
-              className="inline-flex items-center gap-2 border border-white/40 bg-white/5 backdrop-blur-sm text-white font-black uppercase text-xs sm:text-sm tracking-widest px-7 sm:px-10 py-3.5 sm:py-4 hover:bg-white hover:text-[#1A1A1A] transition-all duration-300"
+              className="inline-flex items-center gap-2 border border-white/40 bg-white/5 backdrop-blur-sm text-white font-black uppercase text-xs sm:text-sm tracking-widest px-6 sm:px-8 py-3 sm:py-3.5 hover:bg-white hover:text-[#1A1A1A] transition-all duration-300 whitespace-nowrap"
             >
               {current.ctaSecondary}
             </Link>
@@ -164,7 +165,7 @@ const Hero = () => {
         </div>
 
         {/* Right Side: Glassmorphism Spec Cards (Desktop Only) */}
-        <div className="hidden lg:flex flex-col gap-4 mt-12 mr-12 perspective-1000">
+        <div className="hidden lg:flex flex-col gap-3 xl:gap-4 mr-14 xl:mr-16 flex-shrink-0 perspective-1000">
           <AnimatePresence mode="wait">
             <motion.div
               key={`specs-${currentSlide}`}
@@ -172,12 +173,12 @@ const Hero = () => {
               animate={{ opacity: 1, x: 0, rotateY: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.5, type: "spring", bounce: 0.3 }}
-              className="flex flex-col gap-4"
+              className="flex flex-col gap-3 xl:gap-4"
             >
               {current.specs.map((spec, i) => (
-                <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-lg shadow-2xl w-64 transform transition-transform hover:scale-105 hover:bg-white/15">
+                <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 p-4 xl:p-5 rounded-lg shadow-2xl w-56 xl:w-64 transform transition-transform hover:scale-105 hover:bg-white/15">
                   <p className="text-[#FF6B6B] text-[10px] font-black uppercase tracking-widest mb-1">{spec.label}</p>
-                  <p className="text-white text-lg font-bold">{spec.value}</p>
+                  <p className="text-white text-base xl:text-lg font-bold">{spec.value}</p>
                 </div>
               ))}
             </motion.div>
@@ -186,7 +187,7 @@ const Hero = () => {
       </div>
 
       {/* ── Slide Controls ── */}
-      <div className="absolute right-6 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-4">
+      <div className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-3">
         <button
           onClick={prevSlide}
           aria-label="Previous slide"
@@ -207,7 +208,7 @@ const Hero = () => {
       </div>
 
       {/* ── Dot indicators ── */}
-      <div className="absolute bottom-20 sm:bottom-16 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 sm:gap-2">
+      <div className="absolute bottom-14 sm:bottom-14 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 sm:gap-2">
         {slides.map((_, idx) => (
           <button
             key={idx}
