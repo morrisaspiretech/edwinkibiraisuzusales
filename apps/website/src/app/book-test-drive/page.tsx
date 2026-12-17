@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
+import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
 import Link from "next/link";
 import { FaChevronRight, FaCalendarDay, FaUser, FaPhone, FaCar, FaCircleCheck, FaWhatsapp, FaEnvelope, FaShieldHalved, FaClock, FaTruckFront, FaSpinner } from "react-icons/fa6";
 import { motion } from "framer-motion";
@@ -188,14 +189,10 @@ const BookTestDrivePage = () => {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-black uppercase tracking-widest text-gray-400">Phone Number *</label>
-                    <input
-                      required
-                      type="tel"
-                      placeholder="0768 351 483"
+                    <label className="text-xs font-black uppercase tracking-widest text-gray-700">Phone Number *</label>
+                    <KenyaPhoneInput
                       value={formData.phone}
-                      onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
-                      className="w-full bg-white border border-gray-200 px-4 py-3.5 text-sm font-medium focus:outline-none focus:border-secondary transition-colors"
+                      onChange={(val) => setFormData((p) => ({ ...p, phone: val }))}
                     />
                   </div>
                 </div>

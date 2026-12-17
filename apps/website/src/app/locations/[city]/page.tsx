@@ -112,28 +112,28 @@ export default async function CityDealerPage({
       />
       <Navbar />
 
-      <section className="bg-[#111] text-white pt-32 pb-16 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
+      <section className="bg-[#141414] text-white py-10 sm:py-12 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
         <div className="max-w-7xl mx-auto">
-          <nav className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-300 mb-5">
+          <nav className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-300 mb-4">
             <Link href="/" className="hover:text-white">Home</Link>
             <FaChevronRight size={9} />
             <Link href="/locations/" className="hover:text-white">Kenya Locations</Link>
             <FaChevronRight size={9} />
-            <span className="text-[#FF6B6B]">{loc.city}</span>
+            <span className="text-[#D62B2B]">{loc.city}</span>
           </nav>
 
           <span className="inline-flex items-center gap-2 bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 mb-4">
             <FaLocationDot size={11} /> {loc.region}
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-5">
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4 leading-tight">
             {loc.headline}
           </h1>
-          <p className="text-gray-200 text-base sm:text-lg max-w-3xl leading-relaxed mb-6">
+          <p className="text-gray-200 text-sm sm:text-base max-w-3xl leading-relaxed mb-5">
             {loc.localContext}
           </p>
 
-          <p className="text-xs sm:text-sm font-bold text-[#FF6B6B] mb-8 flex items-center gap-2">
-            <FaTruckFast size={15} /> Delivery Timeline: {loc.deliveryTime}
+          <p className="text-xs sm:text-sm font-bold text-gray-200 mb-7 flex items-center gap-2">
+            <FaTruckFast size={15} className="text-[#D62B2B]" /> Delivery Timeline: {loc.deliveryTime}
           </p>
 
           <div className="flex flex-wrap gap-3">

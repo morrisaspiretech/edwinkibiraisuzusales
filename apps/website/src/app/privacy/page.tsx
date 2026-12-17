@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
       <Navbar />
       
       {/* Header */}
-      <section className="bg-[#1A1A1A] pt-32 pb-20 px-6 sm:px-8">
+      <section className="bg-[#141414] py-10 sm:py-14 px-6 sm:px-8 border-b-4 border-[#D62B2B]">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-black text-white uppercase tracking-tight mb-4">
             Privacy <span className="text-[#D62B2B]">Policy</span>

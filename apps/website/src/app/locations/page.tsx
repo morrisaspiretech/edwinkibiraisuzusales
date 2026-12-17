@@ -29,13 +29,13 @@ export default function LocationsIndexPage() {
     <main className="min-h-screen bg-white text-[#1a1a1a] font-sans">
       <Navbar />
 
-      <section className="bg-[#111] text-white pt-32 pb-16 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
+      <section className="bg-[#141414] text-white py-10 sm:py-12 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
         <div className="max-w-7xl mx-auto">
           <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 mb-4">
             All 47 Counties · Nationwide Delivery &amp; Warranty
           </span>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight mb-5">
-            Isuzu Kenya <span className="text-[#FF6B6B]">Regional Hubs</span>
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4 leading-tight">
+            Isuzu Kenya <span className="text-white border-b-4 border-[#D62B2B]">Regional Hubs</span>
           </h1>
           <p className="text-gray-200 text-base sm:text-lg max-w-3xl leading-relaxed">
             From our main Enterprise Road showroom in Nairobi, Edwin Kibirai Isuzu Sales arranges same-day bank proformas, NTSA registration, and insured delivery to every major city and county in Kenya.

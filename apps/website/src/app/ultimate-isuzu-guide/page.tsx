@@ -81,18 +81,15 @@ export default function UltimateIsuzuGuide() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* HERO SECTION */}
-      <section className="relative h-[60vh] min-h-[500px] w-full bg-[#1a1a1a] flex items-center overflow-hidden">
-        <Image
+      {/* HERO SECTION WITH STICKY BACKGROUND */}
+      <section className="relative h-[55vh] min-h-[420px] w-full bg-[#1a1a1a] flex items-center overflow-hidden border-b-4 border-[#D62B2B]" style={{ clipPath: "inset(0)" }}>
+        <img
           src="/vehicles/dmax-double.webp"
           alt="The Ultimate Isuzu Guide"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-25"
+          className="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a1a] via-[#1a1a1a]/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-50 via-transparent to-transparent" />
+        <div className="fixed inset-0 bg-gradient-to-r from-[#1a1a1a] via-[#1a1a1a]/80 to-transparent pointer-events-none" />
+        <div className="fixed inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
           <span className="inline-block py-1 px-3 bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest rounded mb-6">Editorial Guide</span>

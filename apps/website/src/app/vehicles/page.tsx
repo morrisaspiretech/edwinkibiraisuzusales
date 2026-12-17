@@ -68,23 +68,17 @@ export default function ShowroomPage() {
       />
       <Navbar />
 
-      {/* ── HERO ── */}
-      <div className="relative w-full overflow-hidden bg-[#0d0d0d]" style={{ minHeight: 480 }}>
-        {/* Background Hero Image */}
-        <Image
+      {/* ── COMPACT HERO WITH STICKY BACKGROUND IMAGE ── */}
+      <div className="relative w-full overflow-hidden bg-[#141414] border-b-4 border-[#D62B2B]" style={{ clipPath: "inset(0)" }}>
+        <img
           src="/vehicles/f-series-truck.webp"
           alt="Edwin Kibira Isuzu Vehicle Showroom Kenya"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-30"
+          className="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
         />
-        {/* Gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+        <div className="fixed inset-0 bg-gradient-to-r from-black via-black/75 to-black/30 pointer-events-none" />
 
         {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-36 pb-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
           <div className="max-w-2xl">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-white/40 mb-5">
@@ -146,7 +140,8 @@ export default function ShowroomPage() {
       </div>
 
       {/* ── VEHICLE SECTIONS ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-20">
+      <div className="relative z-10 bg-[#f8f8f8]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
         {Object.entries(groupedVehicles).map(([category, categoryVehicles]) => {
           if (categoryVehicles.length === 0) return null;
           const meta = categoryMeta[category];
@@ -174,7 +169,7 @@ export default function ShowroomPage() {
                 {categoryVehicles.map((vehicle) => (
                   <Link
                     key={vehicle.id}
-                    href={`/vehicles/${vehicle.id}`}
+                    href={`/vehicles/${vehicle.id}/`}
                     className="group bg-white border border-gray-200 hover:border-[#D62B2B] hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
                   >
                     {/* Image */}
@@ -258,6 +253,7 @@ export default function ShowroomPage() {
             </a>
           </div>
         </div>
+      </div>
       </div>
     </main>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import { FaChevronLeft, FaCheck, FaPhone, FaMessage, FaChevronRight } from "react-icons/fa6";
 import VehicleGalleryClient from "./VehicleGalleryClient";
+import { getVehicleSeoGuide } from "@/lib/vehicle-seo-guide";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() { return Object.keys(VEHICLES_DATA).map((model) => ({ model })); }
@@ -95,6 +96,8 @@ export default async function VehiclePage({
     : vehicle.id === "bus-nqr-29"
     ? "6850000"
     : "4500000";
+
+  const seoGuide = getVehicleSeoGuide(vehicle);
 
   // Get related vehicles from same category
   const related = Object.values(VEHICLES_DATA)
@@ -209,42 +212,14 @@ export default async function VehiclePage({
             {
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: [
-                {
-                  "@type": "Question",
-                  name: `What is the price of the ${vehicle.title} in Kenya?`,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: vehicle.price?.unitPrice
-                      ? `The ${vehicle.title} is priced at ${vehicle.price.unitPrice} in Kenya. Contact Edwin Kibirai Isuzu Sales at 0768 351 483 for the latest pricing and financing options.`
-                      : `Contact Edwin Kibirai Isuzu Sales at 0768 351 483 or email edwin@cfg.co.ke for the current ${vehicle.title} price in Kenya. We offer up to 100% bank financing.`,
-                  }
+              mainEntity: seoGuide.extendedFaqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.q,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.a,
                 },
-                {
-                  "@type": "Question",
-                  name: `What engine does the ${vehicle.title} have?`,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: `The ${vehicle.title} is powered by a ${vehicle.quickSpecs.engine} engine with ${vehicle.quickSpecs.transmission} transmission.`
-                  }
-                },
-                {
-                  "@type": "Question",
-                  name: `Is bank financing available for the ${vehicle.title} in Kenya?`,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: `Yes. Edwin Kibirai Isuzu Sales offers up to 100% bank financing for the ${vehicle.title} in Kenya. Call 0768 351 483 or WhatsApp us for financing terms.`
-                  }
-                },
-                {
-                  "@type": "Question",
-                  name: `Where can I buy the ${vehicle.title} in Kenya?`,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: `Buy the ${vehicle.title} from Edwin Kibirai Isuzu Sales, an authorized Isuzu dealer in Nairobi, Kenya (Enterprise Road). Call 0768 351 483 or email edwin@cfg.co.ke.`
-                  }
-                },
-              ]
+              })),
             },
             {
               "@context": "https://schema.org",
@@ -259,53 +234,49 @@ export default async function VehiclePage({
         }}
       />
 
-      {/* ── COMPACT HERO ── */}
-      <div className="relative bg-[#0d0d0d] overflow-hidden" style={{ minHeight: 320 }}>
+      {/* ── COMPACT STICKY HERO ── */}
+      <div className="relative bg-[#141414] overflow-hidden border-b-4 border-[#D62B2B]" style={{ minHeight: 280, clipPath: "inset(0)" }}>
         <img
           src={vehicle.heroImage}
           alt={vehicle.title}
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          className="fixed inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
           loading="eager"
         />
         
         {/* Gradients to ensure text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-black/60 to-black/20" />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="fixed inset-0 bg-gradient-to-t from-[#0d0d0d] via-black/65 to-black/35 pointer-events-none" />
 
-        {/* Red top line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-[#D62B2B] z-20" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-12 flex flex-col justify-center items-center text-center h-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-12 flex flex-col justify-center items-center text-center h-full">
           {/* Breadcrumb */}
-          <nav className="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-6 w-full">
-            <Link href="/" className="hover:text-[#D62B2B] transition-colors">Home</Link>
-            <FaChevronRight size={9} className="opacity-40" />
-            <Link href="/vehicles/" className="hover:text-[#D62B2B] transition-colors">Vehicles</Link>
-            <FaChevronRight size={9} className="opacity-40" />
-            <span className="text-white/70">{vehicle.title}</span>
+          <nav className="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-300 mb-5 w-full">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <FaChevronRight size={9} className="opacity-60" />
+            <Link href="/vehicles/" className="hover:text-white transition-colors">Vehicles</Link>
+            <FaChevronRight size={9} className="opacity-60" />
+            <span className="text-white">{vehicle.title}</span>
           </nav>
 
-          <div className="flex gap-2 mb-4">
-            <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 shadow-lg">
+          <div className="flex gap-2 mb-3">
+            <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded shadow-lg">
               {vehicle.category}
             </span>
-            <span className={`inline-block text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 shadow-lg ${
-              vehicle.availability === 'Order Only' ? 'bg-amber-500' :
-              vehicle.availability === 'Limited Stock' ? 'bg-orange-500' :
-              'bg-green-600'
+            <span className={`inline-block text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded shadow-lg ${
+              vehicle.availability === 'Order Only' ? 'bg-amber-800' :
+              vehicle.availability === 'Limited Stock' ? 'bg-orange-800' :
+              'bg-[#15803d]'
             }`}>
               {vehicle.availability || 'In Stock'}
             </span>
           </div>
           
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase leading-tight tracking-tight max-w-3xl mb-8 drop-shadow-xl">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase leading-tight tracking-tight max-w-3xl mb-6 drop-shadow-xl">
             {vehicle.title}
           </h1>
 
           <div className="flex flex-wrap justify-center gap-3">
             <a
               href="tel:0768351483"
-              className="flex items-center gap-2 bg-[#D62B2B] text-white px-6 py-2.5 font-black text-xs uppercase tracking-widest hover:bg-[#b01e1e] transition-colors shadow-lg"
+              className="flex items-center gap-2 bg-[#D62B2B] text-white px-6 py-3 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#b01e1e] transition-colors shadow-lg"
             >
               <FaPhone size={13} /> Call Edwin
             </a>
@@ -313,13 +284,13 @@ export default async function VehiclePage({
               href={`https://wa.me/254768351483?text=${waVehicleMessage}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 bg-[#25D366] text-white px-6 py-2.5 font-black text-xs uppercase tracking-widest hover:bg-[#1da851] transition-colors shadow-lg"
+              className="flex items-center gap-2 bg-[#15803d] text-white px-6 py-3 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors shadow-lg"
             >
               <FaMessage size={13} /> WhatsApp
             </a>
             <Link
               href="/vehicles/"
-              className="flex items-center gap-2 border border-white/30 bg-black/40 backdrop-blur-sm text-white/90 px-6 py-2.5 font-black text-xs uppercase tracking-widest hover:border-white hover:bg-white/10 transition-all shadow-lg"
+              className="flex items-center gap-2 border border-white/30 bg-black/50 backdrop-blur-sm text-white px-6 py-3 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:border-white hover:bg-white/15 transition-all shadow-lg"
             >
               <FaChevronLeft size={11} /> All Vehicles
             </Link>
@@ -472,7 +443,7 @@ export default async function VehiclePage({
                 <a href="tel:0768351483" className="flex items-center gap-2 bg-[#D62B2B] text-white px-5 py-2.5 font-black text-xs uppercase tracking-widest hover:bg-[#b01e1e] transition-colors">
                   Call Edwin
                 </a>
-                <a href={`https://wa.me/254768351483?text=${waVehicleMessage}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 font-black text-xs uppercase tracking-widest hover:bg-[#1da851] transition-colors">
+                <a href={`https://wa.me/254768351483?text=${waVehicleMessage}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-[#15803d] text-white px-5 py-2.5 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors">
                   WhatsApp
                 </a>
               </div>
@@ -528,7 +499,101 @@ export default async function VehiclePage({
         </div>
       )}
 
-      {/* â”€â”€ RELATED VEHICLES â”€â”€ */}
+      {/* ── COMPREHENSIVE KENYA BUYER & ENGINEERING GUIDE (ORGANIZED SEO) ── */}
+      <section className="relative z-10 bg-white border-b border-gray-200 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="max-w-3xl mb-10">
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="w-8 h-[3px] bg-[#D62B2B]" />
+              <span className="text-[#D62B2B] text-xs font-black uppercase tracking-widest">
+                Official 2026 Kenya Dealer Guide
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#141414]">
+              Complete Overview: {vehicle.title} in Kenya
+            </h2>
+            <p className="text-sm text-gray-600 mt-2 leading-relaxed">
+              Detailed Kenyan buyer guide, engineering breakdown, applications, and bank asset financing terms prepared by Edwin Kibirai Isuzu Sales.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+            {seoGuide.sections.map((sec) => (
+              <article
+                key={sec.number}
+                className="bg-[#f8f9fa] border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-[#D62B2B]">
+                      {sec.eyebrow}
+                    </span>
+                    <span className="text-xs font-black text-gray-400">{sec.number}</span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-[#141414] uppercase leading-snug mb-3">
+                    {sec.heading}
+                  </h3>
+                  <div className="space-y-3 text-sm text-gray-700 leading-relaxed mb-5">
+                    {sec.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+
+                {sec.bullets.length > 0 && (
+                  <ul className="space-y-2 border-t border-gray-200 pt-4 text-xs sm:text-sm text-gray-800">
+                    {sec.bullets.map((b, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <FaCheck size={11} className="text-[#D62B2B] mt-1.5 flex-shrink-0" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+
+          {/* Model Buyer FAQs */}
+          <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-6 sm:p-8 mb-8">
+            <h3 className="text-lg sm:text-xl font-black uppercase text-[#141414] mb-5">
+              {vehicle.title} — Frequently Asked Questions in Kenya
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {seoGuide.extendedFaqs.map((faq) => (
+                <div key={faq.q} className="bg-white border border-gray-200 rounded-lg p-5">
+                  <h4 className="font-black text-sm text-[#141414] mb-2">{faq.q}</h4>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Related Resource Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-[#141414] text-white rounded-xl p-6">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#D62B2B]">Explore Related Kenya Guides</p>
+              <p className="text-sm font-bold text-gray-200 mt-1">Compare prices, simulate monthly bank repayments, or check county delivery.</p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link href="/isuzu-prices-kenya/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+                2026 Price List
+              </Link>
+              <Link href="/asset-financing/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+                Bank Financing
+              </Link>
+              <Link href="/truck-body-building/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+                Body Building
+              </Link>
+              <Link href="/locations/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+                47 Counties Delivery
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── RELATED VEHICLES ── */}
       {related.length > 0 && (
         <div className="bg-[#f9fafb] border-b border-gray-200 py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -569,9 +634,9 @@ export default async function VehiclePage({
                         {v.category}
                       </div>
                       <div className={`absolute top-3 right-3 px-2 py-0.5 rounded text-[8.5px] font-black uppercase tracking-widest text-white shadow-xs ${
-                        v.availability === 'Order Only' ? 'bg-amber-500' :
-                        v.availability === 'Limited Stock' ? 'bg-orange-500' :
-                        'bg-green-600'
+                        v.availability === 'Order Only' ? 'bg-amber-800' :
+                        v.availability === 'Limited Stock' ? 'bg-orange-800' :
+                        'bg-[#15803d]'
                       }`}>
                         {v.availability || 'In Stock'}
                       </div>

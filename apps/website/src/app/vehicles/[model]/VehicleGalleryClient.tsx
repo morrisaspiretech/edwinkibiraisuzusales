@@ -60,7 +60,7 @@ export default function VehicleGalleryClient({ vehicleId, images, title, descrip
   return (
     <>
       {/* ── SPLIT: GALLERY + DETAILS ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-gray-200" style={{ minHeight: "85vh" }}>
+      <div className="relative z-10 bg-white grid grid-cols-1 lg:grid-cols-12 border-b border-gray-200" style={{ minHeight: "85vh" }}>
 
         {/* LEFT: Interactive Image Gallery */}
         <div className="lg:col-span-7 bg-[#0d0d0d] flex flex-col" style={{ minHeight: "55vh" }}>
@@ -309,7 +309,7 @@ export default function VehicleGalleryClient({ vehicleId, images, title, descrip
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <a
                     href="tel:0768351483"
-                    className="flex items-center justify-center gap-2 w-full bg-[#D62B2B] text-white py-3 font-black uppercase text-xs tracking-wider hover:bg-[#b01e1e] transition-colors shadow-md shadow-red-100 rounded-lg"
+                    className="flex items-center justify-center gap-2 w-full bg-[#D62B2B] text-white py-3 min-h-[44px] font-black uppercase text-xs tracking-wider hover:bg-[#b01e1e] transition-colors shadow-sm rounded-lg"
                   >
                     <FaPhone size={13} /> Call Edwin
                   </a>
@@ -317,7 +317,7 @@ export default function VehicleGalleryClient({ vehicleId, images, title, descrip
                     href={waUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-3 font-black uppercase text-xs tracking-wider hover:bg-[#1ebe5c] transition-colors shadow-md shadow-green-100 rounded-lg"
+                    className="flex items-center justify-center gap-2 w-full bg-[#15803d] text-white py-3 min-h-[44px] font-black uppercase text-xs tracking-wider hover:bg-[#166534] transition-colors shadow-sm rounded-lg"
                   >
                     <FaWhatsapp size={15} /> WhatsApp
                   </a>

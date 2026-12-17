@@ -97,20 +97,16 @@ export default function FleetSalesPage() {
     <main className="min-h-screen bg-white font-sans">
       <Navbar />
 
-      {/* ── HERO ── */}
-      <section className="relative bg-[#0d0d0d] overflow-hidden" style={{ minHeight: 520 }}>
-        <Image
+      {/* ── HERO WITH STICKY BACKGROUND ── */}
+      <section className="relative bg-[#141414] overflow-hidden border-b-4 border-[#D62B2B]" style={{ minHeight: 460, clipPath: "inset(0)" }}>
+        <img
           src="/vehicles/f-series-truck.webp"
           alt="Isuzu Commercial Fleet Solutions Kenya"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-25"
+          className="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-black/70 to-transparent" />
-        <div className="absolute top-0 left-0 right-0 h-1 bg-[#D62B2B] z-20" />
+        <div className="fixed inset-0 bg-gradient-to-r from-[#0d0d0d] via-black/75 to-transparent pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-24 flex flex-col justify-center" style={{ minHeight: 520 }}>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 flex flex-col justify-center" style={{ minHeight: 460 }}>
           <nav className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-8">
             <Link href="/" className="hover:text-[#D62B2B] transition-colors">Home</Link>
             <FaChevronRight size={9} className="opacity-40" />

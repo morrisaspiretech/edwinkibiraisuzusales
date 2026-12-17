@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { FaWhatsapp, FaXmark, FaMessage, FaPhone } from "react-icons/fa6";
+import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -259,7 +260,7 @@ export default function LiveChat() {
                       </div>
                       <div className="bg-white rounded-xl rounded-tl-none p-3.5 shadow-sm border border-gray-100 max-w-[240px]">
                         <p className="text-sm text-gray-700 leading-relaxed">
-                          👋 Habari! I&apos;m Edwin. Welcome to <strong>Edwin Kibira Isuzu Sales</strong>.<br /><br />
+                          Habari! I&apos;m Edwin from <strong>Edwin Kibirai Isuzu Sales</strong>.<br /><br />
                           How can I help you today?
                         </p>
                       </div>
@@ -270,7 +271,7 @@ export default function LiveChat() {
                       href={instantWaUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white rounded-xl px-4 py-3.5 shadow-md transition-all group"
+                      className="flex items-center gap-3 bg-[#15803d] hover:bg-[#166534] text-white rounded-xl px-4 py-3.5 shadow-md transition-all group"
                     >
                       <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
                         <FaWhatsapp size={20} />
@@ -332,9 +333,9 @@ export default function LiveChat() {
                       <div className="bg-white rounded-xl rounded-tl-none p-3.5 shadow-sm border border-gray-100 max-w-[230px]">
                         <p className="text-sm text-gray-700 leading-relaxed">
                           {form.interest
-                            ? `Great choice! The ${form.interest} is very popular in Kenya. `
+                            ? `Great choice. The ${form.interest} is ready for quotation in Kenya. `
                             : "Happy to help! "}
-                          Share your details and I&apos;ll WhatsApp you the pricing right away. 🚗
+                          Share your details and I&apos;ll WhatsApp you the pricing right away.
                         </p>
                       </div>
                     </div>
@@ -365,19 +366,14 @@ export default function LiveChat() {
                         placeholder="Your Name *"
                         className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#25D366] bg-white"
                       />
-                      <input
-                        type="tel"
-                        name="phone"
+                      <KenyaPhoneInput
                         value={form.phone}
-                        onChange={handleChange}
-                        required
-                        placeholder="Phone / WhatsApp Number *"
-                        className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#25D366] bg-white"
+                        onChange={(val) => setForm((prev) => ({ ...prev, phone: val }))}
                       />
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full bg-[#25D366] text-white py-3 rounded-xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-[#1ebe5d] transition-colors shadow-md disabled:opacity-70"
+                        className="w-full bg-[#15803d] text-white py-3 rounded-xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-[#166534] transition-colors shadow-md disabled:opacity-70"
                       >
                         <FaWhatsapp size={16} />
                         {isSubmitting ? "Connecting..." : "Send to WhatsApp"}

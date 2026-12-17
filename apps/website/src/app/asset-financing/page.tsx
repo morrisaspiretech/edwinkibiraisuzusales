@@ -109,13 +109,13 @@ export default function AssetFinancingPage() {
       />
       <Navbar />
 
-      <section className="bg-[#111] text-white pt-32 pb-16 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
+      <section className="bg-[#141414] text-white py-10 sm:py-12 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
         <div className="max-w-7xl mx-auto">
           <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 mb-4">
             48–72 Hour Approval · All Major Kenyan Banks
           </span>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight mb-5">
-            Isuzu Asset Financing <span className="text-[#FF6B6B]">in Kenya</span>
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4 leading-tight">
+            Isuzu Asset Financing <span className="text-white border-b-4 border-[#D62B2B]">in Kenya</span>
           </h1>
           <p className="text-gray-200 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
             Grow your transport fleet, school bus operation, or construction business without tying up working capital. Access up to 100% bank asset financing across Kenya with same-day stamped proforma invoices from Edwin Kibirai Isuzu Sales.
@@ -143,10 +143,12 @@ export default function AssetFinancingPage() {
         <div>
           <h2 className="text-2xl sm:text-3xl font-black uppercase mb-6">Approved Banking &amp; SACCO Partners</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {banks.map((b) => (
-              <div key={b.name} className="bg-gray-50 border border-gray-200 rounded-xl p-6">
-                <FaLandmark className="text-[#D62B2B] mb-3" size={22} />
-                <h3 className="font-black text-lg uppercase mb-1">{b.name}</h3>
+            {banks.map((b, i) => (
+              <div key={b.name} className="bg-white border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl p-6 shadow-sm">
+                <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 block mb-2">
+                  PARTNER BANK 0{i + 1}
+                </span>
+                <h3 className="font-black text-lg uppercase text-[#141414] mb-1.5">{b.name}</h3>
                 <p className="text-sm text-gray-600">{b.highlight}</p>
               </div>
             ))}

@@ -104,7 +104,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
   return (
     <div className="bg-[#F8F9FA] min-h-screen">
       {/* ================= HERO HEADER ================= */}
-      <section className="relative bg-gradient-to-b from-[#111215] via-[#16171C] to-[#0E0F12] pt-32 pb-20 px-4 sm:px-8 border-b-4 border-[#D62B2B] overflow-hidden">
+      <section className="relative bg-[#141414] py-10 sm:py-14 px-4 sm:px-8 border-b-4 border-[#D62B2B] overflow-hidden">
         {/* Subtle Ambient Glow */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#D62B2B]/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />

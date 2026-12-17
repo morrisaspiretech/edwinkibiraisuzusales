@@ -95,13 +95,13 @@ export default function IsuzuPricesKenyaPage() {
       />
       <Navbar />
 
-      <section className="bg-[#111] text-white pt-32 pb-16 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
+      <section className="bg-[#141414] text-white py-10 sm:py-12 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
         <div className="max-w-7xl mx-auto">
           <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 mb-4">
             Enterprise Road Showroom · Updated 2026 Benchmark
           </span>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight mb-5">
-            Isuzu Prices in Kenya <span className="text-[#FF6B6B]">(2026 Official Guide)</span>
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4 leading-tight">
+            Isuzu Prices in Kenya <span className="text-white border-b-4 border-[#D62B2B]">(2026 Official Guide)</span>
           </h1>
           <p className="text-gray-200 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
             Complete Kenyan showroom price guide covering all brand-new, zero-mileage Isuzu D-Max pickups, mu-X 7-seater SUVs, N-Series &amp; F-Series trucks, passenger buses, and UD Quester prime movers. Backed by Central Farmers Garage (CFG Ltd) and official Isuzu East Africa manufacturer warranty.
@@ -222,24 +222,29 @@ export default function IsuzuPricesKenyaPage() {
         {/* Why Buy Through Edwin */}
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 sm:p-10">
           <h2 className="text-2xl font-black uppercase mb-6">Included With Every New Isuzu Purchase</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
             {[
               {
+                step: "01",
                 title: "Official Isuzu East Africa Warranty",
                 desc: "Every unit comes with full factory warranty and authorized 3S service center coverage nationwide.",
               },
               {
+                step: "02",
                 title: "Same-Day Bank Proforma Invoices",
                 desc: "Prepared for Co-op Bank, Equity, KCB, NCBA, Stanbic, Family Bank & SACCO asset finance desks.",
               },
               {
+                step: "03",
                 title: "Turnkey Body Fabrication",
                 desc: "From tippers and box bodies to NTSA 33/51/67-seater buses, delivered inspection-ready across 47 counties.",
               },
             ].map((item) => (
-              <div key={item.title} className="bg-white p-5 rounded-lg border border-gray-200">
-                <FaCircleCheck className="text-[#D62B2B] mb-3" size={20} />
-                <h3 className="font-black text-base uppercase mb-1.5">{item.title}</h3>
+              <div key={item.title} className="bg-white p-6 rounded-xl border border-gray-200 border-t-4 border-t-[#D62B2B]">
+                <span className="inline-block text-[10px] font-black uppercase tracking-widest text-[#D62B2B] mb-2">
+                  BENEFIT {item.step}
+                </span>
+                <h3 className="font-black text-base uppercase text-[#141414] mb-1.5">{item.title}</h3>
                 <p className="text-gray-600 leading-relaxed">{item.desc}</p>
               </div>
             ))}

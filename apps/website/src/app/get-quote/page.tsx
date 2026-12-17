@@ -23,7 +23,7 @@ export default function GetQuotePage() {
     <main className="min-h-screen bg-[#f8f9fa]">
       <Navbar />
       {/* ── HEADER ── */}
-      <section className="bg-[#0d0d0d] pt-32 pb-24 px-4 sm:px-6 relative overflow-hidden">
+      <section className="bg-[#141414] py-10 sm:py-14 px-4 sm:px-6 relative overflow-hidden border-b-4 border-[#D62B2B]">
         {/* Background Accent */}
         <div className="absolute top-0 right-0 w-1/2 h-full bg-[#d62b2b]/10 blur-[100px] rounded-full mix-blend-screen pointer-events-none" />
         

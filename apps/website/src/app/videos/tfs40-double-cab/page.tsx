@@ -68,7 +68,7 @@ export default function Tfs40VideoWatchPage() {
       />
       <Navbar />
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-28 pb-16">
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
         <Link
           href="/vehicles/tfs40-double-auto/"
           className="inline-flex items-center gap-2 text-gray-300 hover:text-white text-xs font-black uppercase tracking-widest mb-6 transition-colors"

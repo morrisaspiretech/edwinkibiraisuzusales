@@ -56,35 +56,42 @@ export default function FeaturedVehicleCard({ v }: Props) {
         </div>
       </div>
 
-      <div className="p-5 flex flex-col flex-1 bg-white border-t border-gray-50 z-10 pointer-events-none">
-        <h3 className="text-sm font-black text-[#1a1a1a] uppercase mb-1.5 group-hover:text-[#D62B2B] transition-colors line-clamp-1">{v.title}</h3>
+      <div className="p-4 sm:p-5 flex flex-col flex-1 bg-white border-t border-gray-100 z-10 pointer-events-none">
+        <h3 className="text-sm font-black text-[#1a1a1a] uppercase mb-1 group-hover:text-[#D62B2B] transition-colors line-clamp-1">{v.title}</h3>
         <p className="text-xs text-gray-600 mb-3 line-clamp-2 leading-relaxed">{v.spec}</p>
-        {priceLabel && (
-          <div className="mb-3 flex items-baseline gap-1.5">
-            <span className="text-[#D62B2B] font-black text-sm tabular-nums">{priceLabel}</span>
-            {priceSuffix && <span className="text-[9px] text-gray-600 font-semibold">{priceSuffix}</span>}
+
+        <div className="mt-auto">
+          <div className="flex items-center justify-between gap-2 pb-3 pointer-events-auto">
+            {priceLabel ? (
+              <div className="min-w-0">
+                <span className="text-[#D62B2B] font-black text-sm tabular-nums block truncate">{priceLabel}</span>
+                {priceSuffix && <span className="text-[10px] text-gray-600 font-semibold block truncate">{priceSuffix}</span>}
+              </div>
+            ) : (
+              <span className="text-[11px] font-bold uppercase text-gray-600">Request Price</span>
+            )}
+            <CompareCheckbox vehicleId={v.id} />
           </div>
-        )}
-        <div className="mt-auto pt-3 border-t border-gray-50 flex items-center justify-between gap-2 pointer-events-auto">
-          <CompareCheckbox vehicleId={v.id} />
-          <div className="flex items-center gap-2">
+
+          <div className="pt-3 border-t border-gray-100 grid grid-cols-2 gap-2 pointer-events-auto">
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Chat on WhatsApp about ${v.title}`}
-              className="inline-flex items-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-3.5 py-2.5 min-h-[44px] rounded-lg text-[10px] font-black uppercase tracking-wider transition-all shadow-sm"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-3 py-2.5 min-h-[44px] rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors shadow-sm"
             >
               <FaWhatsapp size={14} />
               <span>WhatsApp</span>
             </a>
             <Link
               href={`/vehicles/${v.id}/`}
-              className="w-11 h-11 rounded-lg bg-gray-100 group-hover:bg-[#D62B2B] flex items-center justify-center transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#1a1a1a] hover:bg-[#D62B2B] text-white px-3 py-2.5 min-h-[44px] rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors shadow-sm"
               title={`View specs for Isuzu ${v.title}`}
               aria-label={`View specifications for Isuzu ${v.title}`}
             >
-              <FaChevronRight size={12} className="text-gray-600 group-hover:text-white transition-colors" />
+              <span>Specs</span>
+              <FaChevronRight size={10} />
             </Link>
           </div>
         </div>

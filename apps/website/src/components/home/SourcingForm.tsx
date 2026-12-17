@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
 import { FaPaperPlane, FaCircleCheck, FaSpinner, FaPhone, FaMessage } from "react-icons/fa6";
 
 
@@ -125,14 +126,10 @@ const IsuzuEnquiryForm = () => {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-black uppercase tracking-widest text-gray-400">Phone Number *</label>
-              <input
-                required
-                type="tel"
-                placeholder="+254 700 000 000"
-                className="w-full border border-gray-200 px-4 py-3.5 text-sm font-medium text-primary focus:outline-none focus:border-secondary transition-colors"
+              <label className="text-xs font-black uppercase tracking-widest text-gray-700">Phone Number *</label>
+              <KenyaPhoneInput
                 value={formData.phone}
-                onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
+                onChange={(val) => setFormData((p) => ({ ...p, phone: val }))}
               />
             </div>
           </div>
@@ -208,8 +205,8 @@ const IsuzuEnquiryForm = () => {
             <FaPhone size={14} className="text-secondary flex-shrink-0" />
             <p className="text-xs text-gray-400">
               Or call us directly:{" "}
-              <a href="tel:+254700000000" className="text-secondary font-bold hover:underline">
-                +254 700 000 000
+              <a href="tel:+254768351483" className="text-secondary font-bold hover:underline">
+                0768 351 483
               </a>
             </p>
           </div>

@@ -17,7 +17,7 @@ export default function ComparePage() {
     <main className="min-h-screen bg-gray-50 flex flex-col font-sans">
       <Navbar />
 
-      <section className="bg-[#1A1A1A] pt-32 pb-16 px-4 sm:px-8">
+      <section className="bg-[#141414] py-10 sm:py-12 px-4 sm:px-8 border-b-4 border-[#D62B2B]">
         <div className="max-w-7xl mx-auto">
           <Link href="/vehicles/" className="inline-flex items-center gap-2 text-white/50 hover:text-white mb-6 text-xs font-bold uppercase tracking-widest transition-colors">
             <FaChevronLeft size={10} /> Back to Vehicles

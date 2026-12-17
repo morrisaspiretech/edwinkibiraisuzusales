@@ -128,26 +128,32 @@ const FEATURED_VEHICLES = [
   },
 ];
 
+import { ShieldCheck, Award, Layers, Headphones } from "lucide-react";
+
 const WHY_FEATURES = [
   {
-    icon: <FaShieldHalved size={28} className="text-[#D62B2B]" />,
+    num: "01",
+    icon: <ShieldCheck size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
     title: "100% Genuine Isuzu",
-    desc: "Every vehicle is brand-new, zero-mileage, and sourced directly from Isuzu East Africa — backed by an official manufacturer warranty.",
+    desc: "Brand-new, zero-mileage units sourced directly from Isuzu East Africa with official manufacturer warranty.",
   },
   {
-    icon: <FaStar size={28} className="text-[#D62B2B]" />,
+    num: "02",
+    icon: <Award size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
     title: "Up to 100% Bank Financing",
-    desc: "We partner with leading Kenyan banks to offer flexible financing packages — get your Isuzu with as little as 0% deposit.",
+    desc: "Partnered with Co-op, Equity, KCB, NCBA & Stanbic for 0%–10% deposit terms over 48–72 months.",
   },
   {
-    icon: <FaTruckFront size={28} className="text-[#D62B2B]" />,
-    title: "Full Range Available",
-    desc: "From light N-Series trucks to heavy F-Series, pickups, buses, and SUVs — we carry the complete Isuzu lineup under one roof.",
+    num: "03",
+    icon: <Layers size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
+    title: "Complete Lineup & Bodies",
+    desc: "N-Series, F-Series, UD Quester movers, D-Max pickups, mu-X SUVs & NTSA-ready buses under one roof.",
   },
   {
-    icon: <FaPhone size={28} className="text-[#D62B2B]" />,
-    title: "Dedicated Sales Support",
-    desc: "Our experienced Isuzu specialists are available 6 days a week to guide you through every step — from selection to financing to delivery.",
+    num: "04",
+    icon: <Headphones size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
+    title: "Dedicated Nairobi Desk",
+    desc: "Inspect units at our Enterprise Road showroom 6 days a week with fast countrywide delivery.",
   },
 ];
 
@@ -156,48 +162,37 @@ export default async function Home() {
     <main className="min-h-screen bg-white font-sans text-[#1a1a1a]">
       <Navbar />
 
-      {/* SSR hero image - renders as plain HTML before JS, ensures fast LCP */}
-
-      <div className="relative min-h-[580px] sm:min-h-[600px] lg:h-[calc(100svh-104px)] max-h-[840px]">
-
-        <picture className="absolute inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true">
-
+      {/* SSR sticky/fixed hero image — stays pinned while page content below scrolls over it */}
+      <div
+        className="relative min-h-[580px] sm:min-h-[600px] lg:h-[calc(100svh-104px)] max-h-[840px] bg-[#111]"
+        style={{ clipPath: "inset(0)" }}
+      >
+        <picture className="fixed inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true">
           <source media="(max-width: 640px)" srcSet="/vehicles/grouped/batch3/hero-mobile.webp" />
-
           <img
-
             src="/vehicles/grouped/batch3/hero-desktop.webp"
-
             alt=""
-
             fetchPriority="high"
-
             decoding="sync"
-
             loading="eager"
-
             className="object-cover w-full h-full"
-
             style={{ display: "block" }}
-
           />
-
         </picture>
-        {/* Dark overlays rendered directly in static HTML so initial paint is final */}
-        <div className="absolute inset-0 bg-black/50 z-[1] pointer-events-none" />
+        {/* Dark overlays pinned with hero photo so readability stays constant */}
+        <div className="fixed inset-0 bg-black/50 z-[1] pointer-events-none" />
         <div
-          className="absolute inset-0 z-[2] pointer-events-none"
+          className="fixed inset-0 z-[2] pointer-events-none"
           style={{
             background:
               "linear-gradient(105deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.15) 100%)",
           }}
         />
         <Hero />
-
       </div>
 
       {/* ── VEHICLE CATEGORIES (SEPARATED FROM HERO) ── */}
-      <section className="bg-white py-12 px-4 sm:px-6 border-b border-gray-100">
+      <section className="relative z-10 bg-white py-12 px-4 sm:px-6 border-b border-gray-100">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-8 h-1 bg-[#D62B2B]" />
@@ -210,7 +205,7 @@ export default async function Home() {
               <Link
                 key={cat.label}
                 href={cat.href}
-                className="group relative overflow-hidden h-40 flex flex-col justify-end"
+                className="group relative overflow-hidden h-40 rounded-lg flex flex-col justify-end"
               >
                 <Image
                   src={cat.img}
@@ -220,12 +215,11 @@ export default async function Home() {
                   loading="lazy"
                   className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-50"
                 />
-                <div className="relative z-10 p-4">
-                  <div className="text-[#FF6B6B] mb-1">{cat.icon}</div>
+                <div className="relative z-10 p-4 border-l-4 border-[#D62B2B]">
                   <p className="text-white font-black text-base uppercase leading-tight">{cat.label}</p>
                   <p className="text-gray-200 text-xs font-semibold">{cat.sub}</p>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
               </Link>
             ))}
           </div>
@@ -233,7 +227,7 @@ export default async function Home() {
       </section>
 
       {/* ── FULL VEHICLE RANGE ── */}
-      <section className="section-lazy py-12 px-4 sm:px-6 bg-white">
+      <section className="relative z-10 section-lazy py-12 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-1 bg-[#D62B2B]" />
@@ -383,8 +377,13 @@ export default async function Home() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {WHY_FEATURES.map((f) => (
-              <div key={f.title} className="bg-white p-5 border border-gray-200 border-t-4 border-t-[#D62B2B] hover:shadow-sm transition-shadow">
-                <div className="mb-3">{f.icon}</div>
+              <div key={f.title} className="bg-white p-6 rounded-xl border border-gray-200 border-t-4 border-t-[#D62B2B] hover:shadow-md transition-shadow">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-11 h-11 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center">
+                    {f.icon}
+                  </div>
+                  <span className="text-xs font-black text-gray-400 tracking-widest">{f.num}</span>
+                </div>
                 <h3 className="font-black text-[#1a1a1a] text-sm uppercase mb-2">{f.title}</h3>
                 <p className="text-gray-600 text-xs leading-relaxed">{f.desc}</p>
               </div>
@@ -674,103 +673,102 @@ export default async function Home() {
       </section>
 
       {/* ── CONTACT / SHOWROOM ── */}
-      <section className="bg-[#0d0d0d] border-t border-white/10 overflow-hidden">
-
-        {/* Top accent strip */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#D62B2B] via-[#ff5555] to-[#D62B2B]" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 lg:py-20">
+      <section className="bg-[#141414] border-t-4 border-[#D62B2B] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-14 lg:py-16">
 
           {/* Section Header */}
-          <div className="text-center mb-14">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="h-px w-12 bg-[#FF6B6B]" />
-              <span className="text-[#FF6B6B] font-black text-xs uppercase tracking-widest">Visit Us Today</span>
-              <div className="h-px w-12 bg-[#FF6B6B]" />
+          <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 mb-3">
+                Enterprise Road, Industrial Area · Nairobi
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-white uppercase leading-tight">
+                Visit Our <span className="text-[#D62B2B]">Showroom</span>
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase leading-tight">
-              Come See Our <span className="text-[#FF6B6B]">Showroom</span>
-            </h2>
-            <p className="text-gray-300 text-sm sm:text-base mt-3 max-w-xl mx-auto">
-              Experience every Isuzu model in person. Our experts will guide you through features, financing, and test drives — no pressure.
+            <p className="text-gray-300 text-sm max-w-md">
+              Inspect brand-new Isuzu trucks, D-Max pickups, buses &amp; mu-X SUVs in person, arrange test drives, or request stamped bank proforma invoices.
             </p>
           </div>
 
-          {/* Main Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+          {/* Balanced 2-Column Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-            {/* Left: Contact Details — 2 cols */}
-            <div className="lg:col-span-2 flex flex-col gap-6">
+            {/* Left Column (5 cols): Single Cohesive Showroom Info + Actions Card */}
+            <div className="lg:col-span-5 bg-[#1b1b1e] border border-white/10 rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <h3 className="text-lg font-black text-white uppercase tracking-tight border-b border-white/10 pb-3">
+                  Edwin Kibirai Isuzu Sales
+                </h3>
 
-              {/* Contact Cards */}
-              {[
-                { icon: <FaMapLocationDot size={20} />, label: "Location", value: "Nairobi, Kenya", sub: "Visit us at our main showroom", href: "https://maps.google.com/?q=Nairobi+Kenya", color: "#D62B2B" },
-                { icon: <FaPhone size={20} />, label: "Call Us", value: "0768 351 483", sub: "Mon – Sat: 8AM – 6PM", href: "tel:0768351483", color: "#D62B2B" },
-                { icon: <FaWhatsapp size={20} />, label: "WhatsApp", value: "Chat With Us", sub: "Get a reply within minutes", href: "https://wa.me/254768351483?text=Hi+Edwin%2C+I+would+like+to+visit+your+showroom+and+view+the+Isuzu+vehicles.", color: "#25D366" },
-                { icon: <FaClock size={20} />, label: "Working Hours", value: "Mon – Sat: 8AM – 6PM", sub: "Closed on Sundays & Public Holidays", href: null, color: "#D62B2B" },
-              ].map((item) => {
-                const content = (
-                  <div className="flex items-start gap-4 bg-white/5 border border-white/10 p-5 rounded-lg hover:border-[#D62B2B]/50 hover:bg-white/8 transition-all group">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: item.color + "20", color: item.color }}>
-                      {item.icon}
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-300 mb-0.5">{item.label}</p>
-                      <p className="text-white font-bold text-base leading-tight">{item.value}</p>
-                      <p className="text-gray-300 text-xs mt-0.5">{item.sub}</p>
-                    </div>
-                    {item.href && (
-                      <FaArrowRight size={12} className="ml-auto mt-1 text-gray-400 group-hover:text-[#FF6B6B] group-hover:translate-x-1 transition-all flex-shrink-0" />
-                    )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 text-sm">
+                  <div className="bg-black/30 border border-white/10 rounded-lg p-3.5">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Showroom Address</p>
+                    <p className="text-white font-bold">Road A, Off Enterprise Road, Industrial Area, Nairobi</p>
                   </div>
-                );
-                return item.href ? (
-                  <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>
-                ) : (
-                  <div key={item.label}>{content}</div>
-                );
-              })}
+
+                  <div className="bg-black/30 border border-white/10 rounded-lg p-3.5">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Direct Sales Desk</p>
+                    <a href="tel:+254768351483" className="text-white hover:text-[#D62B2B] font-black text-base transition-colors inline-block">
+                      0768 351 483
+                    </a>
+                    <p className="text-gray-300 text-xs mt-0.5">edwin@cfg.co.ke</p>
+                  </div>
+
+                  <div className="bg-black/30 border border-white/10 rounded-lg p-3.5 sm:col-span-2 lg:col-span-1">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Opening Hours</p>
+                    <p className="text-white font-bold text-xs sm:text-sm">Monday – Friday: 8:00 AM – 6:00 PM</p>
+                    <p className="text-gray-300 text-xs mt-0.5">Saturday: 9:00 AM – 4:00 PM · Closed Sundays</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                <Link
+                  href="/get-quote/"
+                  className="flex items-center justify-center gap-2 bg-[#D62B2B] text-white px-4 py-3.5 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-widest hover:bg-[#b82222] transition-colors"
+                >
+                  Get a Quote <FaArrowRight size={12} />
+                </Link>
+                <a
+                  href="https://wa.me/254768351483?text=Hi+Edwin%2C+I+would+like+to+visit+your+Enterprise+Road+showroom+to+view+Isuzu+vehicles."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-2 bg-[#15803d] text-white px-4 py-3.5 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-widest hover:bg-[#166534] transition-colors"
+                >
+                  <FaWhatsapp size={15} /> WhatsApp
+                </a>
+              </div>
             </div>
 
-            {/* Right: Map + CTA — 3 cols */}
-            <div className="lg:col-span-3 flex flex-col gap-6">
-
-              {/* Google Map Facade (loads iframe on user click to save 414 KiB JS) */}
+            {/* Right Column (7 cols): Live Working Interactive Google Map + Quick Showroom Strip */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-4">
               <GoogleMapFacade />
 
-              {/* CTA Panel */}
-              <div className="bg-white/5 border border-white/10 rounded-lg p-7">
-                <h3 className="text-xl font-black text-white uppercase mb-1">Ready to Drive Your Dream Isuzu?</h3>
-                <p className="text-gray-300 text-sm mb-6">Tell us what you need — we respond within the hour. Zero pressure, 100% honest advice.</p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="bg-[#1b1b1e] border border-white/10 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-base font-black text-white uppercase">Book a Showroom Inspection or Test Drive</h3>
+                  <p className="text-gray-300 text-xs mt-0.5">Nationwide delivery &amp; up to 100% bank asset finance available.</p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 flex-shrink-0">
                   <Link
-                    href="/get-quote/"
-                    className="flex items-center justify-center gap-2 bg-[#D62B2B] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#b82222] transition-all shadow-lg shadow-[#D62B2B]/20 group"
+                    href="/book-test-drive/"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-[#141414] hover:bg-gray-100 px-4 py-2.5 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-wider transition-colors"
                   >
-                    Get a Quote
-                    <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <Link
-                    href="/vehicles/"
-                    className="flex items-center justify-center gap-2 border border-white/30 bg-white/5 text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-white hover:text-[#1a1a1a] transition-all group"
-                  >
-                    Browse Vehicles
-                    <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                    Book Test Drive
                   </Link>
                   <a
-                    href="https://wa.me/254768351483?text=Hi+Edwin%2C+I+would+like+to+book+a+test+drive+for+an+Isuzu+vehicle."
+                    href="https://maps.google.com/?q=Isuzu+East+Africa,+Enterprise+Road,+Nairobi"
                     target="_blank"
                     rel="noreferrer"
-                    className="sm:col-span-2 flex items-center justify-center gap-2.5 bg-[#15803d] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#166534] transition-all shadow-lg shadow-[#15803d]/20 group"
+                    className="inline-flex items-center justify-center gap-2 border border-white/25 text-white hover:bg-white/10 px-4 py-2.5 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-wider transition-colors"
                   >
-                    <FaWhatsapp size={16} />
-                    WhatsApp Us Now — Instant Reply
-                    <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                    Get Directions
                   </a>
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </section>

@@ -83,18 +83,27 @@ const Hero = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="absolute inset-0 z-0 origin-center"
+            className="fixed inset-0 z-0 origin-center pointer-events-none"
           >
             <picture className="absolute inset-0 w-full h-full">
               <source media="(max-width: 640px)" srcSet={current.image} />
               <img
                 src={current.image}
                 alt={current.title + " " + current.highlight}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="object-cover w-full h-full"
               />
             </picture>
+            {/* Consistent dark scrim on slides 1 & 2 so white text always reads cleanly over white vehicles */}
+            <div className="absolute inset-0 bg-black/55 pointer-events-none" />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(105deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.58) 50%, rgba(0,0,0,0.22) 100%)",
+              }}
+            />
           </motion.div>
         )}
       </AnimatePresence>
@@ -176,7 +185,7 @@ const Hero = () => {
               className="flex flex-col gap-3 xl:gap-4"
             >
               {current.specs.map((spec, i) => (
-                <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 p-4 xl:p-5 rounded-lg shadow-2xl w-56 xl:w-64 transform transition-transform hover:scale-105 hover:bg-white/15">
+                <div key={i} className="bg-black/65 backdrop-blur-md border border-white/20 p-4 xl:p-5 rounded-lg shadow-2xl w-56 xl:w-64 transform transition-transform hover:scale-105">
                   <p className="text-[#FF6B6B] text-[10px] font-black uppercase tracking-widest mb-1">{spec.label}</p>
                   <p className="text-white text-base xl:text-lg font-bold">{spec.value}</p>
                 </div>
@@ -254,11 +263,11 @@ const Hero = () => {
           </div>
           <Link
             href="/vehicles/"
-            className="text-white text-xs sm:text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-[#FF6B6B] transition-colors group min-h-[44px] py-1"
+            className="text-white text-xs sm:text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-gray-200 transition-colors group min-h-[44px] py-1"
           >
-            <span className="hidden sm:inline border-b border-transparent group-hover:border-[#FF6B6B] transition-colors">Browse All Vehicles</span>
+            <span className="hidden sm:inline border-b border-[#D62B2B] transition-colors">Browse All Vehicles</span>
             <span className="sm:hidden">View All</span>
-            <FaArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            <FaArrowRight size={14} className="text-[#D62B2B] group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </div>

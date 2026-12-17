@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaBuilding, FaUser, FaPhone, FaEnvelope, FaTruck, FaCircleCheck, FaSpinner } from "react-icons/fa6";
+import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
+import { FaBuilding, FaUser, FaEnvelope, FaTruck, FaCircleCheck, FaSpinner, FaPhone } from "react-icons/fa6";
 
 const vehicleTypeOptions = [
   "D-Max Pickups",
@@ -141,19 +142,11 @@ export default function FleetContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1.5">Phone Number <span className="text-[#D62B2B]">*</span></label>
-          <div className="relative">
-            <FaPhone size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-              placeholder="07XX XXX XXX"
-              className="w-full pl-9 pr-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#D62B2B] transition-colors"
-            />
-          </div>
+          <label className="block text-[10px] font-black uppercase tracking-widest text-gray-700 mb-1.5">Phone Number <span className="text-[#D62B2B]">*</span></label>
+          <KenyaPhoneInput
+            value={formData.phone}
+            onChange={(val) => setFormData((prev) => ({ ...prev, phone: val }))}
+          />
         </div>
         <div>
           <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1.5">Email Address <span className="text-[#D62B2B]">*</span></label>
