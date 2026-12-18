@@ -1,8 +1,10 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
+import { VEHICLES_DATA } from "@/data/vehicles";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { FaTruck, FaIndustry, FaCogs, FaGasPump, FaCheckCircle, FaPhoneAlt, FaFileAlt } from "react-icons/fa";
+import { FaPhoneAlt } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa6";
 
 export const metadata: Metadata = {
   title: "Isuzu Trucks Kenya Prices & Specs 2026 | Edwin Kibirai Isuzu Sales",
@@ -250,80 +252,89 @@ export default function TrucksHub() {
       />
 
       {/* Hero Header */}
-      <section className="bg-gradient-to-r from-neutral-900 via-neutral-800 to-black text-white py-20 px-6 border-b-4 border-red-600">
+      <section className="bg-[#141414] text-white py-10 sm:py-12 px-4 sm:px-6 border-b-4 border-[#D62B2B]">
         <div className="max-w-7xl mx-auto">
-          <span className="text-red-500 font-black tracking-widest text-xs uppercase mb-3 block">
-            Authorized Dealer • Kenya & East Africa
+          <span className="inline-block bg-[#D62B2B] text-white font-black tracking-widest text-[10px] uppercase px-3 py-1 mb-3">
+            Authorized Dealer · Kenya &amp; East Africa
           </span>
-          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6">
-            Isuzu Commercial Trucks <span className="text-red-500 block">N-Series, F-Series & GXZ</span>
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4 leading-tight">
+            Isuzu Commercial Trucks <span className="text-[#FF6B6B] block">N-Series, F-Series &amp; UD Quester</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl leading-relaxed mb-8">
-            From 4.5-ton inner-city distribution vans to 26-ton heavy-duty construction tippers and cross-border 6x4 prime movers. Edwin Kibirai Isuzu Sales supplies Kenya&apos;s leading logistics, manufacturing, and agricultural transport operators.
+          <p className="text-sm sm:text-base text-gray-200 max-w-3xl leading-relaxed mb-6">
+            From 4.5-ton inner-city distribution vans to 26-ton heavy-duty construction tippers and cross-border 6x4 prime movers. Delivered road-ready with KEBS/NTSA bodies and up to 95% bank financing.
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/get-quote/"
-              className="bg-red-600 hover:bg-red-700 text-white font-bold text-sm uppercase px-8 py-3.5 rounded shadow-lg transition-all"
+              className="bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider px-6 py-3.5 min-h-[44px] rounded-lg inline-flex items-center transition-colors"
             >
-              Request Price List & Quotation
+              Request Price List &amp; Quotation
             </Link>
             <Link
               href="/loan-calculator/"
-              className="bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase px-8 py-3.5 rounded border border-white/20 transition-all"
+              className="bg-white/10 hover:bg-white/20 text-white font-black text-xs uppercase tracking-wider px-6 py-3.5 min-h-[44px] rounded-lg border border-white/25 inline-flex items-center transition-colors"
             >
-              Asset Financing Options (Up to 95%)
+              Asset Financing (Up to 95%)
             </Link>
           </div>
         </div>
       </section>
 
       {/* Model Spec Section: Light Duty */}
-      <section className="py-16 px-6 max-w-7xl mx-auto">
-        <div className="border-b pb-4 mb-10">
-          <span className="text-red-600 font-bold text-xs uppercase tracking-wider">Payload 2.5T to 6.0T</span>
-          <h2 className="text-3xl md:text-4xl font-black uppercase text-gray-900 mt-1">
-            Isuzu N-Series (Light Duty / Elf)
+      <section className="py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="border-b border-gray-200 pb-4 mb-6">
+          <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest">Payload 2.5T to 6.0T</span>
+          <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141414] mt-1">
+            Isuzu N-Series (Light Duty)
           </h2>
-          <p className="text-gray-600 text-sm mt-1">
-            Engineered with high-torque common-rail engines, high agility, and the lowest cost per kilometer in urban logistics.
+          <p className="text-gray-600 text-xs sm:text-sm mt-1">
+            High-torque common-rail engines engineered for agility and the lowest operating cost per kilometer in urban logistics.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {lightDuty.map((truck, idx) => (
-            <div key={idx} className="bg-gray-50 border border-gray-200 rounded-xl p-6 hover:shadow-md transition">
-              <div className="flex justify-between items-start mb-3">
-                <h3 className="text-xl font-black text-gray-900">{truck.model}</h3>
-                <span className="bg-red-100 text-red-700 font-bold text-[11px] px-2.5 py-1 rounded">
-                  {truck.gvw}
-                </span>
-              </div>
-              <p className="text-xs text-red-600 font-semibold mb-4">{truck.category}</p>
+            <div key={idx} className="bg-white border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl p-5 flex flex-col justify-between shadow-sm">
+              <div>
+                <div className="flex justify-between items-start gap-2 mb-1">
+                  <h3 className="text-base sm:text-lg font-black text-[#141414] uppercase">{truck.model}</h3>
+                  <span className="bg-[#141414] text-white font-black text-[10px] px-2.5 py-1 rounded flex-shrink-0">
+                    {truck.gvw}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#D62B2B] font-bold mb-3">{truck.category}</p>
 
-              <div className="space-y-2 text-xs text-gray-700 border-t border-gray-200 pt-3 mb-4">
-                <div><strong>Engine:</strong> {truck.engine}</div>
-                <div><strong>Power & Torque:</strong> {truck.power}</div>
-                <div><strong>Typical Payload:</strong> {truck.payload}</div>
-                <div><strong>Gearbox:</strong> {truck.transmission}</div>
-                <div className="pt-2 text-gray-600 italic">
-                  <strong>Best for:</strong> {truck.idealFor}
+                <div className="space-y-1.5 text-xs text-gray-700 border-t border-gray-100 pt-3 mb-4">
+                  <div><strong>Engine:</strong> {truck.engine}</div>
+                  <div><strong>Power &amp; Torque:</strong> {truck.power}</div>
+                  <div><strong>Typical Payload:</strong> {truck.payload}</div>
+                  <div><strong>Gearbox:</strong> {truck.transmission}</div>
+                  <div className="pt-1 text-gray-600">
+                    <strong>Best for:</strong> {truck.idealFor}
+                  </div>
                 </div>
               </div>
 
-              <div className="flex gap-2 mt-4 pt-3 border-t border-gray-200">
+              <div className="grid grid-cols-2 gap-2 pt-3 border-t border-gray-100">
                 <Link
                   href={`/vehicles/${truck.id}/`}
-                  className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-center text-xs py-2 rounded transition"
+                  className="bg-[#141414] hover:bg-[#D62B2B] text-white font-black text-center text-[11px] uppercase tracking-wider py-2.5 min-h-[42px] rounded-lg inline-flex items-center justify-center transition-colors"
                 >
-                  View Specs & Price
+                  Specs &amp; Price
                 </Link>
-                <Link
-                  href={`/get-quote/#model=${encodeURIComponent(truck.id)}`}
-                  className="px-3 py-2 border border-gray-300 hover:bg-white text-xs font-semibold rounded text-gray-700 transition"
+                <a
+                  href={buildWhatsAppUrl({
+                    message: `Hi Edwin, I am requesting a quote and bank finance options for the ${truck.model}.`,
+                    pagePath: `/vehicles/${truck.id}/`,
+                    productTitle: truck.model,
+                    imagePath: VEHICLES_DATA[truck.id]?.heroImage,
+                  })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#15803d] hover:bg-[#166534] text-white font-black text-[11px] uppercase tracking-wider py-2.5 min-h-[42px] rounded-lg inline-flex items-center justify-center gap-1 transition-colors"
                 >
-                  Get Quote
-                </Link>
+                  <FaWhatsapp size={13} /> Quote
+                </a>
               </div>
             </div>
           ))}
@@ -331,52 +342,61 @@ export default function TrucksHub() {
       </section>
 
       {/* Model Spec Section: Medium & Heavy Duty */}
-      <section className="py-16 px-6 bg-gray-50 border-t border-b border-gray-200">
+      <section className="py-12 px-4 sm:px-6 bg-[#f8f9fa] border-t border-b border-gray-200">
         <div className="max-w-7xl mx-auto">
-          <div className="border-b pb-4 mb-10">
-            <span className="text-red-600 font-bold text-xs uppercase tracking-wider">Payload 7.0T to 26.0T+</span>
-            <h2 className="text-3xl md:text-4xl font-black uppercase text-gray-900 mt-1">
-              Isuzu F-Series & GXZ (Medium, Heavy & Prime Mover)
+          <div className="border-b border-gray-200 pb-4 mb-6">
+            <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest">Payload 7.0T to 26.0T+</span>
+            <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141414] mt-1">
+              Isuzu F-Series &amp; UD Quester Prime Movers
             </h2>
-            <p className="text-gray-600 text-sm mt-1">
-              The backbone of Kenya&apos;s commercial economy. Legendary Isuzu 6HK1 and 6UZ1 powertrains built for millions of heavy duty kilometers.
+            <p className="text-gray-600 text-xs sm:text-sm mt-1">
+              The backbone of East Africa&apos;s long-haul transport, heavy construction tippers, and 40ft container freight.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {mediumHeavyDuty.map((truck, idx) => (
-              <div key={idx} className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-lg transition">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-black text-gray-900">{truck.model}</h3>
-                  <span className="bg-neutral-900 text-white font-bold text-[11px] px-2.5 py-1 rounded">
-                    {truck.gvw}
-                  </span>
-                </div>
-                <p className="text-xs text-red-600 font-semibold mb-4">{truck.category}</p>
+              <div key={idx} className="bg-white border border-gray-200 border-t-4 border-t-[#141414] rounded-xl p-5 flex flex-col justify-between shadow-sm">
+                <div>
+                  <div className="flex justify-between items-start gap-2 mb-1">
+                    <h3 className="text-base sm:text-lg font-black text-[#141414] uppercase">{truck.model}</h3>
+                    <span className="bg-[#141414] text-white font-black text-[10px] px-2.5 py-1 rounded flex-shrink-0">
+                      {truck.gvw}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#D62B2B] font-bold mb-3">{truck.category}</p>
 
-                <div className="space-y-2 text-xs text-gray-700 border-t border-gray-200 pt-3 mb-4">
-                  <div><strong>Engine:</strong> {truck.engine}</div>
-                  <div><strong>Power & Torque:</strong> {truck.power}</div>
-                  <div><strong>Net Payload Capacity:</strong> {truck.payload}</div>
-                  <div><strong>Transmission:</strong> {truck.transmission}</div>
-                  <div className="pt-2 text-gray-600 italic">
-                    <strong>Commercial Role:</strong> {truck.idealFor}
+                  <div className="space-y-1.5 text-xs text-gray-700 border-t border-gray-100 pt-3 mb-4">
+                    <div><strong>Engine:</strong> {truck.engine}</div>
+                    <div><strong>Power &amp; Torque:</strong> {truck.power}</div>
+                    <div><strong>Payload / Price:</strong> {truck.payload}</div>
+                    <div><strong>Transmission:</strong> {truck.transmission}</div>
+                    <div className="pt-1 text-gray-600">
+                      <strong>Commercial Role:</strong> {truck.idealFor}
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex gap-2 mt-4 pt-3 border-t border-gray-200">
+                <div className="grid grid-cols-2 gap-2 pt-3 border-t border-gray-100">
                   <Link
                     href={`/vehicles/${truck.id}/`}
-                    className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-center text-xs py-2 rounded transition"
+                    className="bg-[#141414] hover:bg-[#D62B2B] text-white font-black text-center text-[11px] uppercase tracking-wider py-2.5 min-h-[42px] rounded-lg inline-flex items-center justify-center transition-colors"
                   >
-                    View Specs & Price
+                    Specs &amp; Price
                   </Link>
-                  <Link
-                    href={`/get-quote/#model=${encodeURIComponent(truck.id)}`}
-                    className="px-3 py-2 border border-gray-300 hover:bg-gray-100 text-xs font-semibold rounded text-gray-700 transition"
+                  <a
+                    href={buildWhatsAppUrl({
+                      message: `Hi Edwin, I am requesting a formal quote and financing options for the ${truck.model}.`,
+                      pagePath: `/vehicles/${truck.id}/`,
+                      productTitle: truck.model,
+                      imagePath: VEHICLES_DATA[truck.id]?.heroImage,
+                    })}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bg-[#15803d] hover:bg-[#166534] text-white font-black text-[11px] uppercase tracking-wider py-2.5 min-h-[42px] rounded-lg inline-flex items-center justify-center gap-1 transition-colors"
                   >
-                    Get Quote
-                  </Link>
+                    <FaWhatsapp size={13} /> Quote
+                  </a>
                 </div>
               </div>
             ))}
@@ -385,55 +405,58 @@ export default function TrucksHub() {
       </section>
 
       {/* Body Building Section */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-red-600 font-bold text-xs uppercase tracking-widest">Custom Fabrications</span>
-          <h2 className="text-3xl md:text-5xl font-black uppercase text-gray-900 mt-2">
+      <section className="py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="mb-6">
+          <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest">Custom Fabrications</span>
+          <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141414] mt-1">
             Isuzu Certified Truck Body Building
           </h2>
-          <p className="text-gray-600 text-sm md:text-base mt-3">
-            We partner with Kenya&apos;s certified body builders (Labh Singh Harnam Singh - LSHS, Banbros, Mastermind, Central Motor Service) to deliver turnkey commercial solutions directly to your premises.
+          <p className="text-gray-600 text-xs sm:text-sm mt-1 max-w-3xl">
+            Turnkey fabrication in Nairobi with KEBS/NTSA-certified coachbuilders (LSHS, Banbros, Mastermind, Central Motor Service) financed together with your chassis.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {applications.map((app, idx) => (
-            <div key={idx} className="p-6 rounded-xl border border-gray-200 bg-gray-50 hover:bg-white hover:border-red-500 hover:shadow-md transition">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">{app.name}</h3>
+            <div key={idx} className="p-5 rounded-xl border border-gray-200 bg-white">
+              <span className="text-[10px] font-black text-[#D62B2B] uppercase tracking-widest block mb-1">
+                0{idx + 1} · Body Option
+              </span>
+              <h3 className="text-sm sm:text-base font-black text-[#141414] uppercase mb-1.5">{app.name}</h3>
               <p className="text-xs text-gray-600 leading-relaxed">{app.desc}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 bg-red-50 border border-red-200 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-8 bg-[#141414] text-white rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
           <div>
-            <h3 className="text-2xl font-black text-red-900 uppercase">Need A Custom Body Built For Your Operation?</h3>
-            <p className="text-sm text-red-800 mt-1 max-w-2xl">
-              From hydraulic tail-lifts to crane attachments, fuel calibration tanks, and mining dump beds, our technical engineers prepare complete chassis-to-body compliance drawings.
+            <h3 className="text-lg sm:text-2xl font-black uppercase">Need A Custom Body Built For Your Fleet?</h3>
+            <p className="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl">
+              From hydraulic tail-lifts to fuel calibration tanks, cold-chain reefers, and mining dump beds, we prepare complete chassis-to-body compliance quotes.
             </p>
           </div>
           <Link
-            href="/contact/"
-            className="bg-red-600 hover:bg-red-700 text-white font-bold text-sm uppercase px-8 py-3.5 rounded shadow-lg whitespace-nowrap transition"
+            href="/truck-body-building/"
+            className="bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider px-6 py-3.5 min-h-[44px] rounded-lg inline-flex items-center whitespace-nowrap transition-colors"
           >
-            Consult Fleet Engineer
+            View Body Options
           </Link>
         </div>
       </section>
 
       {/* Direct Contact Banner */}
-      <section className="bg-neutral-900 text-white py-16 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <section className="bg-[#141414] text-white py-12 px-4 sm:px-6 border-t-4 border-[#D62B2B]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div>
-            <h2 className="text-3xl font-black uppercase">Speak With Edwin Kibirai — Isuzu Truck Specialist</h2>
-            <p className="text-gray-400 text-sm mt-2">Enterprise Road, Industrial Area, Nairobi. Fleet delivery available across all 47 counties in Kenya.</p>
+            <h2 className="text-2xl sm:text-3xl font-black uppercase">Speak With Edwin Kibirai — Isuzu Truck Specialist</h2>
+            <p className="text-gray-300 text-xs sm:text-sm mt-1">Enterprise Road, Industrial Area, Nairobi. Fleet delivery available across all 47 counties in Kenya.</p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-3">
             <a
               href="tel:+254768351483"
-              className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 py-3.5 rounded transition"
+              className="flex items-center gap-2 bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider px-5 py-3 min-h-[44px] rounded-lg transition-colors"
             >
-              <FaPhoneAlt /> Call 0768 351 483
+              <FaPhoneAlt size={12} /> Call 0768 351 483
             </a>
             <a
               href={buildWhatsAppUrl({
@@ -442,9 +465,9 @@ export default function TrucksHub() {
               })}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-bold text-sm px-6 py-3.5 rounded transition"
+              className="flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs uppercase tracking-wider px-5 py-3 min-h-[44px] rounded-lg transition-colors"
             >
-              WhatsApp Commercial Desk
+              <FaWhatsapp size={15} /> WhatsApp Desk
             </a>
           </div>
         </div>

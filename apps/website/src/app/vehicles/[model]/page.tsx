@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
-import { FaChevronLeft, FaCheck, FaPhone, FaMessage, FaChevronRight } from "react-icons/fa6";
+import { FaChevronLeft, FaCheck, FaPhone, FaWhatsapp, FaChevronRight } from "react-icons/fa6";
 import VehicleGalleryClient from "./VehicleGalleryClient";
 import { getVehicleSeoGuide } from "@/lib/vehicle-seo-guide";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -293,7 +293,7 @@ export default async function VehiclePage({
               rel="noreferrer"
               className="flex items-center gap-2 bg-[#15803d] text-white px-6 py-3 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#166534] transition-colors shadow-lg"
             >
-              <FaMessage size={13} /> WhatsApp
+              <FaWhatsapp size={14} /> WhatsApp
             </a>
             <Link
               href="/vehicles/"
@@ -716,9 +716,9 @@ export default async function VehiclePage({
                 href={waVehicleUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 bg-[#1a1a1a] text-white px-7 py-3.5 font-black text-xs uppercase tracking-widest hover:bg-black transition-colors"
+                className="flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-7 py-3.5 min-h-[44px] rounded-lg font-black text-xs uppercase tracking-widest transition-colors"
               >
-                <FaMessage size={14} /> WhatsApp Us
+                <FaWhatsapp size={15} /> WhatsApp Us
               </a>
             </div>
           </div>

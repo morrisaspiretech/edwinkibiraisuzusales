@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { FaBus, FaGraduationCap, FaUsers, FaRoad, FaShieldAlt, FaPhoneAlt, FaFileInvoiceDollar } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa6";
+import { VEHICLES_DATA } from "@/data/vehicles";
 
 export const metadata: Metadata = {
   title: "Isuzu Buses Kenya Prices 2026 | 29, 33, 51 & 67 Seater Buses | Edwin Kibirai",
@@ -127,27 +128,27 @@ export default function BusesHub() {
       />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-red-800 via-red-700 to-neutral-900 text-white py-20 px-6 border-b-4 border-black">
+      <section className="bg-[#141414] text-white py-10 sm:py-12 px-4 sm:px-6 border-b-4 border-[#D62B2B]">
         <div className="max-w-7xl mx-auto">
-          <span className="text-white/80 font-bold tracking-widest text-xs uppercase mb-3 block">
-            National Transport & Safety Authority (NTSA) Ready
+          <span className="inline-block bg-[#D62B2B] text-white font-black tracking-widest text-[10px] uppercase px-3 py-1 mb-3">
+            National Transport &amp; Safety Authority (NTSA) Ready
           </span>
-          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6">
-            Isuzu Buses in Kenya <span className="text-yellow-400 block">25, 33, 50 & 67 Seater Chassis</span>
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-4 leading-tight">
+            Isuzu Buses in Kenya <span className="text-[#FF6B6B] block">25, 33, 51 &amp; 67 Seater Chassis</span>
           </h1>
-          <p className="text-lg md:text-xl text-white/90 max-w-3xl leading-relaxed mb-8">
-            The undisputed market leader in Kenyan passenger transport. Powered by high-torque Isuzu commercial engines and built in partnership with Kenya&apos;s most accredited bus body fabricators.
+          <p className="text-sm sm:text-base text-gray-200 max-w-3xl leading-relaxed mb-6">
+            Kenya&apos;s market leader in institutional school transport and PSV passenger operations. Powered by Isuzu 4HK1 and 6HK1 diesel engines with NTSA-certified coachbuilders.
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/get-quote/"
-              className="bg-black hover:bg-neutral-800 text-white font-bold text-sm uppercase px-8 py-3.5 rounded shadow-lg transition-all"
+              className="bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider px-6 py-3.5 min-h-[44px] rounded-lg inline-flex items-center transition-colors"
             >
               Get Bus Quotation
             </Link>
             <Link
               href="/loan-calculator/"
-              className="bg-white hover:bg-gray-100 text-red-800 font-bold text-sm uppercase px-8 py-3.5 rounded shadow-lg transition-all"
+              className="bg-white text-[#141414] hover:bg-gray-100 font-black text-xs uppercase tracking-wider px-6 py-3.5 min-h-[44px] rounded-lg inline-flex items-center transition-colors"
             >
               Calculate School / PSV Finance
             </Link>
@@ -156,53 +157,60 @@ export default function BusesHub() {
       </section>
 
       {/* Capacity Grid */}
-      <section className="py-16 px-6 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-red-600 font-bold text-xs uppercase tracking-widest">Seating Configurations</span>
-          <h2 className="text-3xl md:text-4xl font-black uppercase text-gray-900 mt-1">
+      <section className="py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="mb-8">
+          <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest">Seating Configurations</span>
+          <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141414] mt-1">
             Choose Your Bus Capacity
           </h2>
-          <p className="text-gray-600 text-sm mt-2">
-            Every bus chassis is tailored for durability on Kenyan asphalt and murram roads, paired with full factory warranties and genuine spare parts availability nationwide.
+          <p className="text-gray-600 text-xs sm:text-sm mt-1">
+            Tailored for Kenyan asphalt and upcountry murram routes with official warranty and genuine spare parts nationwide.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-5">
           {busCategories.map((bus, idx) => (
-            <div key={idx} className="border border-gray-200 rounded-2xl p-8 bg-gray-50 hover:bg-white hover:shadow-xl hover:border-red-600 transition">
-              <div className="flex justify-between items-center mb-4">
-                <span className="bg-red-600 text-white font-black text-sm px-3.5 py-1 rounded-full">
-                  {bus.seats}
-                </span>
-                <span className="text-xs font-bold text-gray-500">{bus.power}</span>
-              </div>
-              <h3 className="text-2xl font-black text-gray-900 mb-2">{bus.chassis}</h3>
-              <p className="text-xs text-red-700 font-semibold mb-4">Engine: {bus.engine}</p>
-              
-              <div className="space-y-3 text-xs text-gray-700 border-t border-gray-200 pt-4 mb-6">
-                <div>
-                  <strong className="text-gray-900 block mb-0.5">Primary Applications:</strong>
-                  {bus.useCase}
+            <div key={idx} className="border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl p-5 sm:p-6 bg-white shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex justify-between items-center gap-2 mb-3">
+                  <span className="bg-[#141414] text-white font-black text-[11px] uppercase px-3 py-1 rounded">
+                    {bus.seats}
+                  </span>
+                  <span className="text-[11px] font-bold text-gray-600">{bus.power}</span>
                 </div>
-                <div>
-                  <strong className="text-gray-900 block mb-0.5">Engineering Highlights:</strong>
-                  {bus.features}
+                <h3 className="text-lg sm:text-xl font-black text-[#141414] mb-1">{bus.chassis}</h3>
+                <p className="text-xs text-[#D62B2B] font-bold mb-3">Engine: {bus.engine}</p>
+
+                <div className="space-y-2 text-xs text-gray-700 border-t border-gray-100 pt-3 mb-4">
+                  <div>
+                    <strong className="text-[#141414]">Applications:</strong> {bus.useCase}
+                  </div>
+                  <div>
+                    <strong className="text-[#141414]">Engineering:</strong> {bus.features}
+                  </div>
                 </div>
               </div>
 
-              <div className="flex gap-3">
+              <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-gray-100">
                 <Link
                   href={`/vehicles/${bus.id}/`}
-                  className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-center text-xs py-2.5 rounded transition"
+                  className="bg-[#141414] hover:bg-[#D62B2B] text-white font-black text-center text-[11px] uppercase tracking-wider py-2.5 min-h-[42px] rounded-lg inline-flex items-center justify-center transition-colors"
                 >
-                  View Bus Model & Price
+                  Specs &amp; Price
                 </Link>
-                <Link
-                  href={`/get-quote/#model=${encodeURIComponent(bus.id)}`}
-                  className="px-4 py-2.5 border border-gray-300 hover:bg-gray-100 text-xs font-semibold rounded text-gray-700 transition"
+                <a
+                  href={buildWhatsAppUrl({
+                    message: `Hi Edwin, I would like a complete quote for the ${bus.chassis} (${bus.seats}).`,
+                    pagePath: `/vehicles/${bus.id}/`,
+                    productTitle: bus.chassis,
+                    imagePath: VEHICLES_DATA[bus.id]?.heroImage,
+                  })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#15803d] hover:bg-[#166534] text-white font-black text-[11px] uppercase tracking-wider py-2.5 min-h-[42px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  Request Quote
-                </Link>
+                  <FaWhatsapp size={14} /> WhatsApp
+                </a>
               </div>
             </div>
           ))}
@@ -210,44 +218,46 @@ export default function BusesHub() {
       </section>
 
       {/* School Bus Special Scheme */}
-      <section className="py-16 px-6 bg-yellow-50 border-t border-b border-yellow-200">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-yellow-400 text-yellow-900 px-3 py-1 rounded text-xs font-black uppercase mb-3">
-              <FaGraduationCap size={16} /> Kenya School Bus Financing Program
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black uppercase text-gray-900">
-              Special Institutional Finance For Schools & Churches
+      <section className="py-12 px-4 sm:px-6 bg-[#f8f9fa] border-t border-b border-gray-200">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7">
+            <span className="inline-block bg-[#D62B2B] text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest mb-3">
+              Kenya School Bus Financing Program
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141414]">
+              Institutional Finance For Schools &amp; Churches
             </h2>
-            <p className="text-sm md:text-base text-gray-700 mt-3 leading-relaxed">
-              We partner with Co-operative Bank, Equity Bank, KCB, and NCBA to offer termly installment repayment plans tailored to school calendar fees collections. Get up to 95% asset financing with extended repayment tenures of up to 60 months.
+            <p className="text-xs sm:text-sm text-gray-700 mt-2.5 leading-relaxed">
+              Partnered with Co-op Bank, Equity, KCB &amp; NCBA for termly repayment schedules aligned with school fee collections — up to 95% financing over up to 60 months.
             </p>
             <ul className="mt-4 space-y-1.5 text-xs text-gray-800 font-semibold">
-              <li>✓ Termly payment holidays aligned with school fee collections</li>
-              <li>✓ Standard NTSA safety package: 3-point seatbelts, speed governors, emergency exits</li>
-              <li>✓ High-visibility yellow exterior coating complying with Ministry of Transport guidelines</li>
+              <li>— Termly payment alignment during school holidays</li>
+              <li>— Complete NTSA safety package (3-point seatbelts, speed governors, exits)</li>
+              <li>— Ministry-compliant yellow exterior finish &amp; inspection</li>
             </ul>
           </div>
-          <div className="bg-white p-8 rounded-2xl shadow-lg border border-yellow-300 min-w-[300px] text-center">
-            <h3 className="text-xl font-bold text-gray-900 mb-2">Speak With An Institutional Bus Manager</h3>
-            <p className="text-xs text-gray-600 mb-6">Receive proforma invoices for school board and ministry approval within 2 hours.</p>
-            <a
-              href="tel:+254768351483"
-              className="block bg-red-600 hover:bg-red-700 text-white font-bold text-sm py-3 px-6 rounded shadow transition mb-2"
-            >
-              Call 0768 351 483
-            </a>
-            <a
-              href={buildWhatsAppUrl({
-                message: "Hello Edwin, I would like a formal quotation for an Isuzu Bus (School / PSV).",
-                pagePath: "/buses/",
-              })}
-              target="_blank"
-              rel="noreferrer"
-              className="block bg-[#15803d] hover:bg-[#166534] text-white font-bold text-sm py-3 px-6 rounded shadow transition"
-            >
-              WhatsApp School Desk
-            </a>
+          <div className="lg:col-span-5 bg-white p-6 rounded-xl shadow-sm border border-gray-200 border-t-4 border-t-[#D62B2B]">
+            <h3 className="text-lg font-black text-[#141414] uppercase mb-1.5">School &amp; Institutional Desk</h3>
+            <p className="text-xs text-gray-600 mb-5">Stamped proforma invoices for school board and ministry approval within 2 hours.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a
+                href="tel:+254768351483"
+                className="bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider py-3 px-4 min-h-[44px] rounded-lg inline-flex items-center justify-center transition-colors"
+              >
+                Call 0768 351 483
+              </a>
+              <a
+                href={buildWhatsAppUrl({
+                  message: "Hello Edwin, I would like a formal quotation for an Isuzu Bus (School / PSV).",
+                  pagePath: "/buses/",
+                })}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs uppercase tracking-wider py-3 px-4 min-h-[44px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <FaWhatsapp size={14} /> WhatsApp Desk
+              </a>
+            </div>
           </div>
         </div>
       </section>

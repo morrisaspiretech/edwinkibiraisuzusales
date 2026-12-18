@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { FaCheckCircle, FaTools, FaTractor, FaShieldAlt, FaGasPump } from "react-icons/fa";
+import { FaCheckCircle } from "react-icons/fa";
 import Navbar from "@/components/layout/Navbar";
 
 export const metadata: Metadata = {
@@ -181,80 +181,79 @@ export default function DMaxHub() {
       />
       <Navbar />
       {/* Hero Section */}
-      <section className="relative bg-[#1a1a1a] text-white py-24 px-6 overflow-hidden">
-        <div className="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-12 items-center">
+      <section className="relative bg-[#141414] text-white py-12 sm:py-16 px-4 sm:px-6 border-b-4 border-[#D62B2B] overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <h1 className="text-5xl md:text-7xl font-black mb-4 uppercase tracking-tight text-white">
-              Isuzu D-MAX <span className="text-red-600 block">Unbreakable.</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black mb-4 uppercase tracking-tight text-white">
+              Isuzu D-MAX <span className="text-[#FF6B6B] block">Unbreakable.</span>
             </h1>
-            <p className="text-xl font-light text-gray-300 mb-8">
-              The ultimate 1-ton pickup in Kenya. Whether for farming, construction, NGO fleet use, or extreme off-roading, the D-MAX is engineered for unmatched durability and payload capacity.
+            <p className="text-sm sm:text-lg font-medium text-gray-200 mb-6">
+              Kenya&apos;s flagship 1-ton pickup truck. Single Cab &amp; Double Cab 4x2 / 4x4 models engineered for farming, construction, NGO fleets, and everyday durability.
             </p>
-            <div className="flex gap-4">
-              <Link href="/book-test-drive/" className="bg-red-600 text-white font-bold py-3 px-8 rounded hover:bg-red-700 transition">Test Drive</Link>
-              <Link href="/get-quote/" className="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded hover:bg-white hover:text-black transition">Get Price</Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/book-test-drive/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider py-3 px-6 min-h-[44px] rounded-lg inline-flex items-center transition-colors">Test Drive</Link>
+              <Link href="/get-quote/" className="border border-white/40 text-white font-black text-xs uppercase tracking-wider py-3 px-6 min-h-[44px] rounded-lg inline-flex items-center hover:bg-white hover:text-[#141414] transition-colors">Get Price</Link>
             </div>
           </div>
-          <div className="relative h-[300px] md:h-[450px]">
-            {/* Using an actual D-Max image instead of the AI placeholder */}
+          <div className="relative h-[240px] sm:h-[340px]">
             <Image src="/vehicles/grouped/batch3/3.jpeg" alt="Isuzu D-MAX Double Cab" fill className="object-contain" priority />
           </div>
         </div>
       </section>
 
       {/* Quick Nav */}
-      <nav className="bg-gray-100 border-b border-gray-200 sticky top-0 z-40 overflow-x-auto whitespace-nowrap">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex gap-8 text-sm font-bold uppercase tracking-wider text-gray-600">
-          <a href="#models" className="hover:text-red-600">Single & Double Cab</a>
-          <a href="#applications" className="hover:text-red-600">Industry Applications</a>
-          <a href="#specs" className="hover:text-red-600">Specs & Payload</a>
-          <a href="#comparisons" className="hover:text-red-600">Hilux / Ranger Comparison</a>
-          <a href="#financing" className="hover:text-red-600">Financing</a>
+      <nav className="bg-gray-100 border-b border-gray-200 sticky top-0 z-40 overflow-x-auto scrollbar-none whitespace-nowrap">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex gap-6 text-xs font-black uppercase tracking-wider text-gray-700">
+          <a href="#models" className="hover:text-[#D62B2B]">Single &amp; Double Cab</a>
+          <a href="#applications" className="hover:text-[#D62B2B]">Industry Applications</a>
+          <a href="#specs" className="hover:text-[#D62B2B]">Specs &amp; Payload</a>
+          <a href="#comparisons" className="hover:text-[#D62B2B]">Hilux / Ranger Comparison</a>
+          <a href="#financing" className="hover:text-[#D62B2B]">Financing</a>
         </div>
       </nav>
 
       {/* Overview & Models */}
-      <section id="models" className="py-20 px-6 max-w-7xl mx-auto scroll-mt-20">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-black text-gray-900 mb-4">The D-MAX Range</h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">From spartan workhorses to luxurious off-road warriors, there is a D-MAX configuration for every Kenyan requirement.</p>
+      <section id="models" className="py-12 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-20">
+        <div className="mb-8">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#141414] uppercase mb-2">The D-MAX Range</h2>
+          <p className="text-sm text-gray-600 max-w-2xl">Choose the exact single cab or double cab configuration built for your route.</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {models.map((model, idx) => (
-            <Link key={idx} href={`/vehicles/${model.id}/`} className="bg-gray-50 border border-gray-200 rounded-lg p-6 hover:shadow-lg hover:border-red-600 transition block">
-              <h3 className="text-xl font-bold text-red-600 mb-2">{model.name}</h3>
-              <p className="text-sm font-medium text-gray-800 mb-4">{model.use}</p>
-              <div className="space-y-2 text-sm text-gray-600">
-                <p><span className="font-bold">Engine:</span> {model.engine}</p>
-                <p><span className="font-bold">Payload:</span> {model.payload}</p>
-                <p><span className="font-bold">Transmission:</span> Manual / Auto</p>
+            <Link key={idx} href={`/vehicles/${model.id}/`} className="bg-white border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl p-5 hover:shadow-md transition block">
+              <h3 className="text-base font-black text-[#141414] uppercase mb-1.5">{model.name}</h3>
+              <p className="text-xs font-semibold text-gray-700 mb-3">{model.use}</p>
+              <div className="space-y-1.5 text-xs text-gray-600 border-t border-gray-100 pt-3">
+                <p><span className="font-bold text-[#141414]">Engine:</span> {model.engine}</p>
+                <p><span className="font-bold text-[#141414]">Payload:</span> {model.payload}</p>
+                <p><span className="font-bold text-[#141414]">Transmission:</span> Manual / Auto</p>
               </div>
-              <span className="inline-block mt-4 text-xs font-black uppercase tracking-wider text-red-600">View Specs &amp; Price →</span>
+              <span className="inline-block mt-4 text-[11px] font-black uppercase tracking-wider text-[#D62B2B]">View Specs &amp; Price →</span>
             </Link>
           ))}
         </div>
       </section>
 
       {/* Applications */}
-      <section id="applications" className="py-20 px-6 bg-gray-900 text-white scroll-mt-20">
+      <section id="applications" className="py-12 px-4 sm:px-6 bg-[#141414] text-white scroll-mt-20">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-black mb-12 text-center">Built For Your Industry</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-6 border border-gray-700 rounded-lg">
-              <FaTractor className="text-4xl text-red-500 mb-4" />
-              <h3 className="text-2xl font-bold mb-3">Farming & Agriculture</h3>
-              <p className="text-gray-400">With 800mm wading depth, high ground clearance, and a massive 1+ ton payload, the D-MAX Single Cab 4x4 is the undisputed king of Kenyan farms, easily navigating muddy access roads while carrying heavy produce or inputs.</p>
+          <h2 className="text-2xl sm:text-3xl font-black uppercase mb-6">Built For Your Industry</h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="p-6 border border-white/10 bg-white/5 rounded-xl">
+              <span className="text-xs font-black text-[#FF6B6B] uppercase tracking-widest block mb-2">01 · Agriculture</span>
+              <h3 className="text-lg font-black uppercase mb-2">Farming &amp; Produce</h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">With 800mm wading depth, high ground clearance, and a 1+ ton payload, the D-MAX Single Cab 4x4 handles muddy farm access roads effortlessly.</p>
             </div>
-            <div className="p-6 border border-gray-700 rounded-lg">
-              <FaShieldAlt className="text-4xl text-red-500 mb-4" />
-              <h3 className="text-2xl font-bold mb-3">NGOs & Government</h3>
-              <p className="text-gray-400">Reliability in the harshest terrains is why NGOs trust the D-MAX Double Cab 4x4. Featuring a reinforced chassis, underbody protection, and long-range fuel capability for remote field missions in arid regions.</p>
+            <div className="p-6 border border-white/10 bg-white/5 rounded-xl">
+              <span className="text-xs font-black text-[#FF6B6B] uppercase tracking-widest block mb-2">02 · Field Ops</span>
+              <h3 className="text-lg font-black uppercase mb-2">NGOs &amp; Government</h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">Reinforced ladder chassis, factory underbody protection, and nationwide parts availability for remote relief and county field deployments.</p>
             </div>
-            <div className="p-6 border border-gray-700 rounded-lg">
-              <FaTools className="text-4xl text-red-500 mb-4" />
-              <h3 className="text-2xl font-bold mb-3">Construction & Fleet</h3>
-              <p className="text-gray-400">Low Total Cost of Ownership (TCO). The Isuzu D-MAX requires minimal downtime. Fleet managers love the easily accessible service points and the bulletproof 4JJ3 engine that runs for millions of kilometers.</p>
+            <div className="p-6 border border-white/10 bg-white/5 rounded-xl">
+              <span className="text-xs font-black text-[#FF6B6B] uppercase tracking-widest block mb-2">03 · Fleets</span>
+              <h3 className="text-lg font-black uppercase mb-2">Construction &amp; Fleet</h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">Low Total Cost of Ownership (TCO) powered by commercial-grade 1.9L and 3.0L 4JJ3 diesel engines designed for long fleet service life.</p>
             </div>
           </div>
         </div>

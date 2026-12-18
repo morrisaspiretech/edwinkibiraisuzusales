@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
-import { FaShieldAlt, FaSuitcase, FaMountain, FaChild } from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "Isuzu mu-X Kenya Prices 2026 | 7-Seater Luxury SUV | Edwin Kibirai",
@@ -174,90 +173,89 @@ export default function MuXHub() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(muxSchemas) }}
       />
       {/* Hero Section */}
-      <section className="relative bg-gray-900 text-white py-24 px-6 overflow-hidden">
-        <div className="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-12 items-center">
+      <section className="relative bg-[#141414] text-white py-12 sm:py-16 px-4 sm:px-6 border-b-4 border-[#D62B2B] overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <h1 className="text-5xl md:text-7xl font-black mb-4 uppercase tracking-tight text-white">
-              Isuzu mu-X <span className="text-red-600 block">Go Your Own Way.</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black mb-4 uppercase tracking-tight text-white">
+              Isuzu mu-X <span className="text-[#FF6B6B] block">Go Your Own Way.</span>
             </h1>
-            <p className="text-xl font-light text-gray-300 mb-8">
-              The ultimate 7-seater family SUV. Combining D-MAX commercial toughness with executive luxury, advanced safety features, and unparalleled off-road capability.
+            <p className="text-sm sm:text-lg font-medium text-gray-200 mb-6">
+              Kenya&apos;s premium 7-seater diesel SUV — combining commercial-grade toughness with ADAS safety tech, leather comfort, and 4x4 off-road capability.
             </p>
-            <div className="flex gap-4">
-              <Link href="/book-test-drive/" className="bg-red-600 text-white font-bold py-3 px-8 rounded hover:bg-red-700 transition">Test Drive</Link>
-              <Link href="/get-quote/" className="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded hover:bg-white hover:text-black transition">Get Price</Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/book-test-drive/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider py-3 px-6 min-h-[44px] rounded-lg inline-flex items-center transition-colors">Test Drive</Link>
+              <Link href="/get-quote/" className="border border-white/40 text-white font-black text-xs uppercase tracking-wider py-3 px-6 min-h-[44px] rounded-lg inline-flex items-center hover:bg-white hover:text-[#141414] transition-colors">Get Price</Link>
             </div>
           </div>
-          <div className="relative h-[300px] md:h-[450px]">
-            {/* Using hero-car.png as placeholder */}
-            <Image src="/hero-car.png" alt="Isuzu mu-X SUV" fill className="object-contain" priority />
+          <div className="relative h-[240px] sm:h-[340px]">
+            <Image src="/vehicles/mux-3000cc.webp" alt="Isuzu mu-X 7-Seater SUV" fill className="object-contain" priority />
           </div>
         </div>
       </section>
 
       {/* Quick Nav */}
-      <nav className="bg-gray-100 border-b border-gray-200 sticky top-0 z-40 overflow-x-auto whitespace-nowrap">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex gap-8 text-sm font-bold uppercase tracking-wider text-gray-600">
-          <a href="#engines" className="hover:text-red-600">1.9L vs 3.0L Engines</a>
-          <a href="#interior" className="hover:text-red-600">7-Seater Comfort</a>
-          <a href="#safety" className="hover:text-red-600">Safety & ADAS</a>
-          <a href="#capability" className="hover:text-red-600">Off-Road & Towing</a>
+      <nav className="bg-gray-100 border-b border-gray-200 sticky top-0 z-40 overflow-x-auto scrollbar-none whitespace-nowrap">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex gap-6 text-xs font-black uppercase tracking-wider text-gray-700">
+          <a href="#engines" className="hover:text-[#D62B2B]">1.9L vs 3.0L Engines</a>
+          <a href="#interior" className="hover:text-[#D62B2B]">7-Seater Comfort</a>
+          <a href="#safety" className="hover:text-[#D62B2B]">Safety &amp; ADAS</a>
+          <a href="#capability" className="hover:text-[#D62B2B]">Off-Road &amp; Towing</a>
         </div>
       </nav>
 
       {/* Engines */}
-      <section id="engines" className="py-20 px-6 max-w-7xl mx-auto scroll-mt-20">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-black text-gray-900 mb-4">Choose Your Power</h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">Available in both 4x2 and 4x4 configurations, the mu-X offers two exceptional turbo-diesel powertrains.</p>
+      <section id="engines" className="py-12 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-20">
+        <div className="mb-8">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#141414] uppercase mb-2">Choose Your Powertrain</h2>
+          <p className="text-sm text-gray-600 max-w-2xl">Available in 4x2 and 4x4 with Isuzu&apos;s fuel-efficient 1.9L BluePower or heavy-torque 3.0L 4JJ3 diesel engines.</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          <Link href="/vehicles/mu-x-1900cc/" className="bg-white border border-gray-200 rounded-xl p-8 shadow-sm hover:shadow-md hover:border-red-600 transition block">
-            <h3 className="text-3xl font-bold text-red-600 mb-2">1.9L RZ4E-TC (LS-U)</h3>
-            <h4 className="text-lg font-semibold text-gray-900 mb-4">The Efficiency Master</h4>
-            <p className="text-gray-600 mb-6">Perfect for urban commuting, executive transport, and school runs. This advanced lightweight engine delivers incredible fuel economy while still producing 110kW of power and 350Nm of torque.</p>
-            <ul className="space-y-2 text-sm font-medium text-gray-700 mb-4">
-              <li>✓ Exceptional fuel consumption</li>
-              <li>✓ Lower emissions</li>
-              <li>✓ Smooth 6-speed automatic</li>
+        <div className="grid md:grid-cols-2 gap-5">
+          <Link href="/vehicles/mu-x-1900cc/" className="bg-white border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl p-6 shadow-sm hover:shadow-md transition block">
+            <h3 className="text-xl sm:text-2xl font-black text-[#141414] uppercase mb-1">1.9L RZ4E-TC (LS-U)</h3>
+            <p className="text-xs font-bold text-[#D62B2B] uppercase tracking-wider mb-3">Efficiency &amp; Everyday Luxury</p>
+            <p className="text-xs sm:text-sm text-gray-600 mb-4">Ideal for executive city commutes and highway travel — producing 110kW and 350Nm with outstanding diesel economy.</p>
+            <ul className="space-y-1.5 text-xs font-semibold text-gray-700 mb-4">
+              <li>— Exceptional fuel economy (12–14 km/L)</li>
+              <li>— Smooth 6-speed sequential automatic</li>
+              <li>— Full 7-passenger flexible leather cabin</li>
             </ul>
-            <span className="inline-block text-xs font-black uppercase tracking-wider text-red-600">View MU-X 1900cc Specs &amp; Price →</span>
+            <span className="inline-block text-xs font-black uppercase tracking-wider text-[#D62B2B]">View MU-X 1900cc Specs &amp; Price →</span>
           </Link>
-          
-          <Link href="/vehicles/mu-x-3000cc/" className="bg-gray-50 border border-gray-200 rounded-xl p-8 shadow-sm hover:shadow-md hover:border-red-600 transition block">
-            <h3 className="text-3xl font-bold text-red-600 mb-2">3.0L 4JJ3-TCX (LS-T)</h3>
-            <h4 className="text-lg font-semibold text-gray-900 mb-4">The Safari Powerhouse</h4>
-            <p className="text-gray-600 mb-6">Built for cross-country touring, heavy towing, and steep off-road inclines. Derived from Isuzu's commercial trucks, this 140kW / 450Nm engine is virtually indestructible.</p>
-            <ul className="space-y-2 text-sm font-medium text-gray-700 mb-4">
-              <li>✓ Massive low-end torque</li>
-              <li>✓ 3,500kg towing capacity</li>
-              <li>✓ Built for severe off-road use</li>
+
+          <Link href="/vehicles/mu-x-3000cc/" className="bg-white border border-gray-200 border-t-4 border-t-[#141414] rounded-xl p-6 shadow-sm hover:shadow-md transition block">
+            <h3 className="text-xl sm:text-2xl font-black text-[#141414] uppercase mb-1">3.0L 4JJ3-TCX (LS-T)</h3>
+            <p className="text-xs font-bold text-[#D62B2B] uppercase tracking-wider mb-3">Flagship 4x4 Powerhouse</p>
+            <p className="text-xs sm:text-sm text-gray-600 mb-4">Derived from Isuzu&apos;s commercial engines with 140kW / 450Nm torque for safaris, steep hills, and towing.</p>
+            <ul className="space-y-1.5 text-xs font-semibold text-gray-700 mb-4">
+              <li>— 450 Nm low-end torque</li>
+              <li>— 3,500 kg braked towing capacity</li>
+              <li>— Terrain Command 4x4 with rear diff lock</li>
             </ul>
-            <span className="inline-block text-xs font-black uppercase tracking-wider text-red-600">View MU-X 3000cc Specs &amp; Price →</span>
+            <span className="inline-block text-xs font-black uppercase tracking-wider text-[#D62B2B]">View MU-X 3000cc Specs &amp; Price →</span>
           </Link>
         </div>
       </section>
 
       {/* Lifestyle & Interior */}
-      <section id="interior" className="py-20 px-6 bg-gray-900 text-white scroll-mt-20">
+      <section id="interior" className="py-12 px-4 sm:px-6 bg-[#141414] text-white scroll-mt-20">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-black mb-12 text-center">Built For Every Journey</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <FaChild className="text-5xl text-red-500 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold mb-3">Family Comfort</h3>
-              <p className="text-gray-400">True 7-seater capability. The mu-X features tiered seating ensuring even the 3rd row has excellent visibility. Roof-mounted air conditioning vents keep every passenger cool on hot Kenyan safaris.</p>
+          <h2 className="text-2xl sm:text-3xl font-black uppercase mb-6">Built For Every Journey</h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="p-6 border border-white/10 bg-white/5 rounded-xl">
+              <span className="text-xs font-black text-[#FF6B6B] uppercase tracking-widest block mb-2">01 · Cabin</span>
+              <h3 className="text-lg font-black uppercase mb-2">7-Seater Comfort</h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">Tiered stadium seating gives 3rd-row passengers generous headroom plus dedicated roof-mounted climate vents.</p>
             </div>
-            <div className="text-center">
-              <FaSuitcase className="text-5xl text-red-500 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold mb-3">Executive Luxury</h3>
-              <p className="text-gray-400">Premium leather interiors, 8-way power-adjustable driver's seat, ambient lighting, and a massive 9-inch infotainment system with wireless Apple CarPlay and Android Auto.</p>
+            <div className="p-6 border border-white/10 bg-white/5 rounded-xl">
+              <span className="text-xs font-black text-[#FF6B6B] uppercase tracking-widest block mb-2">02 · Interior</span>
+              <h3 className="text-lg font-black uppercase mb-2">Executive Trim</h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">Quilted leather seating, 8-way power driver seat, dual-zone climate, and wireless Apple CarPlay &amp; Android Auto.</p>
             </div>
-            <div className="text-center">
-              <FaMountain className="text-5xl text-red-500 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold mb-3">Safari Ready</h3>
-              <p className="text-gray-400">Fold down the 2nd and 3rd rows for a cavernous flat cargo area. Perfect for loading camping gear, sports equipment, or luggage for long cross-country tours.</p>
+            <div className="p-6 border border-white/10 bg-white/5 rounded-xl">
+              <span className="text-xs font-black text-[#FF6B6B] uppercase tracking-widest block mb-2">03 · Utility</span>
+              <h3 className="text-lg font-black uppercase mb-2">Safari Capability</h3>
+              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">Fold-flat 2nd &amp; 3rd rows, 800mm wading depth, and 235mm ground clearance for cross-country travel.</p>
             </div>
           </div>
         </div>
@@ -269,50 +267,34 @@ export default function MuXHub() {
           <div>
             <h2 className="text-4xl font-black text-gray-900 mb-6">5-Star Safety (ADAS)</h2>
             <p className="text-lg text-gray-600 mb-6">The Isuzu mu-X features Isuzu's Intelligent Driver Assistance System (IDAS), making it one of the safest SUVs on Kenyan roads.</p>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <FaShieldAlt className="text-red-600 mt-1 text-xl" />
-                <div>
-                  <strong className="block text-gray-900">Autonomous Emergency Braking (AEB)</strong>
-                  <span className="text-gray-600">Automatically applies brakes if a potential collision is detected.</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <FaShieldAlt className="text-red-600 mt-1 text-xl" />
-                <div>
-                  <strong className="block text-gray-900">Blind Spot Monitoring (BSM)</strong>
-                  <span className="text-gray-600">Alerts you to vehicles in your blind spot, crucial for highway driving.</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <FaShieldAlt className="text-red-600 mt-1 text-xl" />
-                <div>
-                  <strong className="block text-gray-900">Adaptive Cruise Control</strong>
-                  <span className="text-gray-600">Maintains a set distance from the vehicle ahead, reducing driver fatigue on long journeys.</span>
-                </div>
-              </li>
+            <ul className="space-y-3 text-xs sm:text-sm text-gray-700">
+              <li><strong className="text-[#141414]">Autonomous Emergency Braking (AEB):</strong> Detects front hazards and initiates emergency braking automatically.</li>
+              <li><strong className="text-[#141414]">Blind Spot Monitoring (BSM):</strong> Alerts the driver before changing lanes on multi-lane highways.</li>
+              <li><strong className="text-[#141414]">Adaptive Cruise Control:</strong> Automatically maintains safe following distance on Mombasa Road &amp; highway trips.</li>
             </ul>
           </div>
-          <div className="bg-red-50 p-8 rounded-xl border border-red-100">
-            <h3 className="text-2xl font-bold mb-4 text-red-800">Robust Foundation</h3>
-            <p className="text-gray-700 mb-4">Underneath the luxury is a rugged ladder-frame chassis with extensive underbody protection. The mu-X features an 80-litre fuel tank for exceptional range, making it ideal for traversing East Africa.</p>
-            <p className="text-gray-700 font-bold">Wading Depth: 800mm</p>
-            <p className="text-gray-700 font-bold">Ground Clearance: 235mm</p>
+          <div id="capability" className="bg-[#f8f9fa] p-6 sm:p-8 rounded-xl border border-gray-200 border-t-4 border-t-[#D62B2B] scroll-mt-20">
+            <h3 className="text-lg font-black uppercase mb-3 text-[#141414]">Off-Road &amp; Chassis Readiness</h3>
+            <p className="text-xs sm:text-sm text-gray-700 mb-4 leading-relaxed">Built on a heavy ladder-frame chassis with steel skid plates and an 80-litre fuel tank built for East African distances.</p>
+            <div className="grid grid-cols-2 gap-3 text-xs font-black text-[#141414]">
+              <div className="bg-white border border-gray-200 p-3 rounded-lg">Wading Depth: 800mm</div>
+              <div className="bg-white border border-gray-200 p-3 rounded-lg">Ground Clearance: 235mm</div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Financing CTA */}
-      <section className="py-24 px-6 bg-gray-50 border-t border-gray-200 text-center">
-        <h2 className="text-4xl font-black text-gray-900 mb-6">Drive Away in a mu-X Today</h2>
-        <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-          We offer flexible asset financing, trade-in options, and comprehensive insurance packages for corporate fleets and families.
+      <section className="py-12 px-4 sm:px-6 bg-[#f8f9fa] border-t border-gray-200 text-center">
+        <h2 className="text-2xl sm:text-3xl font-black text-[#141414] uppercase mb-3">Drive Away in a mu-X Today</h2>
+        <p className="text-sm text-gray-600 mb-6 max-w-2xl mx-auto">
+          Flexible asset financing, trade-in appraisals, and comprehensive insurance packages for corporate fleets and families.
         </p>
-        <div className="flex justify-center gap-4">
-          <Link href="/loan-calculator/" className="bg-red-600 text-white font-bold py-4 px-10 rounded shadow-lg hover:bg-red-700 transition">
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/loan-calculator/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white font-black text-xs uppercase tracking-wider py-3.5 px-7 min-h-[44px] rounded-lg inline-flex items-center transition-colors">
             Calculate Finance
           </Link>
-          <Link href="/contact/" className="bg-white border-2 border-red-600 text-red-600 font-bold py-4 px-10 rounded shadow-lg hover:bg-gray-50 transition">
+          <Link href="/contact/" className="bg-white border border-gray-300 hover:border-[#141414] text-[#141414] font-black text-xs uppercase tracking-wider py-3.5 px-7 min-h-[44px] rounded-lg inline-flex items-center transition-colors">
             Contact Sales Team
           </Link>
         </div>

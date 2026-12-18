@@ -1,177 +1,98 @@
-"use client";
-
-import React, { useState } from "react";
-import Image from "next/image";
-import Navbar from "@/components/layout/Navbar";
-import { FaChevronDown, FaChevronUp, FaCircleQuestion } from "react-icons/fa6";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
+import { Metadata } from "next";
 import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
+import FaqAccordion from "@/components/home/FaqAccordion";
+import { KENYA_SEO_FAQS } from "@/data/seo-faqs";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { FaChevronRight, FaPhone, FaWhatsapp } from "react-icons/fa6";
 
-const faqs = [
-  {
-    question: "How do I get 100% bank financing?",
-    answer:
-      "We partner with major banks across Kenya to offer up to 100% financing on our brand-new, zero-mileage Isuzu vehicles. You will need 6 months of bank statements, your KRA pin, ID copy, and business/employment documents to get pre-approved.",
+export const metadata: Metadata = {
+  title: "Isuzu Kenya FAQs | Prices, Bank Financing & Warranty | Edwin Kibirai",
+  description:
+    "Verified answers to top Kenyan Isuzu buyer questions: D-Max & FRR 90 prices, 100% bank asset finance documents, school & PSV bus pricing, 3-year warranty, and 47-county delivery.",
+  alternates: {
+    canonical: "https://www.edwinkibiraisuzusales.co.ke/faq/",
   },
-  {
-    question: "Are all your vehicles brand new?",
-    answer:
-      "Yes, all vehicles sold by Edwin Kibira Isuzu Sales are brand-new, zero-mileage units directly from Isuzu East Africa, guaranteeing the highest quality and reliability.",
-  },
-  {
-    question: "What is the warranty on a new Isuzu?",
-    answer:
-      "Every new Isuzu vehicle comes with a comprehensive 1-year or 100,000 km warranty (whichever comes first) backed by Isuzu East Africa, ensuring peace of mind for your business.",
-  },
-  {
-    question: "Do you accept trade-ins?",
-    answer:
-      "Yes, we evaluate and accept trade-ins to help you seamlessly upgrade to a brand-new Isuzu. Our team will appraise your current vehicle and offer a competitive market rate to put towards your new purchase.",
-  },
-  {
-    question: "How long does delivery take?",
-    answer:
-      "Delivery times depend on the specific body building requirements (e.g., box bodies, matatus, specialized trucks). Standard vehicles can be delivered within a few days, while custom body building typically takes 2-4 weeks.",
-  },
-  {
-    question: "Do you arrange for insurance?",
-    answer:
-      "We work closely with top-tier insurance partners to ensure your new Isuzu is fully covered before it hits the road, offering competitive comprehensive insurance packages tailored for commercial vehicles.",
-  },
-];
+};
 
 export default function FAQPage() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
-    <main className="min-h-screen bg-gray-50 flex flex-col">
+    <main className="min-h-screen bg-[#f8f9fa] flex flex-col">
       <Navbar />
-      
-      {/* ── SEO SCHEMA MARKUP ── */}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: faqs.map((faq) => ({
+            mainEntity: KENYA_SEO_FAQS.map((faq) => ({
               "@type": "Question",
-              name: faq.question,
+              name: faq.q,
               acceptedAnswer: {
                 "@type": "Answer",
-                text: faq.answer,
+                text: faq.a,
               },
             })),
           }),
         }}
       />
 
-      {/* Header */}
-      <section className="relative bg-[#1A1A1A] overflow-hidden" style={{ minHeight: 320 }}>
-        <Image
-          src="/vehicles/grouped/batch3/3.jpeg"
-          alt="Edwin Kibira Isuzu FAQ"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#f9fafb] via-[#1A1A1A]/70 to-[#1A1A1A]/90" />
-        <div className="absolute top-0 left-0 right-0 h-1 bg-[#D62B2B] z-20" />
-        
-        <div className="max-w-4xl mx-auto relative z-10 text-center py-20 px-6 sm:px-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#D62B2B]/20 text-[#D62B2B] mb-6 shadow-lg">
-            <FaCircleQuestion size={32} />
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-white uppercase tracking-tight mb-6 drop-shadow-md">
-            Frequently Asked <span className="text-[#D62B2B]">Questions</span>
+      {/* Compact Sticky-Flush Header */}
+      <section className="bg-[#141414] text-white py-10 sm:py-12 px-4 sm:px-6 border-b-4 border-[#D62B2B]">
+        <div className="max-w-7xl mx-auto">
+          <nav className="flex items-center gap-2 text-[10px] font-bold uppercase text-gray-300 tracking-widest mb-3">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <FaChevronRight size={9} />
+            <span className="text-[#FF6B6B]">Buyer FAQs</span>
+          </nav>
+
+          <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-3">
+            Frequently Asked <span className="text-[#FF6B6B]">Questions</span>
           </h1>
-          <p className="text-lg text-white/90 max-w-2xl mx-auto drop-shadow">
-            Everything you need to know about purchasing your brand-new Isuzu, financing options, warranties, and our delivery process.
+          <p className="text-gray-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Clear answers to what Kenyan drivers, businesses, and fleet operators search most — 2026 Isuzu prices, bank asset finance, NTSA bus builds, warranty, and nationwide delivery.
           </p>
         </div>
       </section>
 
-      {/* FAQ Content */}
-      <section className="flex-1 py-16 sm:py-24 px-6 sm:px-8">
-        <div className="max-w-3xl mx-auto">
-          <div className="space-y-4">
-            {faqs.map((faq, index) => {
-              const isOpen = openIndex === index;
-              return (
-                <div
-                  key={index}
-                  className={`bg-white rounded-xl shadow-sm border transition-all duration-300 ${
-                    isOpen ? "border-[#D62B2B]" : "border-gray-200 hover:border-gray-300"
-                  }`}
-                >
-                  <button
-                    onClick={() => toggleFAQ(index)}
-                    className="w-full flex items-center justify-between p-6 sm:p-8 text-left focus:outline-none"
-                  >
-                    <span
-                      className={`text-lg sm:text-xl font-bold ${
-                        isOpen ? "text-[#D62B2B]" : "text-gray-900"
-                      }`}
-                    >
-                      {faq.question}
-                    </span>
-                    <span
-                      className={`ml-6 flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-colors ${
-                        isOpen ? "bg-[#D62B2B] text-white" : "bg-gray-100 text-gray-500"
-                      }`}
-                    >
-                      {isOpen ? <FaChevronUp size={14} /> : <FaChevronDown size={14} />}
-                    </span>
-                  </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="p-6 sm:p-8 pt-0 text-gray-600 text-base sm:text-lg leading-relaxed">
-                          {faq.answer}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
+      {/* Collapsible FAQ Accordion */}
+      <section className="flex-1 py-10 sm:py-12 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <FaqAccordion />
 
-          <div className="mt-16 bg-white border border-gray-200 rounded-2xl p-8 sm:p-12 text-center shadow-lg shadow-black/5">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#1A1A1A] uppercase tracking-tight mb-4">
-              Still have questions?
-            </h2>
-            <p className="text-gray-600 mb-8 max-w-xl mx-auto">
-              Our sales team is ready to assist you with any specific queries regarding financing, body building, or fleet purchases.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/contact/"
-                className="w-full sm:w-auto bg-[#1A1A1A] text-white px-8 py-4 font-black uppercase text-sm tracking-widest hover:bg-[#333] transition-colors rounded-lg"
+          <div className="bg-[#141414] text-white border border-white/10 rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight mb-1">
+                Ready for an Official Proforma or Financing Check?
+              </h2>
+              <p className="text-gray-300 text-xs sm:text-sm max-w-xl">
+                Speak directly with Edwin on Enterprise Road for tailored pricing, custom body fabrication quotes, and same-day bank proformas.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 flex-shrink-0">
+              <a
+                href="tel:0768351483"
+                className="inline-flex items-center justify-center gap-2 bg-[#D62B2B] hover:bg-[#b82222] text-white px-5 py-3 min-h-[44px] rounded-lg text-xs font-black uppercase tracking-wider transition-colors"
               >
-                Contact Us
-              </Link>
-              <Link
-                href="/loan-calculator/"
-                className="w-full sm:w-auto bg-[#D62B2B] text-white px-8 py-4 font-black uppercase text-sm tracking-widest hover:bg-red-700 transition-colors rounded-lg"
+                <FaPhone size={12} /> 0768 351 483
+              </a>
+              <a
+                href={buildWhatsAppUrl({
+                  message: "Hi Edwin, I was reviewing the Kenya Isuzu FAQs and need a formal quote.",
+                  pagePath: "/faq/",
+                })}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 min-h-[44px] rounded-lg text-xs font-black uppercase tracking-wider transition-colors"
               >
-                Calculate Financing
-              </Link>
+                <FaWhatsapp size={15} /> WhatsApp Desk
+              </a>
             </div>
           </div>
         </div>
       </section>
-</main>
+    </main>
   );
 }

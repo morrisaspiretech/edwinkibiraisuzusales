@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import KenyaPhoneInput from "@/components/ui/KenyaPhoneInput";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { FaPaperPlane, FaCircleCheck, FaSpinner, FaPhone, FaMessage } from "react-icons/fa6";
+import { FaPaperPlane, FaCircleCheck, FaSpinner, FaPhone, FaWhatsapp } from "react-icons/fa6";
 
 
 const IsuzuEnquiryForm = () => {
@@ -81,9 +81,9 @@ const IsuzuEnquiryForm = () => {
             })}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 bg-[#15803d] text-white px-6 py-3 font-bold uppercase text-xs tracking-wider hover:bg-[#166534] transition-all"
+            className="flex items-center justify-center gap-2 bg-[#15803d] text-white px-6 py-3 rounded-lg font-bold uppercase text-xs tracking-wider hover:bg-[#166534] transition-all"
           >
-            <FaMessage size={16} /> WhatsApp Us Now
+            <FaWhatsapp size={16} /> WhatsApp Us Now
           </a>
           <button
             onClick={() => setIsSuccess(false)}
@@ -202,9 +202,9 @@ const IsuzuEnquiryForm = () => {
               })}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-center gap-2 border-2 border-[#15803d] text-[#15803d] py-4 px-6 font-black uppercase tracking-wider text-sm hover:bg-[#15803d] hover:text-white transition-all"
+              className="flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white py-4 px-6 rounded-lg font-black uppercase tracking-wider text-sm transition-all"
             >
-              <FaMessage size={18} /> WhatsApp
+              <FaWhatsapp size={18} /> WhatsApp
             </a>
           </div>
 

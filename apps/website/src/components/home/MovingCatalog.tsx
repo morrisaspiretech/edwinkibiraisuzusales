@@ -1,99 +1,120 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { VEHICLES_DATA } from "@/data/vehicles";
-import { FaArrowRight } from "react-icons/fa6";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const MOVING_VEHICLE_IDS = [
-  'tfs87-double-manual',
-  'mu-x-3000cc',
-  'n-series-nqr81',
-  'f-series-frr90n',
-  'f-series-fvz34t',
-  'bus-frr90n-51'
+const LINEUP_IDS = [
+  "tfr87-4x2",
+  "tfs87-double-manual",
+  "tfs40-double-auto",
+  "mu-x-3000cc",
+  "n-series-nlr",
+  "n-series-nqr81",
+  "f-series-frr90n",
+  "f-series-fvz34t",
+  "bus-nqr-33",
+  "bus-frr90n-51",
+  "movers",
 ];
 
 export default function MovingCatalog() {
-  // Select flagship vehicles across categories for high-performance seamless marquee
-  const vehicles = MOVING_VEHICLE_IDS.map(id => VEHICLES_DATA[id]).filter(Boolean);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const vehicles = LINEUP_IDS.map((id) => VEHICLES_DATA[id]).filter(Boolean);
 
-  // Duplicate array for infinite marquee
-  const duplicatedVehicles = [...vehicles, ...vehicles];
+  const slide = (dir: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = Math.max(260, el.clientWidth * 0.72);
+    el.scrollBy({ left: dir === "left" ? -step : step, behavior: "smooth" });
+  };
 
   return (
-    <section className="section-lazy py-16 bg-[#111] overflow-hidden border-y-[6px] border-[#D62B2B]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-10 text-center">
-        <h2 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
-          Explore Our <span className="text-[#FF6B6B]">Full Lineup</span>
-        </h2>
-        <p className="text-gray-200 text-sm mt-2 font-medium tracking-wide">
-          Hover over any vehicle to pause and click to explore details.
-        </p>
-      </div>
+    <section className="section-lazy py-10 bg-[#141414] border-y-4 border-[#D62B2B]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        {/* Compact Header with Left/Right Scroll Arrows */}
+        <div className="flex items-center justify-between gap-4 mb-5">
+          <div>
+            <span className="text-[#FF6B6B] font-black text-[10px] uppercase tracking-widest block mb-1">
+              Showroom Lineup
+            </span>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white uppercase tracking-tight">
+              Explore Our <span className="text-[#FF6B6B]">Full Lineup</span>
+            </h2>
+          </div>
 
-      {/* Marquee Container */}
-      <div className="relative w-full flex overflow-hidden group">
-
-        {/* Gradient Fades for Smooth Edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[#111] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[#111] to-transparent z-10 pointer-events-none" />
-
-        {/* Scrolling Track with GPU hardware acceleration */}
-        <div
-          className="flex w-max animate-marquee gap-6 px-3"
-          style={{ willChange: "transform", transform: "translateZ(0)" }}
-        >
-          {duplicatedVehicles.map((vehicle, idx) => (
-            <Link
-              key={`${vehicle.id}-${idx}`}
-              href={`/vehicles/${vehicle.id}/`}
-              aria-label={`View details for Isuzu ${vehicle.title}`}
-              className="relative w-72 h-[340px] flex-shrink-0 bg-white group/card overflow-hidden hover:-translate-y-2 transition-transform duration-300 rounded-sm"
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => slide("left")}
+              aria-label="Scroll lineup left"
+              className="w-10 h-10 rounded-lg border border-white/25 bg-white/5 hover:bg-[#D62B2B] hover:border-[#D62B2B] text-white flex items-center justify-center transition-colors cursor-pointer"
             >
-              {/* Category Badge */}
-              <div className="absolute top-3 left-3 bg-[#D62B2B] text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 z-20 shadow-md">
-                {vehicle.category}
-              </div>
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => slide("right")}
+              aria-label="Scroll lineup right"
+              className="w-10 h-10 rounded-lg border border-white/25 bg-white/5 hover:bg-[#D62B2B] hover:border-[#D62B2B] text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        </div>
 
-              {/* Vehicle Image */}
-              <div className="relative h-[200px] w-full bg-[#f2f2f2] flex items-center justify-center p-6 overflow-hidden">
-                <Image
-                  src={vehicle.heroImage}
-                  alt={vehicle.title}
-                  fill
-                  loading="lazy"
-                  className="object-contain p-4 group-hover/card:scale-110 transition-transform duration-700 ease-in-out"
-                  sizes="288px"
-                />
-
-                {/* Overlay on hover */}
-                <div className="absolute inset-0 bg-[#D62B2B]/90 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-center text-white p-4">
-                  <p className="text-xs font-bold uppercase tracking-widest mb-1 text-white/80">View Details</p>
-                  <FaArrowRight size={24} className="group-hover/card:translate-x-2 transition-transform duration-300" />
+        {/* User-scrollable horizontal strip (touch swipe + mouse + arrow buttons) */}
+        <div
+          ref={scrollRef}
+          className="flex gap-3.5 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-2"
+        >
+          {vehicles.map((vehicle) => {
+            const price = vehicle.price?.unitPrice || vehicle.price?.chassisPrice || null;
+            return (
+              <Link
+                key={vehicle.id}
+                href={`/vehicles/${vehicle.id}/`}
+                aria-label={`View specs for Isuzu ${vehicle.title}`}
+                className="group w-[220px] sm:w-[240px] flex-shrink-0 snap-start bg-white rounded-xl overflow-hidden border border-white/10 hover:border-[#D62B2B] transition-all flex flex-col"
+              >
+                <div className="relative aspect-[16/10] w-full bg-[#f5f5f5] p-3">
+                  <Image
+                    src={vehicle.heroImage}
+                    alt={vehicle.title}
+                    fill
+                    loading="lazy"
+                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+                    sizes="240px"
+                  />
+                  <span className="absolute top-2.5 left-2.5 bg-[#D62B2B] text-white text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded">
+                    {vehicle.category}
+                  </span>
                 </div>
-              </div>
 
-              {/* Vehicle Info */}
-              <div className="p-5 bg-white border-t border-gray-100 flex flex-col justify-between h-[140px]">
-                <div>
-                  <h3 className="text-lg font-black text-[#1a1a1a] uppercase leading-tight line-clamp-2">
-                    {vehicle.title}
-                  </h3>
-                </div>
-
-                <div className="flex justify-between items-end border-t border-gray-100 pt-3">
+                <div className="p-3.5 flex flex-col justify-between flex-1">
                   <div>
-                    <p className="text-[9px] font-bold uppercase text-gray-600">Engine</p>
-                    <p className="text-[10px] font-black text-[#1a1a1a]">{vehicle.quickSpecs.engine}</p>
+                    <h3 className="text-xs sm:text-sm font-black text-[#141414] uppercase leading-snug line-clamp-1 group-hover:text-[#D62B2B] transition-colors">
+                      {vehicle.title}
+                    </h3>
+                    <p className="text-[11px] text-gray-600 mt-1 line-clamp-1">
+                      {vehicle.quickSpecs.engine}
+                    </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-[9px] font-bold uppercase text-gray-600">Power</p>
-                    <p className="text-[10px] font-black text-[#1a1a1a]">{vehicle.quickSpecs.power}</p>
+
+                  <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
+                    <span className="text-xs font-black text-[#D62B2B] tabular-nums truncate">
+                      {price || vehicle.quickSpecs.power}
+                    </span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#141414] group-hover:text-[#D62B2B] inline-flex items-center flex-shrink-0">
+                      Specs <ChevronRight size={12} />
+                    </span>
                   </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

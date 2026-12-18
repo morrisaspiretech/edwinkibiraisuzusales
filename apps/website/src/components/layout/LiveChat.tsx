@@ -185,7 +185,7 @@ export default function LiveChat() {
           aria-label="Chat on WhatsApp"
         >
           {/* Ping ring */}
-          <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-30 animate-ping" />
+          <span className="absolute inline-flex h-full w-full rounded-full bg-[#15803d] opacity-30 animate-ping" />
           {!isOpen && !hasAutoOpened && (
             <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#D62B2B] rounded-full flex items-center justify-center text-[9px] font-black text-white z-10">
               1
@@ -219,7 +219,7 @@ export default function LiveChat() {
             {/* Header */}
             <div className="bg-[#075e54] px-5 py-4 flex items-center gap-3 flex-shrink-0">
               <div className="relative">
-                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-[#25D366] flex-shrink-0 relative">
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white/40 flex-shrink-0 relative">
                   <Image src="/logo.jpg" alt="Edwin" fill className="object-cover" />
                 </div>
                 <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 border-2 border-[#075e54] rounded-full" />
@@ -248,7 +248,7 @@ export default function LiveChat() {
             </div>
 
             {/* WhatsApp green accent strip */}
-            <div className="h-1 bg-[#25D366] flex-shrink-0" />
+            <div className="h-1 bg-[#15803d] flex-shrink-0" />
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto p-5 bg-[#ece5dd]">

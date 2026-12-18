@@ -57,6 +57,14 @@ body {
   background: rgba(214, 43, 43, 0.7);
 }
 
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* ── Content Visibility Optimization for Below-the-Fold ── */
 .section-lazy {
   content-visibility: auto;

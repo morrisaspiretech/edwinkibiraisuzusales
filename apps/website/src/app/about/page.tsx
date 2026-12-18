@@ -3,50 +3,41 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import Navbar from "@/components/layout/Navbar";
 import GoogleMapFacade from "@/components/home/GoogleMapFacade";
 import { GBP_MAP_DIRECTIONS_URL } from "@/lib/location";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
-  FaShield, FaAward, FaUsers, FaChevronRight, FaArrowRight,
-  FaTruck, FaPhone, FaWhatsapp, FaStar, FaCircleCheck,
-  FaHandshake, FaGraduationCap, FaBuildingFlag, FaLocationDot,
-  FaClock, FaMapLocationDot
+  FaChevronRight,
+  FaArrowRight,
+  FaPhone,
+  FaWhatsapp,
+  FaCircleCheck,
+  FaClock,
+  FaMapLocationDot,
 } from "react-icons/fa6";
-
-
 
 const VALUES = [
   {
-    icon: <FaHandshake size={28} />,
+    num: "01",
     title: "Integrity First",
-    desc: "We give honest advice on the right vehicle for your needs and budget. No hidden charges, no pressure sales — just transparent, trustworthy service.",
+    desc: "Transparent proforma invoicing with zero hidden charges — honest model advice aligned to your route and budget.",
   },
   {
-    icon: <FaGraduationCap size={28} />,
-    title: "Expert Knowledge",
-    desc: "Our team has deep knowledge of every Isuzu model — from engine specs to financing options. We educate our clients so they make confident decisions.",
+    num: "02",
+    title: "Product Mastery",
+    desc: "Detailed guidance on payloads, gearing, body builders, and bank asset finance requirements across every Isuzu class.",
   },
   {
-    icon: <FaBuildingFlag size={28} />,
-    title: "Nationwide Reach",
-    desc: "While we're headquartered in Nairobi, we serve clients from every corner of Kenya — Mombasa, Kisumu, Eldoret, Nakuru and beyond.",
+    num: "03",
+    title: "47-County Reach",
+    desc: "Based on Enterprise Road in Nairobi with direct delivery to Mombasa, Nakuru, Kisumu, Eldoret, and nationwide.",
   },
   {
-    icon: <FaStar size={28} />,
-    title: "After-Sales Support",
-    desc: "Our relationship doesn't end at delivery. We support our clients with service referrals, spare parts guidance, and ongoing vehicle advice.",
+    num: "04",
+    title: "After-Sales Care",
+    desc: "Dedicated assistance on genuine Isuzu East Africa service intervals, warranty coverage, and spare parts support.",
   },
-];
-
-const MILESTONES = [
-  { year: "2025", title: "Journey Begins", desc: "Edwin Kibirai Isuzu Sales was established with a clear mission: to connect Kenyans with genuine, zero-mileage Isuzu vehicles at honest prices." },
-  { year: "2025", title: "Full Range Launch", desc: "From day one, we stocked the complete Isuzu lineup — D-Max pickups, mu-X SUVs, N-Series commercial trucks and FRR/FVR buses." },
-  { year: "2025", title: "Bank Financing Partnerships", desc: "Partnered with all major Kenyan banks to offer up to 100% vehicle financing, making Isuzu ownership accessible to every Kenyan." },
-  { year: "2025", title: "Digital Showroom Live", desc: "Launched our full online platform so customers across Kenya can browse every model, view specs, and get instant quotes from anywhere." },
-  { year: "2025", title: "Fleet Sales Division", desc: "Opened a dedicated fleet sales division to serve NGOs, corporates, construction companies, and government clients with bulk purchasing." },
-  { year: "2026", title: "Growing Nationwide", desc: "Serving clients from Mombasa to Eldoret, Nakuru to Kisumu — our reach extends across every county in Kenya and growing." },
 ];
 
 const MODELS = [
@@ -70,15 +61,15 @@ const MODELS = [
     image: "/vehicles/n-series-truck.webp",
     title: "Isuzu N-Series",
     subtitle: "Commercial Trucks",
-    desc: "NPR, NQR, and NPS trucks — the backbone of Kenyan logistics. Reliable, fuel-efficient, and built for the long haul.",
-    tags: ["NPR 71", "NQR 90", "NPS 75", "Fleet"],
+    desc: "NLR, NMR, NQR, and NPS trucks — the backbone of Kenyan logistics. Reliable, fuel-efficient, and built for the long haul.",
+    tags: ["NLR 77", "NQR 81", "NPS 81H", "Fleet"],
     link: "/vehicles/#trucks",
   },
   {
     image: "/vehicles/frr90-bus.webp",
     title: "Isuzu Buses",
     subtitle: "Transport Solutions",
-    desc: "FRR and FVR-based buses for school transport, SACCO routes, and private hire. Trusted by hundreds of bus operators across Kenya.",
+    desc: "FRR and FVR-based buses for school transport, SACCO routes, and private hire. Trusted by bus operators across Kenya.",
     tags: ["School Bus", "SACCO", "FRR 90", "FVR"],
     link: "/vehicles/#buses",
   },
@@ -89,120 +80,105 @@ export default function AboutPage() {
     <main className="min-h-screen bg-white">
       <Navbar />
 
-      {/* ── HERO HEADER ── */}
-      <header className="relative bg-[#111] overflow-hidden" style={{ minHeight: 480 }}>
-        <div className="absolute inset-0">
-          <Image
-            src="/vehicles/grouped/batch3/3.jpeg"
-            alt="Edwin Kibira Isuzu Dealership Nairobi"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" />
+      {/* ── HERO HEADER WITH STICKY BACKGROUND ── */}
+      <header
+        className="relative bg-[#141414] overflow-hidden border-b-4 border-[#D62B2B]"
+        style={{ minHeight: 400, clipPath: "inset(0)" }}
+      >
+        <img
+          src="/vehicles/grouped/batch3/3.jpeg"
+          alt="Edwin Kibira Isuzu Dealership Nairobi"
+          className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[420px] w-full object-cover object-center opacity-40 pointer-events-none"
+        />
+        <div className="fixed inset-x-0 top-[64px] lg:top-[104px] h-[420px] bg-gradient-to-r from-[#141414] via-[#141414]/75 to-black/30 pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+          <nav className="flex items-center gap-2 text-[10px] font-bold uppercase text-gray-300 mb-4 tracking-widest">
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <FaChevronRight size={9} />
+            <span className="text-[#FF6B6B]">About Us</span>
+          </nav>
+
+          <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 mb-4">
+            Our Story
+          </span>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-tight mb-4 max-w-3xl">
+            Edwin Kibira <span className="text-[#FF6B6B]">Isuzu Sales</span>
+          </h1>
+          <p className="text-gray-200 text-sm sm:text-lg max-w-2xl font-medium leading-relaxed mb-7">
+            Kenya&apos;s dedicated authorized Isuzu sales partner — serving drivers, schools, and logistics fleets with genuine zero-mileage vehicles and bank asset finance.
+          </p>
+
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/vehicles/"
+              className="inline-flex items-center gap-2 bg-[#D62B2B] hover:bg-[#b82222] text-white font-black uppercase text-xs tracking-wider px-6 py-3.5 min-h-[44px] rounded-lg transition-colors"
+            >
+              Browse Our Vehicles <FaArrowRight size={12} />
+            </Link>
+            <a
+              href={buildWhatsAppUrl({
+                message:
+                  "Hi Edwin, I was reading about Edwin Kibira Isuzu Sales on your About page and would like to enquire about an Isuzu vehicle.",
+                pagePath: "/about/",
+              })}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-black uppercase text-xs tracking-wider px-6 py-3.5 min-h-[44px] rounded-lg transition-colors"
+            >
+              <FaWhatsapp size={15} /> WhatsApp Us
+            </a>
+          </div>
         </div>
-
-        {/* Red top stripe */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D62B2B] via-[#ff5555] to-[#D62B2B]" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 py-20">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-xs font-bold uppercase text-[#D62B2B] mb-6 tracking-widest">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
-              <FaChevronRight size={10} className="text-white/30" />
-              <span className="text-white/50">About Us</span>
-            </nav>
-
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-[3px] w-14 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Our Story</span>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-black text-white mb-5 uppercase leading-none tracking-tight">
-              Edwin Kibira<br />
-              <span className="text-[#D62B2B]">Isuzu Sales</span>
-            </h1>
-            <p className="text-white/70 text-lg md:text-xl max-w-2xl font-medium leading-relaxed mb-8">
-              Kenya&apos;s dedicated Isuzu dealer — serving Kenyans with genuine vehicles, honest advice, and unmatched after-sales care.
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <Link href="/vehicles/" className="inline-flex items-center gap-2 bg-[#D62B2B] text-white font-black uppercase text-xs tracking-widest px-8 py-4 hover:bg-[#b82222] transition-all group">
-                Browse Our Vehicles
-                <FaArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <a
-                href={buildWhatsAppUrl({
-                  message: "Hi Edwin, I was reading about Edwin Kibira Isuzu Sales on your About page and would like to enquire about an Isuzu vehicle.",
-                  pagePath: "/about/",
-                })}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-white/30 text-white font-black uppercase text-xs tracking-widest px-8 py-4 hover:bg-white hover:text-black transition-all"
-              >
-                <FaWhatsapp size={16} /> WhatsApp Us
-              </a>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#D62B2B]" />
       </header>
 
-
       {/* ── WHO WE ARE ── */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-          {/* Images */}
-          <div className="relative">
-            <div className="absolute -top-4 -left-4 w-20 h-20 bg-[#D62B2B] -z-10" />
+      <section className="py-12 sm:py-16 px-4 sm:px-8 bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div className="relative rounded-xl overflow-hidden bg-[#f8f9fa] border border-gray-200">
             <img
               src="/vehicles/mux-hero.png"
-              alt="Isuzu mu-X on a Kenyan street"
-              className="w-full h-[420px] object-cover shadow-2xl"
+              alt="Isuzu mu-X on a Kenyan road"
+              className="w-full h-[320px] sm:h-[400px] object-cover"
             />
-            {/* Floating badge */}
-            <div className="absolute bottom-0 right-0 bg-[#1a1a1a] text-white px-8 py-5">
-              <p className="font-black text-base uppercase tracking-wide">Authorised Dealer</p>
-              <p className="text-xs uppercase tracking-widest text-[#D62B2B] mt-0.5">Isuzu East Africa</p>
+            <div className="absolute bottom-0 right-0 bg-[#141414] text-white px-6 py-4">
+              <p className="font-black text-sm uppercase tracking-wide">Authorised Dealer</p>
+              <p className="text-[11px] uppercase tracking-widest text-[#FF6B6B] mt-0.5">
+                Isuzu East Africa · CFG Ltd
+              </p>
             </div>
           </div>
 
-          {/* Content */}
-          <div className="space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="h-[3px] w-12 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Who We Are</span>
+          <div className="space-y-4">
+            <div>
+              <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest block mb-1">
+                Who We Are
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#141414] uppercase leading-tight">
+                Your Trusted <span className="text-[#D62B2B]">Isuzu Partner</span> in Kenya
+              </h2>
             </div>
-            <h2 className="text-4xl font-black text-[#1a1a1a] uppercase leading-tight">
-              Your Trusted<br />
-              <span className="text-[#D62B2B]">Isuzu Partner</span><br />
-              in Kenya
-            </h2>
-            <p className="text-gray-600 leading-relaxed text-base">
-              Edwin Kibira Isuzu Sales is a <strong className="text-[#1a1a1a]">dedicated, authorised Isuzu dealership</strong> proudly serving Kenyans. We specialise in the full Isuzu range — from the iconic D-Max pickup that dominates Kenya&apos;s roads, to the premium mu-X SUV, and the powerful N-Series & F-Series commercial trucks and buses.
+
+            <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
+              Edwin Kibira Isuzu Sales is an <strong className="text-[#141414]">authorised Isuzu sales consultancy</strong> working alongside Central Farmers Garage (CFG Ltd) on Enterprise Road, Nairobi. We supply the complete Isuzu range — D-Max pickups, mu-X 7-seater SUVs, N-Series &amp; F-Series commercial trucks, buses, and UD Quester prime movers.
             </p>
-            <p className="text-gray-600 leading-relaxed text-base">
-              We started this journey with one simple goal: to make it easy for every Kenyan to own a genuine, zero-mileage Isuzu vehicle. We work with all major Kenyan banks to help our clients secure the best financing options available — making ownership accessible to individuals, families, and businesses of all sizes.
-            </p>
-            <p className="text-gray-600 leading-relaxed text-base">
-              We believe every Kenyan deserves a vehicle that is <strong className="text-[#1a1a1a]">built to last</strong>. Isuzu — with their legendary durability, low running costs, and wide service network across Kenya — is the right choice for every lifestyle and every business.
+            <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
+              We partner with Co-op Bank, Equity Bank, KCB, NCBA, and Stanbic to structure up to 100% asset financing for individuals, SMEs, schools, NGOs, and corporate transport operators across all 47 counties.
             </p>
 
-            <div className="space-y-3 pt-2">
+            <div className="space-y-2.5 pt-2">
               {[
-                "100% Genuine Isuzu Vehicles — Zero Mileage, Factory Certified",
-                "Bank Financing Available — Up to 100% with Major Kenyan Banks",
-                "Trained Isuzu Specialists with 10+ Years of Product Knowledge",
-                "Serving Individual, Corporate, NGO & Government Clients",
-                "Transparent Pricing — No Hidden Fees or Pressure Selling",
+                "100% Genuine Isuzu Vehicles — Zero Mileage, Official Manufacturer Warranty",
+                "Bank Asset Financing — 0% to 20% Deposit Across Major Kenyan Banks",
+                "Turnkey Body Building — Box Bodies, Reefers, Tippers, Tankers & Buses",
+                "Transparent Stamped Proforma Invoices — Zero Hidden Fees",
               ].map((point) => (
-                <div key={point} className="flex items-start gap-3">
-                  <FaCircleCheck size={16} className="text-[#D62B2B] flex-shrink-0 mt-0.5" />
-                  <p className="text-gray-700 text-sm font-medium">{point}</p>
+                <div key={point} className="flex items-start gap-2.5">
+                  <FaCircleCheck size={15} className="text-[#D62B2B] flex-shrink-0 mt-0.5" />
+                  <p className="text-gray-800 text-xs sm:text-sm font-semibold">{point}</p>
                 </div>
               ))}
             </div>
@@ -210,70 +186,82 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── OUR VALUES ── */}
-      <section className="py-20 px-6 bg-[#f5f5f5]">
+      {/* ── OUR CORE VALUES (COMPACT ARCHITECTURAL STRIP) ── */}
+      <section className="py-12 px-4 sm:px-8 bg-[#f8f9fa] border-y border-gray-200">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="h-[3px] w-10 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">What Drives Us</span>
-              <div className="h-[3px] w-10 bg-[#D62B2B]" />
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1a1a1a] uppercase">
+          <div className="mb-6">
+            <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest block mb-1">
+              What Drives Us
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#141414] uppercase tracking-tight">
               Our <span className="text-[#D62B2B]">Core Values</span>
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
             {VALUES.map((v) => (
-              <div key={v.title} className="bg-white p-8 border border-gray-100 hover:border-[#D62B2B]/40 hover:shadow-xl transition-all group">
-                <div className="w-14 h-14 bg-[#D62B2B]/10 group-hover:bg-[#D62B2B] flex items-center justify-center text-[#D62B2B] group-hover:text-white transition-all mb-5">
-                  {v.icon}
-                </div>
-                <h3 className="text-base font-black text-[#1a1a1a] uppercase mb-2">{v.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{v.desc}</p>
+              <div key={v.title} className="p-5 sm:p-6">
+                <span className="text-xs font-black text-[#D62B2B] tracking-widest block mb-1.5">
+                  {v.num}
+                </span>
+                <h3 className="text-sm font-black text-[#141414] uppercase mb-2">{v.title}</h3>
+                <p className="text-gray-600 text-xs leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-
-
       {/* ── MODELS WE SELL ── */}
-      <section className="py-20 px-6 bg-[#f5f5f5]">
+      <section className="py-12 sm:py-16 px-4 sm:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="h-[3px] w-8 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">What We Sell</span>
-              <div className="h-[3px] w-8 bg-[#D62B2B]" />
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+              <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest block mb-1">
+                Showroom Range
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#141414] uppercase tracking-tight">
+                The Full <span className="text-[#D62B2B]">Isuzu Range</span>
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#1a1a1a] uppercase">
-              The Full <span className="text-[#D62B2B]">Isuzu Range</span>
-            </h2>
-            <p className="text-gray-500 text-sm mt-3 max-w-xl mx-auto">From personal pickups to heavy commercial fleets — we have the right Isuzu for every Kenyan.</p>
+            <Link
+              href="/vehicles/"
+              className="text-xs font-black uppercase tracking-wider text-[#D62B2B] hover:underline"
+            >
+              Browse All 29+ Models →
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {MODELS.map((model) => (
-              <Link key={model.title} href={model.link}
-                className="bg-white border border-gray-100 hover:border-[#D62B2B]/40 hover:shadow-xl transition-all group overflow-hidden flex flex-col">
-                <div className="relative w-full h-48 overflow-hidden">
-                  <Image src={model.image} alt={model.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              <Link
+                key={model.title}
+                href={model.link}
+                className="bg-white border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl hover:shadow-lg transition-all group overflow-hidden flex flex-col"
+              >
+                <div className="relative w-full h-44 bg-[#f5f5f5] overflow-hidden">
+                  <Image
+                    src={model.image}
+                    alt={model.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-                <div className="p-5 flex flex-col flex-grow">
-                  <div className="h-[3px] bg-[#D62B2B] mb-3 w-0 group-hover:w-full transition-all duration-500" />
-                  <h3 className="text-lg font-black text-[#1a1a1a] uppercase mb-0.5">{model.title}</h3>
-                  <p className="text-[#D62B2B] font-bold text-xs uppercase tracking-widest mb-2">{model.subtitle}</p>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-4 flex-grow">{model.desc}</p>
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="p-4 sm:p-5 flex flex-col flex-grow">
+                  <p className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest mb-1">
+                    {model.subtitle}
+                  </p>
+                  <h3 className="text-base font-black text-[#141414] uppercase mb-1.5">{model.title}</h3>
+                  <p className="text-gray-600 text-xs leading-relaxed mb-3 flex-grow">{model.desc}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-gray-100">
                     {model.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 bg-[#D62B2B]/10 text-[#D62B2B]">{tag}</span>
+                      <span
+                        key={tag}
+                        className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-gray-100 text-[#141414] rounded"
+                      >
+                        {tag}
+                      </span>
                     ))}
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#D62B2B] opacity-0 group-hover:opacity-100 mt-3 transition-all">
-                    Explore Models <FaChevronRight size={12} />
                   </div>
                 </div>
               </Link>
@@ -283,95 +271,117 @@ export default function AboutPage() {
       </section>
 
       {/* ── CONTACT / SHOWROOM CTA ── */}
-      <section className="bg-[#1a1a1a] border-t border-white/10 overflow-hidden">
-        <div className="h-1 w-full bg-gradient-to-r from-[#D62B2B] via-[#ff5555] to-[#D62B2B]" />
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 py-16 lg:py-20">
-
-          <div className="text-center mb-14">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="h-px w-12 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Get In Touch</span>
-              <div className="h-px w-12 bg-[#D62B2B]" />
+      <section className="bg-[#141414] border-t-4 border-[#D62B2B] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 lg:py-16">
+          <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <span className="inline-block bg-[#D62B2B] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 mb-2.5">
+                Get In Touch
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
+                Ready To Own <span className="text-[#FF6B6B]">An Isuzu?</span>
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase leading-tight">
-              Ready to Own <span className="text-[#D62B2B]">an Isuzu?</span>
-            </h2>
-            <p className="text-gray-400 text-sm sm:text-base mt-3 max-w-xl mx-auto">
-              Talk to our Isuzu specialists today. Visit our showroom in Nairobi or reach out online — we&apos;re here to help.
+            <p className="text-gray-300 text-xs sm:text-sm max-w-md">
+              Talk to our Enterprise Road Isuzu desk today — book an inspection, test drive, or request an official proforma invoice.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* Contact Cards */}
-            <div className="lg:col-span-2 flex flex-col gap-5">
-              {[
-                { icon: <FaMapLocationDot size={20} />, label: "Location", value: "Enterprise Road, Nairobi", sub: "Edwin Kibira Isuzu Sales Showroom", href: GBP_MAP_DIRECTIONS_URL, color: "#D62B2B" },
-                { icon: <FaPhone size={20} />, label: "Phone", value: "0768 351 483", sub: "Mon – Sat: 8AM – 6PM", href: "tel:0768351483", color: "#D62B2B" },
-                {
-                  icon: <FaWhatsapp size={20} />,
-                  label: "WhatsApp",
-                  value: "Chat With Us Now",
-                  sub: "We reply within minutes",
-                  href: buildWhatsAppUrl({
-                    message: "Hi Edwin, I read your About page and I am interested in purchasing an Isuzu vehicle.",
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-5 bg-[#1b1b1e] border border-white/10 rounded-xl p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                {[
+                  {
+                    icon: <FaMapLocationDot size={18} />,
+                    label: "Showroom Address",
+                    value: "Road A, off Enterprise Road, Nairobi",
+                    href: GBP_MAP_DIRECTIONS_URL,
+                  },
+                  {
+                    icon: <FaPhone size={16} />,
+                    label: "Direct Phone",
+                    value: "0768 351 483",
+                    href: "tel:+254768351483",
+                  },
+                  {
+                    icon: <FaWhatsapp size={18} />,
+                    label: "WhatsApp Sales Desk",
+                    value: "Chat With Edwin Now",
+                    href: buildWhatsAppUrl({
+                      message:
+                        "Hi Edwin, I read your About page and am interested in purchasing an Isuzu vehicle.",
+                      pagePath: "/about/",
+                    }),
+                    isWhatsApp: true,
+                  },
+                  {
+                    icon: <FaClock size={16} />,
+                    label: "Opening Hours",
+                    value: "Mon–Fri 8AM–6PM · Sat 9AM–4PM",
+                    href: null,
+                  },
+                ].map((item) => {
+                  const inner = (
+                    <div className="flex items-center gap-3.5 bg-black/30 border border-white/10 px-4 py-3.5 rounded-lg hover:border-[#D62B2B] transition-colors group">
+                      <div
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 text-white ${
+                          item.isWhatsApp ? "bg-[#15803d]" : "bg-[#D62B2B]"
+                        }`}
+                      >
+                        {item.icon}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
+                          {item.label}
+                        </p>
+                        <p className="text-white font-bold text-sm leading-snug truncate">{item.value}</p>
+                      </div>
+                      {item.href && (
+                        <FaArrowRight
+                          size={12}
+                          className="ml-auto text-gray-400 group-hover:text-white flex-shrink-0"
+                        />
+                      )}
+                    </div>
+                  );
+                  return item.href ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noreferrer"
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div key={item.label}>{inner}</div>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                <Link
+                  href="/get-quote/"
+                  className="flex items-center justify-center gap-2 bg-[#D62B2B] hover:bg-[#b82222] text-white px-4 py-3 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-wider transition-colors"
+                >
+                  Get a Quote <FaArrowRight size={12} />
+                </Link>
+                <a
+                  href={buildWhatsAppUrl({
+                    message: "Hi Edwin, I would like to enquire about an Isuzu vehicle.",
                     pagePath: "/about/",
-                  }),
-                  color: "#15803d",
-                },
-                { icon: <FaClock size={20} />, label: "Working Hours", value: "Mon – Sat: 8AM – 6PM", sub: "Closed Sundays & Holidays", href: null, color: "#D62B2B" },
-              ].map((item) => {
-                const content = (
-                  <div className="flex items-start gap-4 bg-white/5 border border-white/10 p-5 rounded-lg hover:border-[#D62B2B]/50 transition-all group">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: item.color + "20", color: item.color }}>
-                      {item.icon}
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-0.5">{item.label}</p>
-                      <p className="text-white font-bold text-base leading-tight">{item.value}</p>
-                      <p className="text-gray-500 text-xs mt-0.5">{item.sub}</p>
-                    </div>
-                    {item.href && <FaArrowRight size={12} className="ml-auto mt-1 text-gray-600 group-hover:text-[#D62B2B] group-hover:translate-x-1 transition-all flex-shrink-0" />}
-                  </div>
-                );
-                return item.href ? (
-                  <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>
-                ) : (
-                  <div key={item.label}>{content}</div>
-                );
-              })}
+                  })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-4 py-3 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-wider transition-colors"
+                >
+                  <FaWhatsapp size={15} /> WhatsApp
+                </a>
+              </div>
             </div>
 
-            {/* Map + CTAs */}
-            <div className="lg:col-span-3 flex flex-col gap-5">
+            <div className="lg:col-span-7 flex flex-col justify-between gap-4">
               <GoogleMapFacade />
-              <div className="bg-white/5 border border-white/10 rounded-lg p-6">
-                <h3 className="text-lg font-black text-white uppercase mb-1">Let&apos;s Find Your Perfect Isuzu</h3>
-                <p className="text-gray-400 text-sm mb-5">Zero pressure. 100% honest advice. Get a quote or visit our showroom today.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Link href="/get-quote/"
-                    className="flex items-center justify-center gap-2 bg-[#D62B2B] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#b82222] transition-all shadow-lg shadow-[#D62B2B]/20 group">
-                    Get a Quote
-                    <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <Link href="/vehicles/"
-                    className="flex items-center justify-center gap-2 border border-white/20 text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all group">
-                    Browse Vehicles
-                    <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <a
-                    href={buildWhatsAppUrl({
-                      message: "Hi Edwin, I would like to enquire about an Isuzu vehicle.",
-                      pagePath: "/about/",
-                    })}
-                    target="_blank" rel="noreferrer"
-                    className="sm:col-span-2 flex items-center justify-center gap-2.5 bg-[#15803d] text-white px-5 py-3.5 font-black uppercase text-xs tracking-widest hover:bg-[#166534] transition-all shadow-lg group"
-                  >
-                    <FaWhatsapp size={16} />
-                    WhatsApp Us — Instant Reply
-                    <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </div>

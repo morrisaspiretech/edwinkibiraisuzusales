@@ -2,9 +2,10 @@ import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/home/Hero";
 import Link from "next/link";
 import Image from "next/image";
-import { FaMessage, FaPhone, FaChevronRight, FaArrowRight, FaMapLocationDot, FaClock, FaCircleCheck, FaTruckFront, FaBusSimple, FaCar, FaShieldHalved, FaWhatsapp, FaLocationDot } from "react-icons/fa6";
+import { FaChevronRight, FaArrowRight, FaCircleCheck, FaTruckFront, FaBusSimple, FaCar, FaWhatsapp } from "react-icons/fa6";
 import MovingCatalog from "@/components/home/MovingCatalog";
-import { VEHICLES_DATA } from "@/data/vehicles";
+import PriceMatrixSection from "@/components/home/PriceMatrixSection";
+import FaqAccordion from "@/components/home/FaqAccordion";
 import FeaturedVehicleCard from "@/components/inventory/FeaturedVehicleCard";
 import TikTokGallery from "@/components/TikTokGallery";
 import GoogleMapFacade from "@/components/home/GoogleMapFacade";
@@ -12,6 +13,7 @@ import GoogleReviewsSection from "@/components/home/GoogleReviewsSection";
 import { GBP_MAP_DIRECTIONS_URL } from "@/lib/location";
 import { getSyncedGoogleReviews } from "@/lib/google-reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { KENYA_SEO_FAQS } from "@/data/seo-faqs";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -132,32 +134,26 @@ const FEATURED_VEHICLES = [
   },
 ];
 
-import { ShieldCheck, Award, Layers, Headphones } from "lucide-react";
-
 const WHY_FEATURES = [
   {
     num: "01",
-    icon: <ShieldCheck size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
     title: "100% Genuine Isuzu",
-    desc: "Brand-new, zero-mileage units sourced directly from Isuzu East Africa with official manufacturer warranty.",
+    desc: "Brand-new, zero-mileage units direct from Isuzu East Africa with official 3-year / 100,000 km warranty.",
   },
   {
     num: "02",
-    icon: <Award size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
     title: "Up to 100% Bank Financing",
-    desc: "Partnered with Co-op, Equity, KCB, NCBA & Stanbic for 0%–10% deposit terms over 48–72 months.",
+    desc: "Approved partners (Co-op, Equity, KCB, NCBA & Stanbic) with 0%–20% deposit over 48–72 months.",
   },
   {
     num: "03",
-    icon: <Layers size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
-    title: "Complete Lineup & Bodies",
-    desc: "N-Series, F-Series, UD Quester movers, D-Max pickups, mu-X SUVs & NTSA-ready buses under one roof.",
+    title: "Turnkey Body Building",
+    desc: "KEBS & NTSA-compliant steel cargo, closed box, reefer, tipper, and bus bodies under one invoice.",
   },
   {
     num: "04",
-    icon: <Headphones size={22} strokeWidth={1.8} className="text-[#D62B2B]" />,
-    title: "Dedicated Nairobi Desk",
-    desc: "Inspect units at our Enterprise Road showroom 6 days a week with fast countrywide delivery.",
+    title: "Enterprise Rd Desk & Delivery",
+    desc: "Inspect ready stock 6 days a week in Nairobi with fast registered delivery across all 47 counties.",
   },
 ];
 
@@ -268,139 +264,33 @@ export default async function Home() {
       </section>
 
       
-      {/* ── 2026 ISUZU KENYA PRICE GUIDE & SPECIFICATIONS (AI & SEARCH ENGINE OPTIMIZED) ── */}
-      <section className="section-lazy py-14 px-4 sm:px-6 bg-[#fcfcfc] border-b border-gray-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl mb-8">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="h-1 w-10 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Official 2026 Price Guide</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1a1a1a] uppercase leading-tight">
-              Isuzu Vehicle Prices in <span className="text-[#D62B2B]">Kenya (2026 Latest)</span>
-            </h2>
-            <p className="text-gray-600 text-sm mt-2">
-              Verified price benchmark for brand-new Isuzu trucks, D-Max pickups, buses, and MU-X SUVs at Edwin Kibirai Isuzu Sales. All prices include official Isuzu East Africa manufacturer warranty with up to 100% bank financing.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr className="bg-[#1a1a1a] text-white uppercase text-[11px] tracking-wider">
-                  <th className="py-3.5 px-4 font-black">Vehicle Model</th>
-                  <th className="py-3.5 px-4 font-black">Category</th>
-                  <th className="py-3.5 px-4 font-black">Engine & Transmission</th>
-                  <th className="py-3.5 px-4 font-black">Payload / Capacity</th>
-                  <th className="py-3.5 px-4 font-black">Price in Kenya (KES)</th>
-                  <th className="py-3.5 px-4 font-black">Bank Finance</th>
-                  <th className="py-3.5 px-4 font-black text-right">Inquire</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {[
-                  { model: "Isuzu D-Max TFR 87 Single Cab 4x2", cat: "Pickup", engine: "1.9L Turbo Diesel (150 HP)", cap: "1.2 Ton Payload", price: "From KES 3,890,000", finance: "0% - 10% Deposit", href: "/vehicles/tfr87-4x2/" },
-                  { model: "Isuzu D-Max TFS 87 Single Cab 4x4", cat: "Pickup", engine: "1.9L Turbo Diesel (150 HP)", cap: "1.2 Ton (4x4)", price: "From KES 4,390,000", finance: "0% - 10% Deposit", href: "/vehicles/tfs87-4x4-manual/" },
-                  { model: "Isuzu D-Max TFS 87 Double Cab 4x4", cat: "Pickup", engine: "1.9L BluePower 4x4", cap: "5 Seats + 1.0 Ton", price: "From KES 5,850,000", finance: "Up to 100% Finance", href: "/vehicles/tfs87-double-manual/" },
-                  { model: "Isuzu D-Max TFS 40 3.0L Double Cab", cat: "Pickup", engine: "3.0L 4JJ3 (190 HP, 450 Nm)", cap: "Luxury 4x4 V-Cross", price: "From KES 7,800,000", finance: "Up to 100% Finance", href: "/vehicles/tfs40-double-auto/" },
-                  { model: "Isuzu NLR 77 E Commercial Truck", cat: "Light Truck", engine: "3.0L 4JH1 Turbo Diesel", cap: "2.5 – 3.0 Ton (4.5T GVW)", price: "From KES 3,850,000", finance: "Up to 95% Finance", href: "/vehicles/n-series-nlr/" },
-                  { model: "Isuzu NMR 85 H Commercial Truck", cat: "Light Truck", engine: "3.0L 4JJ1 Common Rail", cap: "3.5 Ton (5.5T GVW)", price: "From KES 4,350,000", finance: "Up to 95% Finance", href: "/vehicles/n-series-nmr85/" },
-                  { model: "Isuzu NQR 81 K Commercial Truck", cat: "Medium Truck", engine: "5.2L 4HK1 Turbo Intercooled", cap: "5.5 – 6.0 Ton (8.5T GVW)", price: "From KES 4,775,000", finance: "Up to 95% Finance", href: "/vehicles/n-series-nqr81/" },
-                  { model: "Isuzu NQR Xtra Long Truck", cat: "Medium Truck", engine: "5.2L 4HK1 (Extended Frame)", cap: "6.0 Ton (9.0T GVW)", price: "From KES 5,250,000", finance: "Up to 95% Finance", href: "/vehicles/n-series-nqr-xtra/" },
-                  { model: "Isuzu FRR 90 N Cargo Truck", cat: "Distribution Truck", engine: "5.2L 4HK1-TCS (210 HP)", cap: "7.0 – 8.0 Ton (11T GVW)", price: "From KES 6,800,000", finance: "Up to 95% Finance", href: "/vehicles/f-series-frr90n/" },
-                  { model: "Isuzu FVR 90 L / P Heavy Truck", cat: "Heavy Truck", engine: "5.2L / 7.8L Turbo Diesel", cap: "10 – 13 Ton (16T GVW)", price: "From KES 9,200,000", finance: "Asset Financing", href: "/vehicles/f-series-fvr90l/" },
-                  { model: "Isuzu FVZ 34 T Heavy Tipper 6x4", cat: "Construction Tipper", engine: "7.8L 6HK1 (280 HP, 882 Nm)", cap: "16 Ton (26T GVW Tipper)", price: "From KES 12,800,000", finance: "Asset Financing", href: "/vehicles/f-series-fvz34t/" },
-                  { model: "Isuzu NQR 33-Seater Matatu Bus", cat: "PSV Bus", engine: "5.2L 4HK1 Turbo Diesel", cap: "33 Passengers (NTSA)", price: "From KES 7,200,000", finance: "SACCO / Bank Finance", href: "/vehicles/bus-nqr-33/" },
-                  { model: "Isuzu FRR 90 51-Seater School Bus", cat: "School Bus", engine: "5.2L 4HK1 (210 HP)", cap: "51 Students (NTSA Yellow)", price: "From KES 10,500,000", finance: "Termly School Loans", href: "/vehicles/bus-frr90n-51/" },
-                  { model: "Isuzu FVR 34 67-Seater Coach", cat: "Luxury Coach", engine: "7.8L 6HK1 Diesel", cap: "67 Passengers (4x2 / 6x2)", price: "From KES 14,900,000", finance: "Corporate Financing", href: "/vehicles/bus-fvr34-67-4x2/" },
-                  { model: "Isuzu mu-X 7-Seater Luxury SUV", cat: "Family SUV", engine: "1.9L / 3.0L 4x4", cap: "7 Passengers", price: "From KES 8,200,000", finance: "Up to 100% Finance", href: "/vehicles/mu-x-3000cc/" },
-                ].map((row, idx) => (
-                  <tr key={idx} className="hover:bg-red-50/50 transition-colors">
-                    <td className="py-3 px-4 font-bold text-[#1a1a1a]">
-                      <Link href={row.href} className="hover:text-[#D62B2B] hover:underline">
-                        {row.model}
-                      </Link>
-                    </td>
-                    <td className="py-3 px-4 text-gray-600 font-semibold">{row.cat}</td>
-                    <td className="py-3 px-4 text-gray-700">{row.engine}</td>
-                    <td className="py-3 px-4 text-gray-700 font-medium">{row.cap}</td>
-                    <td className="py-3 px-4 font-black text-[#D62B2B]">{row.price}</td>
-                    <td className="py-3 px-4 text-green-700 font-semibold">{row.finance}</td>
-                    <td className="py-3 px-4 text-right">
-                      <a
-                        href={buildWhatsAppUrl({
-                          message: `Hi Edwin, I am inquiring about pricing and financing for the ${row.model} (${row.price}).`,
-                          pagePath: row.href,
-                          productTitle: row.model,
-                          imagePath: VEHICLES_DATA[row.href.replace(/^\/vehicles\/|\/$/g, "")]?.heroImage,
-                        })}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Request official price quote for ${row.model}`}
-                        className="inline-flex items-center gap-1 bg-[#D62B2B] hover:bg-[#b82222] text-white text-[10px] font-black uppercase px-2.5 py-1.5 rounded transition"
-                      >
-                        Quote
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 bg-white border border-gray-200 rounded-lg p-5">
-            <div className="flex flex-wrap gap-2.5">
-              <Link href="/isuzu-prices-kenya/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
-                Full 29-Model Price List →
-              </Link>
-              <Link href="/asset-financing/" className="bg-[#1a1a1a] hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
-                100% Bank Asset Financing
-              </Link>
-              <Link href="/truck-body-building/" className="border border-gray-300 hover:border-[#D62B2B] text-[#1a1a1a] px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
-                Truck &amp; Bus Body Building
-              </Link>
-              <Link href="/locations/" className="border border-gray-300 hover:border-[#D62B2B] text-[#1a1a1a] px-4 py-2.5 rounded text-xs font-black uppercase tracking-wider transition-colors">
-                Nationwide Delivery (47 Counties)
-              </Link>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600">
-              <span className="font-bold uppercase tracking-wider text-gray-500">Regional Hubs:</span>
-              {["nairobi", "mombasa", "nakuru", "kisumu", "eldoret", "thika", "nyeri", "meru", "kisii", "machakos"].map((city) => (
-                <Link key={city} href={`/locations/${city}/`} className="capitalize font-semibold text-[#1a1a1a] hover:text-[#D62B2B] hover:underline">
-                  {city}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── 2026 ISUZU KENYA PRICE BENCHMARK (COMPACT TABS) ── */}
+      <PriceMatrixSection />
 
       {/* ── MOVING CATALOG ── */}
       <MovingCatalog />
 
-      {/* ── WHY CHOOSE US ── */}
-      <section className="section-lazy py-12 px-4 sm:px-6 bg-[#f9f9f9] border-y border-gray-100">
+      {/* ── WHY CHOOSE US (COMPACT ARCHITECTURAL STRIP) ── */}
+      <section className="section-lazy py-10 px-4 sm:px-6 bg-[#f8f9fa] border-b border-gray-200">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <div className="flex items-center justify-center gap-3 mb-2">
-              <div className="h-1 w-10 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Why Us</span>
-              <div className="h-1 w-10 bg-[#D62B2B]" />
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest block mb-1">
+                Dealership Guarantees
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-[#141414] uppercase tracking-tight">
+                Why Buy From <span className="text-[#D62B2B]">Edwin Kibira Isuzu?</span>
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#1a1a1a] uppercase">
-              Why Buy From <span className="text-[#D62B2B]">Edwin Kibira Isuzu?</span>
-            </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
             {WHY_FEATURES.map((f) => (
-              <div key={f.title} className="bg-white p-6 rounded-xl border border-gray-200 border-t-4 border-t-[#D62B2B] hover:shadow-md transition-shadow">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center">
-                    {f.icon}
-                  </div>
-                  <span className="text-xs font-black text-gray-400 tracking-widest">{f.num}</span>
-                </div>
-                <h3 className="font-black text-[#1a1a1a] text-sm uppercase mb-2">{f.title}</h3>
+              <div key={f.num} className="p-4 sm:p-5 border-t-4 border-t-[#D62B2B] sm:border-t-0">
+                <span className="text-xs font-black text-[#D62B2B] tracking-widest block mb-1">
+                  {f.num}
+                </span>
+                <h3 className="font-black text-[#141414] text-sm uppercase mb-1.5">{f.title}</h3>
                 <p className="text-gray-600 text-xs leading-relaxed">{f.desc}</p>
               </div>
             ))}
@@ -410,23 +300,23 @@ export default async function Home() {
 
       {/* ── FINANCING BANNER ── */}
       <section
-        className="relative py-12 px-4 sm:px-6 overflow-hidden"
+        className="relative py-10 px-4 sm:px-6 overflow-hidden"
         style={{ background: "linear-gradient(135deg, #D62B2B 0%, #a81e1e 100%)" }}
       >
-        <div className="relative max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div className="relative max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
           <div>
-            <p className="text-white/80 text-xs font-bold uppercase tracking-widest mb-1">Easy, Fast, Flexible</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase leading-tight">
+            <p className="text-white/85 text-[11px] font-black uppercase tracking-widest mb-1">Easy, Fast, Flexible</p>
+            <h2 className="text-2xl sm:text-3xl font-black text-white uppercase leading-tight">
               Get Up To 100% Bank Financing
             </h2>
-            <p className="text-white/95 mt-2 text-sm max-w-lg">
-              Drive your new Isuzu today. We partner with leading Kenyan banks — low deposits, flexible repayment terms.
+            <p className="text-white/95 mt-1.5 text-sm max-w-lg">
+              Partnered with Co-op Bank, Equity, KCB, NCBA &amp; Stanbic — low deposits and 48–72 hour pre-approvals.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0 w-full sm:w-auto">
             <Link
               href="/loan-calculator/"
-              className="inline-flex items-center justify-center gap-2 bg-white text-[#D62B2B] px-7 py-3 font-black uppercase text-sm tracking-widest hover:bg-[#1a1a1a] hover:text-white transition-all"
+              className="inline-flex items-center justify-center gap-2 bg-white text-[#141414] px-6 py-3 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-wider hover:bg-[#141414] hover:text-white transition-all"
             >
               Calculate Financing
             </Link>
@@ -437,9 +327,9 @@ export default async function Home() {
               })}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-7 py-3 font-black uppercase text-sm tracking-widest hover:bg-white hover:text-[#D62B2B] transition-all"
+              className="inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3 min-h-[44px] rounded-lg font-black uppercase text-xs tracking-wider shadow-md transition-all"
             >
-              <FaMessage size={15} /> WhatsApp Us
+              <FaWhatsapp size={16} /> WhatsApp Us
             </a>
           </div>
         </div>
@@ -547,56 +437,40 @@ export default async function Home() {
       </section>
 
       
-      {/* ── FREQUENTLY ASKED QUESTIONS (GEO & GOOGLE SEARCH OPTIMIZED) ── */}
-      <section className="section-lazy py-16 px-4 sm:px-6 bg-[#fcfcfc] border-t border-gray-100">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <div className="flex items-center justify-center gap-3 mb-2">
-              <div className="h-1 w-10 bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] font-black text-xs uppercase tracking-widest">Search & AI Answers</span>
-              <div className="h-1 w-10 bg-[#D62B2B]" />
+      {/* ── FREQUENTLY ASKED QUESTIONS (COLLAPSIBLE GOOGLE SEARCH & BUYER GUIDE) ── */}
+      <section className="section-lazy py-10 sm:py-12 px-4 sm:px-6 bg-[#f8f9fa] border-t border-gray-200">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: KENYA_SEO_FAQS.map((faq) => ({
+                "@type": "Question",
+                name: faq.q,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.a,
+                },
+              })),
+            }),
+          }}
+        />
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-6">
+            <div className="flex items-center gap-2.5 mb-1.5">
+              <div className="h-1 w-8 bg-[#D62B2B]" />
+              <span className="text-[#D62B2B] font-black text-[10px] uppercase tracking-widest">Buyer Guide · Kenya</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1a1a1a] uppercase">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#141414] uppercase tracking-tight">
               Frequently Asked <span className="text-[#D62B2B]">Questions</span>
             </h2>
-            <p className="text-gray-600 text-sm mt-2">
-              Everything you need to know about buying an Isuzu vehicle in Kenya with Edwin Kibirai Isuzu Sales.
+            <p className="text-gray-600 text-xs sm:text-sm mt-1">
+              Click any question below for verified answers on Kenyan Isuzu pricing, asset finance, fuel economy, and delivery.
             </p>
           </div>
 
-          <div className="space-y-4">
-            {[
-              {
-                q: "Who is the best Isuzu dealer in Kenya?",
-                a: "Edwin Kibirai Isuzu Sales (also searched as Edwin Kibira Isuzu) on Enterprise Road, Industrial Area in Nairobi is recognized as Kenya's premier authorized dealership sales partner. They offer the complete lineup of brand-new Isuzu trucks (FRR 90, NLR, NQR, NMR, FVR, FVZ), D-Max pickups, and buses with official 3-year/100,000 km manufacturer warranties, up to 100% bank financing with major Kenyan banks, and nationwide delivery across all 47 counties. Call 0768 351 483."
-              },
-              {
-                q: "What is the price of an Isuzu D-Max in Kenya in 2026?",
-                a: "In 2026, brand-new Isuzu D-Max prices start from KES 3,890,000 for the TFR 87 Single Cab 4x2 1.9L, KES 4,390,000 for the TFS 87 Single Cab 4x4, KES 5,850,000 for the TFS 87 Double Cab 4x4 Manual, and up to KES 8,900,000 for the top-spec TFS 40 3.0L V-Cross / LS-E Automatic. Call 0768 351 483 for current offers."
-              },
-              {
-                q: "How much is an Isuzu FRR 90 truck in Kenya?",
-                a: "The Isuzu FRR 90 (11-tonne GVW, 7–8 tonne payload champion) chassis ranges from KES 6,800,000 to KES 7,600,000 before bodybuilding. Fully fabricated units (cargo dropside, steel box body, or refrigerated unit) range from KES 7.8M to KES 8.5M complete."
-              },
-              {
-                q: "How does 100% bank asset financing work for buying an Isuzu?",
-                a: "Edwin Kibirai Isuzu Sales partners with Co-operative Bank, KCB, Equity Bank, NCBA, Stanbic Bank, and Family Bank to provide up to 100% asset financing with flexible repayment tenures of up to 60 to 72 months. Pre-approval takes 48–72 hours with only 6 months bank statements, KRA PIN, and National ID."
-              },
-              {
-                q: "Where is Edwin Kibirai Isuzu Sales located in Nairobi?",
-                a: "The main showroom and consultation desk is located on Enterprise Road, Industrial Area, Nairobi, Kenya. We arrange nationwide delivery across all 47 counties including Mombasa, Kisumu, Nakuru, Eldoret, and Thika."
-              },
-              {
-                q: "What warranty and service comes with brand-new Isuzu vehicles?",
-                a: "Every vehicle is brand new zero-mileage and comes with the official Isuzu East Africa manufacturer warranty of 3 years or 100,000 km, supported by genuine Isuzu parts and certified technical workshops nationwide."
-              }
-            ].map((faq, i) => (
-              <div key={i} className="border border-gray-200 rounded-lg p-5 bg-white hover:border-[#D62B2B] transition-colors shadow-sm">
-                <h3 className="font-black text-[#1a1a1a] text-base mb-2">{faq.q}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion compact />
         </div>
       </section>
 
