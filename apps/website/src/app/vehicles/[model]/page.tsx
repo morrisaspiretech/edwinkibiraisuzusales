@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import { FaChevronLeft, FaCheck, FaPhone, FaWhatsapp, FaChevronRight } from "react-icons/fa6";
 import VehicleGalleryClient from "./VehicleGalleryClient";
+import ModelFaqAccordion from "@/components/vehicles/ModelFaqAccordion";
 import { getVehicleSeoGuide } from "@/lib/vehicle-seo-guide";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Metadata } from "next";
@@ -506,93 +507,92 @@ export default async function VehiclePage({
         </div>
       )}
 
-      {/* ── COMPREHENSIVE KENYA BUYER & ENGINEERING GUIDE (ORGANIZED SEO) ── */}
-      <section className="relative z-10 bg-white border-b border-gray-200 py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl mb-10">
-            <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-[3px] bg-[#D62B2B]" />
-              <span className="text-[#D62B2B] text-xs font-black uppercase tracking-widest">
-                Official 2026 Kenya Dealer Guide
-              </span>
+      {/* ── COMPACT KENYA BUYER & ENGINEERING GUIDE ── */}
+      <section className="relative z-10 bg-[#f8f9fa] border-b border-gray-200 py-10 sm:py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-7 h-[3px] bg-[#D62B2B]" />
+                <span className="text-[#D62B2B] text-[10px] font-black uppercase tracking-widest">
+                  2026 Kenya Dealer Guide
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#141414]">
+                Complete Overview: {vehicle.title}
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#141414]">
-              Complete Overview: {vehicle.title} in Kenya
-            </h2>
-            <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-              Detailed Kenyan buyer guide, engineering breakdown, applications, and bank asset financing terms prepared by Edwin Kibirai Isuzu Sales.
+            <p className="text-xs text-gray-600 max-w-md">
+              Verified specifications, local applications, and Kenyan asset finance terms.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+          {/* Tight Architectural 2x2 Grid — Zero Awkward White Gaps */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-gray-200 border border-gray-200 rounded-xl overflow-hidden shadow-sm">
             {seoGuide.sections.map((sec) => (
-              <article
-                key={sec.number}
-                className="bg-[#f8f9fa] border border-gray-200 border-t-4 border-t-[#D62B2B] rounded-xl p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-[#D62B2B]">
-                      {sec.eyebrow}
-                    </span>
-                    <span className="text-xs font-black text-gray-400">{sec.number}</span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-black text-[#141414] uppercase leading-snug mb-3">
-                    {sec.heading}
-                  </h3>
-                  <div className="space-y-3 text-sm text-gray-700 leading-relaxed mb-5">
-                    {sec.paragraphs.map((p, idx) => (
-                      <p key={idx}>{p}</p>
-                    ))}
-                  </div>
+              <article key={sec.number} className="bg-white p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#D62B2B]">
+                    {sec.eyebrow}
+                  </span>
+                  <span className="text-xs font-black text-gray-400 tabular-nums">{sec.number}</span>
                 </div>
 
-                {sec.bullets.length > 0 && (
-                  <ul className="space-y-2 border-t border-gray-200 pt-4 text-xs sm:text-sm text-gray-800">
-                    {sec.bullets.map((b, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <FaCheck size={11} className="text-[#D62B2B] mt-1.5 flex-shrink-0" />
-                        <span>{b}</span>
-                      </li>
+                <h3 className="text-base sm:text-lg font-black text-[#141414] uppercase leading-snug mb-2">
+                  {sec.heading}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed mb-4">
+                  {sec.summary}
+                </p>
+
+                {sec.points.length > 0 && (
+                  <dl className="divide-y divide-gray-100 border-t border-gray-100 text-xs sm:text-sm">
+                    {sec.points.map((pt, i) => (
+                      <div key={i} className="py-2 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+                        {pt.label ? (
+                          <>
+                            <dt className="font-bold text-[#141414] sm:w-28 flex-shrink-0 uppercase text-[11px] tracking-wider">
+                              {pt.label}
+                            </dt>
+                            <dd className="text-gray-700 leading-snug">{pt.text}</dd>
+                          </>
+                        ) : (
+                          <dd className="text-gray-700 leading-snug flex items-start gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D62B2B] mt-1.5 flex-shrink-0" />
+                            <span>{pt.text}</span>
+                          </dd>
+                        )}
+                      </div>
                     ))}
-                  </ul>
+                  </dl>
                 )}
               </article>
             ))}
           </div>
 
-          {/* Model Buyer FAQs */}
-          <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-6 sm:p-8 mb-8">
-            <h3 className="text-lg sm:text-xl font-black uppercase text-[#141414] mb-5">
-              {vehicle.title} — Frequently Asked Questions in Kenya
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {seoGuide.extendedFaqs.map((faq) => (
-                <div key={faq.q} className="bg-white border border-gray-200 rounded-lg p-5">
-                  <h4 className="font-black text-sm text-[#141414] mb-2">{faq.q}</h4>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Collapsible Model Buyer FAQs */}
+          <ModelFaqAccordion title={vehicle.title} faqs={seoGuide.extendedFaqs} />
 
           {/* Related Resource Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-[#141414] text-white rounded-xl p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#141414] text-white rounded-xl p-5">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#D62B2B]">Explore Related Kenya Guides</p>
-              <p className="text-sm font-bold text-gray-200 mt-1">Compare prices, simulate monthly bank repayments, or check county delivery.</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#FF6B6B]">Kenya Buyer Resources</p>
+              <p className="text-xs sm:text-sm font-semibold text-gray-200 mt-0.5">
+                Compare 2026 prices, calculate loan repayments, or view county delivery hubs.
+              </p>
             </div>
-            <div className="flex flex-wrap gap-2.5">
-              <Link href="/isuzu-prices-kenya/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+            <div className="flex flex-wrap gap-2">
+              <Link href="/isuzu-prices-kenya/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-3.5 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-colors">
                 2026 Price List
               </Link>
-              <Link href="/asset-financing/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+              <Link href="/asset-financing/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-3.5 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-colors">
                 Bank Financing
               </Link>
-              <Link href="/truck-body-building/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+              <Link href="/truck-body-building/" className="bg-white/10 hover:bg-[#D62B2B] text-white px-3.5 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-colors">
                 Body Building
               </Link>
-              <Link href="/locations/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-colors">
+              <Link href="/locations/" className="bg-[#D62B2B] hover:bg-[#b82222] text-white px-3.5 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-colors">
                 47 Counties Delivery
               </Link>
             </div>
