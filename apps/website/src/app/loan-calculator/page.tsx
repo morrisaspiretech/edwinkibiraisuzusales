@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Navbar from "@/components/layout/Navbar";
-import { FaCalculator, FaArrowRight, FaPhone } from "react-icons/fa6";
 import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
+import { FaCalculator, FaArrowRight, FaPhone, FaWhatsapp } from "react-icons/fa6";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const PHONE = "+254722000000";
+const PHONE = "+254768351483";
 
 function formatKES(value: number) {
   return "KSH " + Math.round(value).toLocaleString("en-KE");
@@ -240,18 +241,29 @@ export default function LoanCalculatorPage() {
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <Link
                 href="/contact/"
-                className="flex-1 flex items-center justify-center gap-2 bg-[#D62B2B] text-white px-6 py-4 font-black uppercase text-sm tracking-widest hover:bg-red-700 transition-colors rounded-lg"
+                className="flex items-center justify-center gap-2 bg-[#D62B2B] text-white px-5 py-3.5 min-h-[44px] font-black uppercase text-xs tracking-wider hover:bg-[#b82222] transition-colors rounded-lg"
               >
-                Apply for Financing <FaArrowRight size={14} />
+                Apply Now <FaArrowRight size={12} />
               </Link>
               <a
                 href={`tel:${PHONE}`}
-                className="flex-1 flex items-center justify-center gap-2 bg-[#1A1A1A] text-white px-6 py-4 font-black uppercase text-sm tracking-widest hover:bg-gray-800 transition-colors rounded-lg"
+                className="flex items-center justify-center gap-2 bg-[#141414] text-white px-5 py-3.5 min-h-[44px] font-black uppercase text-xs tracking-wider hover:bg-black transition-colors rounded-lg"
               >
-                <FaPhone size={14} /> Call Us Now
+                <FaPhone size={12} /> 0768 351 483
+              </a>
+              <a
+                href={buildWhatsAppUrl({
+                  message: `Hi Edwin, I used the Loan Calculator on your website (Vehicle: ${formatKES(Number(vehiclePrice) || 0)}, Deposit: ${formatKES(results.deposit)}, Est. Monthly: ${formatKES(results.monthly)} for ${Number(months) || 1} months). Please help me with asset financing.`,
+                  pagePath: "/loan-calculator/",
+                })}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 bg-[#15803d] text-white px-5 py-3.5 min-h-[44px] font-black uppercase text-xs tracking-wider hover:bg-[#166534] transition-colors rounded-lg"
+              >
+                <FaWhatsapp size={14} /> WhatsApp Quote
               </a>
             </div>
           </div>
